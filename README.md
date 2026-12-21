@@ -3,51 +3,105 @@
 [![Gem Version](https://badge.fury.io/rb/slack_builder.svg)](https://badge.fury.io/rb/slack_builder)
 [![CircleCI](https://dl.circleci.com/status-badge/img/gh/cyb-/slack-builder/tree/main.svg?style=shield)](https://dl.circleci.com/status-badge/redirect/gh/cyb-/slack-builder/tree/main)
 
-This gem aims to help generating [Slack](https://slack.com/) message payloads using [Block-kit API](https://api.slack.com/reference/block-kit/blocks) with kind of comfortable Ruby DSL focused on readability ¯\\_(ツ)_/¯
+This gem aims to help generate [Slack](https://slack.com/) message payloads using [Block Kit](https://docs.slack.dev/reference/block-kit/blocks/) with a (kind of) comfortable Ruby DSL focused on readability ¯\\_(ツ)_/¯
 
 ### Available blocks
 
-|     | Block type                                                                | Available fields                                  |
-|-----|---------------------------------------------------------------------------|---------------------------------------------------|
-| ✅   | [`actions`](https://api.slack.com/reference/block-kit/blocks#actions)     | `elements`                                        |
-| ✅   | [`context`](https://api.slack.com/reference/block-kit/blocks#context)     | `elements`                                        |
-| ✅   | [`divider`](https://api.slack.com/reference/block-kit/blocks#divider)     | *N/A*                                             |
-| ❌   | [`file`](https://api.slack.com/reference/block-kit/blocks#file)           |                                                   |
-| ✅   | [`header`](https://api.slack.com/reference/block-kit/blocks#header)       | `text`                                            |
-| 🏗️ | [`image`](https://api.slack.com/reference/block-kit/blocks#image)         | `image_url`, `alt_text`, `title`                  |
-| ❌   | [`input`](https://api.slack.com/reference/block-kit/blocks#input)         |                                                   |
-| ✅   | [`rich_text`](https://api.slack.com/reference/block-kit/blocks#rich_text) | `elements`                                        |
-| ✅   | [`section`](https://api.slack.com/reference/block-kit/blocks#section)     | `text`, `fields`, `accessory`                     |                   
-| 🏗  | [`video`](https://api.slack.com/reference/block-kit/blocks#video)         | `video_url`, `thumbnail_url`, `alt_text`, `title` | 
+|    | Block type                                                                                          | Available fields                                  |
+|----|-----------------------------------------------------------------------------------------------------|---------------------------------------------------|
+| ✅ | [`actions`](https://docs.slack.dev/reference/block-kit/blocks/actions-block/)                       | `elements`                                        |
+| ❌ | [`alert`](https://docs.slack.dev/reference/block-kit/blocks/alert-block/)                           |                                                   |
+| ❌ | [`auth_provider`](https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block/)           |                                                   |
+| ❌ | [`card`](https://docs.slack.dev/reference/block-kit/blocks/card-block/)                             |                                                   |
+| ❌ | [`carousel`](https://docs.slack.dev/reference/block-kit/blocks/carousel-block/)                     |                                                   |
+| ❌ | [`container`](https://docs.slack.dev/reference/block-kit/blocks/container-block/)                   |                                                   |
+| ✅ | [`context`](https://docs.slack.dev/reference/block-kit/blocks/context-block/)                       | `elements`                                        |
+| ❌ | [`context_actions`](https://docs.slack.dev/reference/block-kit/blocks/context-actions-block/)       |                                                   |
+| ❌ | [`data_table`](https://docs.slack.dev/reference/block-kit/blocks/data-table-block/)                 |                                                   |
+| ❌ | [`data_visualization`](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block/) |                                                   |
+| ✅ | [`divider`](https://docs.slack.dev/reference/block-kit/blocks/divider-block/)                       | *N/A*                                             |
+| ❌ | [`file`](https://docs.slack.dev/reference/block-kit/blocks/file-block/)                             |                                                   |
+| ✅ | [`header`](https://docs.slack.dev/reference/block-kit/blocks/header-block/)                         | `text`                                            |
+| 🏗️ | [`image`](https://docs.slack.dev/reference/block-kit/blocks/image-block/)                           | `image_url`, `alt_text`, `title`                  |
+| ❌ | [`input`](https://docs.slack.dev/reference/block-kit/blocks/input-block/)                           |                                                   |
+| ❌ | [`layout`](https://docs.slack.dev/reference/block-kit/blocks/layout-block/)                         |                                                   |
+| ❌ | [`markdown`](https://docs.slack.dev/reference/block-kit/blocks/markdown-block/)                     |                                                   |
+| ❌ | [`plan`](https://docs.slack.dev/reference/block-kit/blocks/plan-block/)                             |                                                   |
+| ❌ | [`question`](https://docs.slack.dev/reference/block-kit/blocks/question-block/)                     |                                                   |
+| ✅ | [`rich_text`](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block/)                   | `elements`                                        |
+| ✅ | [`section`](https://docs.slack.dev/reference/block-kit/blocks/section-block/)                       | `text`, `fields`, `accessory`                     |
+| ❌ | [`table`](https://docs.slack.dev/reference/block-kit/blocks/table-block/)                           |                                                   |
+| ❌ | [`task_card`](https://docs.slack.dev/reference/block-kit/blocks/task-card-block/)                   |                                                   |
+| 🏗️ | [`video`](https://docs.slack.dev/reference/block-kit/blocks/video-block/)                           | `video_url`, `thumbnail_url`, `alt_text`, `title` |
 
-### Rich Text blocks
+### Rich text blocks
 
-|   | Block type                                                                                          | Available fields                        |
-|---|-----------------------------------------------------------------------------------------------------|-----------------------------------------|
-| ✅ | [`rich_text_section`](https://api.slack.com/reference/block-kit/blocks#rich_text_section)           | `elements`                              |
-| ✅ | [`rich_text_preformatted`](https://api.slack.com/reference/block-kit/blocks#rich_text_preformatted) | `elements`                              |
-| ✅ | [`rich_text_quote`](https://api.slack.com/reference/block-kit/blocks#rich_text_quote)               | `elements`                              |
-| ✅ | [`rich_text_list`](https://api.slack.com/reference/block-kit/blocks#rich_text_list)                 | `elements`, `style`, `indent`, `offset` |
+|    | Block type                                                                                                            | Available fields                        |
+|----|-----------------------------------------------------------------------------------------------------------------------|-----------------------------------------|
+| ✅ | [`rich_text_section`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-section-element/)           | `elements`                              |
+| ✅ | [`rich_text_preformatted`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-preformatted-element/) | `elements`                              |
+| ✅ | [`rich_text_quote`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-quote-element/)               | `elements`                              |
+| ✅ | [`rich_text_list`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-list-element/)                 | `elements`, `style`, `indent`, `offset` |
 
-### Rich Text elements
+### Rich text elements
 
-|   | Block type                                                                              | Available fields                         |
-|---|-----------------------------------------------------------------------------------------|------------------------------------------|
-| ✅ | [`broadcast`](https://api.slack.com/reference/block-kit/blocks#broadcast-element-type)  | `range`                                  |
-| ✅ | [`channel`](https://api.slack.com/reference/block-kit/blocks#channel-element-type)      | `channel_id`, `style`                    |
-| ✅ | [`color`](https://api.slack.com/reference/block-kit/blocks#color-element-type)          | `value`                                  |
-| ✅ | [`date`](https://api.slack.com/reference/block-kit/blocks#date-element-type)            | `timestamp`, `format`, `url`, `fallback` |
-| ✅ | [`emoji`](https://api.slack.com/reference/block-kit/blocks#emoji-element-type)          | `name`                                   |
-| ✅ | [`link`](https://api.slack.com/reference/block-kit/blocks#link-element-type)            | `text`, `url`, `unsafe`, `style`         |
-| ✅ | [`text`](https://api.slack.com/reference/block-kit/blocks#text-element-type)            | `text`, `style`                          |
-| ✅ | [`user`](https://api.slack.com/reference/block-kit/blocks#user-element-type)            | `user_id`, `style`                       |
-| ✅ | [`usergroup`](https://api.slack.com/reference/block-kit/blocks#user-group-element-type) | `usergroup_id`, `style`                  |
+|    | Element type                                                                                                        | Available fields                         |
+|----|---------------------------------------------------------------------------------------------------------------------|------------------------------------------|
+| ❌ | [`attachment_mention`](https://docs.slack.dev/reference/block-kit/block-elements/attachment-mention-element/)       |                                          |
+| ✅ | [`broadcast`](https://docs.slack.dev/reference/block-kit/block-elements/broadcast-element/)                         | `range`                                  |
+| ❌ | [`canvas`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-element/)                               |                                          |
+| ❌ | [`canvas_message_unfurl`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element/) |                                          |
+| ❌ | [`canvas_user_mention`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-user-mention-element/)     |                                          |
+| ✅ | [`channel`](https://docs.slack.dev/reference/block-kit/block-elements/channel-element/)                             | `channel_id`, `style`                    |
+| ❌ | [`citation`](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/)                           |                                          |
+| ✅ | [`color`](https://docs.slack.dev/reference/block-kit/block-elements/color-element/)                                 | `value`                                  |
+| ✅ | [`date`](https://docs.slack.dev/reference/block-kit/block-elements/date-element/)                                   | `timestamp`, `format`, `url`, `fallback` |
+| ✅ | [`emoji`](https://docs.slack.dev/reference/block-kit/block-elements/emoji-element/)                                 | `name`                                   |
+| ❌ | [`file`](https://docs.slack.dev/reference/block-kit/block-elements/file-element/)                                   |                                          |
+| ✅ | [`link`](https://docs.slack.dev/reference/block-kit/block-elements/link-element/)                                   | `text`, `url`, `unsafe`, `style`         |
+| ❌ | [`list_record`](https://docs.slack.dev/reference/block-kit/block-elements/list-record-element/)                     |                                          |
+| ❌ | [`message_mention`](https://docs.slack.dev/reference/block-kit/block-elements/message-mention-element/)             |                                          |
+| ❌ | [`salesforce_data_field`](https://docs.slack.dev/reference/block-kit/block-elements/salesforce-data-field-element/) |                                          |
+| ❌ | [`tag`](https://docs.slack.dev/reference/block-kit/block-elements/tag-element/)                                     |                                          |
+| ❌ | [`team`](https://docs.slack.dev/reference/block-kit/block-elements/team-element/)                                   |                                          |
+| ✅ | [`text`](https://docs.slack.dev/reference/block-kit/block-elements/text-element/)                                   | `text`, `style`                          |
+| ✅ | [`user`](https://docs.slack.dev/reference/block-kit/block-elements/user-element/)                                   | `user_id`, `style`                       |
+| ✅ | [`usergroup`](https://docs.slack.dev/reference/block-kit/block-elements/usergroup-element/)                         | `usergroup_id`, `style`                  |
+| ❌ | [`work_object_mention`](https://docs.slack.dev/reference/block-kit/block-elements/work-object-mention-element/)     |                                          |
+| ❌ | [`workflow_mention`](https://docs.slack.dev/reference/block-kit/block-elements/workflow-mention-element/)           |                                          |
 
-### Interactive elements
+### Block elements
 
-|    | Block type                                                                  | Available fields                                           |
-|----|-----------------------------------------------------------------------------|------------------------------------------------------------|
-| 🏗 | [`button`](https://api.slack.com/reference/block-kit/block-elements#button) | `text`, `url`, `action_id`, `style`, `accessibility_label` |
+|    | Element type                                                                                                         | Available fields                                           |
+|----|----------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------|
+| 🏗️ | [`button`](https://docs.slack.dev/reference/block-kit/block-elements/button-element/)                                | `text`, `url`, `action_id`, `style`, `accessibility_label` |
+| ❌ | [`channels_select`](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/)                  |                                                            |
+| ❌ | [`checkboxes`](https://docs.slack.dev/reference/block-kit/block-elements/checkboxes-element/)                        |                                                            |
+| ❌ | [`conversations_select`](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/)             |                                                            |
+| ❌ | [`datepicker`](https://docs.slack.dev/reference/block-kit/block-elements/date-picker-element/)                       |                                                            |
+| ❌ | [`datetimepicker`](https://docs.slack.dev/reference/block-kit/block-elements/datetime-picker-element/)               |                                                            |
+| ❌ | [`email_text_input`](https://docs.slack.dev/reference/block-kit/block-elements/email-input-element/)                 |                                                            |
+| ❌ | [`external_select`](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/)                  |                                                            |
+| ❌ | [`feedback_buttons`](https://docs.slack.dev/reference/block-kit/block-elements/feedback-buttons-element/)            |                                                            |
+| ❌ | [`file_input`](https://docs.slack.dev/reference/block-kit/block-elements/file-input-element/)                        |                                                            |
+| ❌ | [`icon_button`](https://docs.slack.dev/reference/block-kit/block-elements/icon-button-element/)                      |                                                            |
+| 🏗️ | [`image`](https://docs.slack.dev/reference/block-kit/block-elements/image-element/)                                  | `image_url`, `alt_text`                                    |
+| ❌ | [`multi_channels_select`](https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/)      |                                                            |
+| ❌ | [`multi_conversations_select`](https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/) |                                                            |
+| ❌ | [`multi_external_select`](https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/)      |                                                            |
+| ❌ | [`multi_static_select`](https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/)        |                                                            |
+| ❌ | [`multi_users_select`](https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/)         |                                                            |
+| ❌ | [`number_input`](https://docs.slack.dev/reference/block-kit/block-elements/number-input-element/)                    |                                                            |
+| ❌ | [`overflow`](https://docs.slack.dev/reference/block-kit/block-elements/overflow-menu-element/)                       |                                                            |
+| ❌ | [`plain_text_input`](https://docs.slack.dev/reference/block-kit/block-elements/plain-text-input-element/)            |                                                            |
+| ❌ | [`radio_buttons`](https://docs.slack.dev/reference/block-kit/block-elements/radio-button-group-element/)             |                                                            |
+| ❌ | [`rich_text_input`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-input-element/)              |                                                            |
+| ❌ | [`static_select`](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/)                    |                                                            |
+| ❌ | [`timepicker`](https://docs.slack.dev/reference/block-kit/block-elements/time-picker-element/)                       |                                                            |
+| ❌ | [`url`](https://docs.slack.dev/reference/block-kit/block-elements/url-source-element/)                               |                                                            |
+| ❌ | [`url_text_input`](https://docs.slack.dev/reference/block-kit/block-elements/url-input-element/)                     |                                                            |
+| ❌ | [`users_select`](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/)                     |                                                            |
+| ❌ | [`workflow_button`](https://docs.slack.dev/reference/block-kit/block-elements/workflow-button-element/)              |                                                            |
 
 
 ## Installation
@@ -59,12 +113,12 @@ gem 'slack_builder', '~> 0.1.0', require: false
 
 ## Usage
 
-Please refer to the **Slack API Block-kit** [documentation](https://api.slack.com/reference/block-kit/blocks) for available blocks and options.
+Please refer to the **Slack Block Kit** [documentation](https://docs.slack.dev/reference/block-kit/blocks/) for available blocks and options.
 
 ```ruby
 require 'slack_builder'
 
-SlackBuilder.message do
+payload = SlackBuilder.message do
   header 'Hello world :wave:'
   divider
   context do
@@ -142,14 +196,30 @@ SlackBuilder.message do
     button 'Click me :bomb:', url: 'https://github.com/cyb-/slack-builder', style: :danger
   end
 end
+
+payload.to_h
+# => { blocks: [...] }
 ```
 
-You can also optionally add [secondary attachments](https://api.slack.com/reference/messaging/attachments) to your message, with an optional color
+Pass a string to `SlackBuilder.message` to set the message `text`. With blocks or attachments, Slack displays it in notifications, and screen readers read it instead of the blocks:
 
 ```ruby
 require 'slack_builder'
 
-SlackBuilder.message do
+payload = SlackBuilder.message '*`Hello`* <https://example.com|world> :wave:' do
+  header 'Hello world :wave:'
+end
+
+payload.to_h
+# => { text: '*`Hello`* <https://example.com|world> :wave:', blocks: [...] }
+```
+
+Attach lower-priority content with [secondary attachments](https://docs.slack.dev/legacy/legacy-messaging/legacy-secondary-message-attachments/). Their optional `color` sets the border on their left side:
+
+```ruby
+require 'slack_builder'
+
+payload = SlackBuilder.message do
   header 'Hello world :wave:'
   
   attachment color: '#666' do
@@ -161,32 +231,30 @@ SlackBuilder.message do
     end
   end
 end
+
+payload.to_h
+# => { blocks: [...], attachments: [{ blocks: [...], color: '#666' }] }
 ```
 
-Or with a text
+`SlackBuilder.attachment` builds an attachment on its own, e.g., for the `unfurls` of [`chat.unfurl`](https://docs.slack.dev/reference/methods/chat.unfurl/):
 
 ```ruby
 require 'slack_builder'
 
-SlackBuilder.message '*`Hello`* <https://example.com|world> :wave:' do
+attachment = SlackBuilder.attachment color: '#666' do
   header 'Hello world :wave:'
-  
-  attachment do
-    rich_text do
-      section do
-        emoji :bomb
-      end
-    end
-  end
 end
+
+attachment.to_h
+# => { blocks: [...], color: '#666' }
 ```
 
-### Sending message
+### Sending messages
 
 > [!NOTE]
-> Gem has no dependencies, it's up to you to send the message however you want ¯\\_(ツ)_/¯
+> The gem has no dependencies: it's up to you to send the message however you want ¯\\_(ツ)_/¯
 
-#### Example using [Slack client](https://github.com/slack-ruby/slack-ruby-client)
+#### Example using [slack-ruby-client](https://github.com/slack-ruby/slack-ruby-client)
 ```ruby
 require 'slack_builder'
 
@@ -195,7 +263,7 @@ payload = SlackBuilder.message do
 end
   
 client = Slack::Web::Client.new
-client.chat_postMessage(channel: '#somewhere', as_user: true, **payload)
+client.chat_postMessage(channel: '#somewhere', **payload)
 ```
 
 ## Development
