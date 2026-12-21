@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: bundler
+    directory: /
+    schedule:
+      interval: monthly
+    versioning-strategy: increase-if-necessary
+    cooldown:
+      default-days: 7
+    groups:
+      rubocop:
+        patterns:
+          - rubocop*
+      development-dependencies:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
