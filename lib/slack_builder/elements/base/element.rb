@@ -1,9 +1,13 @@
 # frozen_string_literal: true
 
+require_relative 'concerns/serializable'
+
 module SlackBuilder
   module Elements
     module Base
       class Element
+        include Concerns::Serializable
+
         attr_reader :block_id
 
         def initialize(block_id: nil)
@@ -16,14 +20,6 @@ module SlackBuilder
 
         def to_h
           { type: type, block_id: block_id }.compact
-        end
-
-        def to_hash
-          to_h
-        end
-
-        def as_json(*)
-          to_h
         end
       end
     end

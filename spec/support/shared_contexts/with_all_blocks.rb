@@ -15,10 +15,12 @@ RSpec.shared_context 'with all blocks' do
       image 'https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo', title: 'Blob :ok_hand:', emoji: false
       divider
       section '*`Hello`* <https://example.com|world> :wave:' do
-        mrkdwn '*Priority*'
-        mrkdwn '*Critical*'
-        plain_text 'High :collision:'
-        plain_text '¯\\_(ツ)_/¯', emoji: false
+        fields do
+          mrkdwn '*Priority*'
+          mrkdwn '*Critical*'
+          plain_text 'High :collision:'
+          plain_text '¯\\_(ツ)_/¯', emoji: false
+        end
         accessory do
           image 'https://media.giphy.com/media/cYNjbM2MvPzM8raKvh/giphy.gif', alt_text: 'Bar'
         end

@@ -9,11 +9,13 @@ require_relative 'elements/context'
 require_relative 'elements/rich_text'
 require_relative 'elements/section'
 require_relative 'elements/video'
-require_relative 'elements/base/concerns/has_elements'
+require_relative 'elements/base/concerns/collection'
+require_relative 'elements/base/concerns/serializable'
 
 module SlackBuilder
   class Message
-    include Elements::Base::Concerns::HasElements
+    include Elements::Base::Concerns::Collection
+    include Elements::Base::Concerns::Serializable
 
     def initialize(text = nil, &blk)
       @text = text unless text.nil?
