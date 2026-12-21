@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
-require_relative 'evaluator/instance_exec'
+require_relative 'evaluator/delegating'
 
 module SlackBuilder
   class Configuration
     attr_accessor :evaluator
 
     def initialize
-      @evaluator = Evaluator::InstanceExec
+      @evaluator = Evaluator::Delegating
     end
   end
 

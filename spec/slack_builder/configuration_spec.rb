@@ -6,6 +6,6 @@ RSpec.describe SlackBuilder::Configuration do
   describe '#evaluator' do
     subject { described_class.new.evaluator }
 
-    it { is_expected.to eq(SlackBuilder::Evaluator::InstanceExec) }
+    it { is_expected.to eq(SlackBuilder::Evaluator::Delegating) }
   end
 end
