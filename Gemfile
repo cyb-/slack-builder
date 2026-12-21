@@ -10,6 +10,7 @@ group :development do
 end
 
 group :lint do
+  gem 'benchmark'
   gem 'rubocop', '~> 1.21'
   gem 'rubocop-rspec', '~> 3.0'
 end
