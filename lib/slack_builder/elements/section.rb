@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require_relative '../evaluator'
 require_relative 'base/element'
 require_relative 'base/concerns/collection'
 require_relative 'interactive_elements/button'
@@ -16,7 +17,7 @@ module SlackBuilder
         private_class_method :new
 
         def self.build(&blk)
-          new.tap { |slot| slot.instance_exec(&blk) }
+          new.tap { |slot| SlackBuilder::Evaluator.call(slot, &blk) }
         end
 
         def to_h
@@ -77,7 +78,7 @@ module SlackBuilder
       def initialize(text = nil, verbatim: false, **kwargs, &blk)
         @text = TextElements::Markdown.new(text, verbatim: verbatim) unless text.nil?
         super(**kwargs)
-        instance_exec(&blk) if blk
+        SlackBuilder::Evaluator.call(self, &blk) if blk
       end
 
       def to_h
