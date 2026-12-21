@@ -12,21 +12,51 @@ module SlackBuilder
     class Section < Base::Element
       TYPE = 'section'
 
-      class Accessory
+      class Slot
         private_class_method :new
 
         def self.build(&blk)
-          new.instance_exec(&blk)
+          new.tap { |slot| slot.instance_exec(&blk) }
+        end
+
+        def to_h
+          @element.to_h
         end
 
         private
 
+        def assign(element)
+          raise ArgumentError, "Section #{self.class::KEY} accepts a single element" if defined?(@element)
+
+          @element = element
+        end
+      end
+
+      class Accessory < Slot
+        KEY = 'accessory'
+
+        private
+
         def button(...)
-          InteractiveElements::Button.new(...)
+          assign InteractiveElements::Button.new(...)
         end
 
         def image(...)
-          Image.new(...)
+          assign Image.new(...)
+        end
+      end
+
+      class Text < Slot
+        KEY = 'text'
+
+        private
+
+        def mrkdwn(...)
+          assign TextElements::Markdown.new(...)
+        end
+
+        def plain_text(...)
+          assign TextElements::PlainText.new(...)
         end
       end
 
@@ -59,7 +89,17 @@ module SlackBuilder
       end
 
       def accessory(...)
-        @accessory = Accessory.build(...) if block_given?
+        return unless block_given?
+        raise ArgumentError, 'Section accessory is already set' if defined?(@accessory)
+
+        @accessory = Accessory.build(...)
+      end
+
+      def text(...)
+        return unless block_given?
+        raise ArgumentError, 'Section text is already set' if defined?(@text)
+
+        @text = Text.build(...)
       end
 
       def fields(...)
