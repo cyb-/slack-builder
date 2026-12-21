@@ -1,19 +1,19 @@
 ## [Unreleased]
 
-### Changes
-
-#### `section`
-
-- Allow to set the text with a `text` block holding a `mrkdwn` or `plain_text` element ([#1](https://github.com/cyb-/slack-builder/pull/1))
-
 ### Breaking changes
 
-#### `section`
+- [#1](https://github.com/cyb-/slack-builder/pull/1): Make the `section` DSL follow its Block Kit structure
+  - Declare the fields in a `fields` block
+  - Set the accessory once: a second one raises an `ArgumentError`
+  - Stop calling `to_a`, `to_ary`, `empty?`, `any?` and `append` on a `section`
 
-- Fields must now be declared in a `fields` block
-- Raise an `ArgumentError` when the accessory is set more than once
-- No longer respond to `to_a`, `to_ary`, `empty?`, `any?` and `append`
+### Features
 
-## [0.1.0] - 2024-08-03
+- [#1](https://github.com/cyb-/slack-builder/pull/1): Set the `section` text with a `text` block holding a `mrkdwn` or `plain_text` element
+
+## [0.1.0] - 2024-08-15
 
 - Initial release
+
+[Unreleased]: https://github.com/cyb-/slack-builder/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/cyb-/slack-builder/releases/tag/v0.1.0
