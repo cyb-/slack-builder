@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'configuration'
+require_relative 'evaluator/delegating'
 require_relative 'evaluator/instance_exec'
 
 module SlackBuilder

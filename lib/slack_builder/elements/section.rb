@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require_relative '../dsl'
 require_relative '../evaluator'
 require_relative 'base/element'
 require_relative 'base/concerns/collection'
@@ -11,9 +12,13 @@ require_relative 'image'
 module SlackBuilder
   module Elements
     class Section < Base::Element
+      include SlackBuilder::DSL
+
       TYPE = 'section'
 
       class Slot
+        include SlackBuilder::DSL
+
         private_class_method :new
 
         def self.build(&blk)

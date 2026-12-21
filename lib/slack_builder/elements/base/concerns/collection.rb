@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require_relative '../../../dsl'
 require_relative '../../../evaluator'
 require_relative '../element'
 
@@ -8,6 +9,8 @@ module SlackBuilder
     module Base
       module Concerns
         module Collection
+          include SlackBuilder::DSL
+
           def initialize(*args, **kwargs, &blk)
             @elements = []
             super(*args, **kwargs)
