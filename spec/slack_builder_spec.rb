@@ -71,5 +71,35 @@ RSpec.describe SlackBuilder do
         expect { message }.to change { evaluated }.from([]).to(expected_evaluated)
       end
     end
+
+    context 'with an evaluator calling the public methods only' do
+      subject { described_class.message(&blocks).to_a }
+
+      include_context 'with all blocks'
+
+      let(:public_proxy) do
+        Class.new(BasicObject) do
+          def initialize(dsl)
+            @dsl = dsl
+          end
+
+          def method_missing(name, ...)
+            @dsl.public_send(name, ...)
+          end
+
+          def respond_to_missing?(name, include_private = false)
+            @dsl.respond_to?(name, include_private)
+          end
+        end
+      end
+
+      before do
+        described_class.configure do |config|
+          config.evaluator = ->(dsl, &blk) { public_proxy.new(dsl).instance_exec(&blk) }
+        end
+      end
+
+      it { is_expected.to eq(expected_blocks) }
+    end
   end
 end

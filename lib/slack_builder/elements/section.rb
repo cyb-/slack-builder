@@ -36,8 +36,6 @@ module SlackBuilder
       class Accessory < Slot
         KEY = 'accessory'
 
-        private
-
         def button(...)
           assign InteractiveElements::Button.new(...)
         end
@@ -50,8 +48,6 @@ module SlackBuilder
       class Text < Slot
         KEY = 'text'
 
-        private
-
         def mrkdwn(...)
           assign TextElements::Markdown.new(...)
         end
@@ -63,8 +59,6 @@ module SlackBuilder
 
       class Fields
         include Base::Concerns::Collection
-
-        private
 
         def mrkdwn(...)
           add TextElements::Markdown.new(...)

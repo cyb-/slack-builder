@@ -25,6 +25,14 @@ RSpec.shared_context 'with all blocks' do
           image 'https://media.giphy.com/media/cYNjbM2MvPzM8raKvh/giphy.gif', alt_text: 'Bar'
         end
       end
+      section do
+        text do
+          plain_text 'Hello world :wave:'
+        end
+        accessory do
+          button 'Click me :bomb:', url: 'https://github.com/cyb-/slack-builder'
+        end
+      end
       video 'https://www.youtube.com/watch?v=PdaAHMztNVE', thumbnail_url: 'https://media.giphy.com/media/cYNjbM2MvPzM8raKvh/giphy.gif', alt_text: 'Foo', title: 'Bar :ok_hand:'
       divider
       rich_text do
@@ -147,6 +155,23 @@ RSpec.shared_context 'with all blocks' do
           type: 'image',
           image_url: 'https://media.giphy.com/media/cYNjbM2MvPzM8raKvh/giphy.gif',
           alt_text: 'Bar',
+        },
+      },
+      {
+        type: 'section',
+        text: {
+          type: 'plain_text',
+          text: 'Hello world :wave:',
+          emoji: true,
+        },
+        accessory: {
+          type: 'button',
+          text: {
+            type: 'plain_text',
+            text: 'Click me :bomb:',
+            emoji: true,
+          },
+          url: 'https://github.com/cyb-/slack-builder',
         },
       },
       {
