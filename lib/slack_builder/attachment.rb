@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
-require_relative 'elements/base/concerns/has_elements'
+require_relative 'elements/base/concerns/collection'
+require_relative 'elements/base/concerns/serializable'
 require_relative 'elements/actions'
 require_relative 'elements/divider'
 require_relative 'elements/header'
@@ -12,7 +13,8 @@ require_relative 'elements/video'
 
 module SlackBuilder
   class Attachment
-    include Elements::Base::Concerns::HasElements
+    include Elements::Base::Concerns::Collection
+    include Elements::Base::Concerns::Serializable
 
     def initialize(color: nil, &blk)
       @color = color.to_s unless color.nil?
