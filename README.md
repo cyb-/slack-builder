@@ -249,6 +249,65 @@ attachment.to_h
 # => { blocks: [...], color: '#666' }
 ```
 
+### Calling your own methods
+
+By default, the builders forward the methods they do not know to the object the block is written in, private methods included:
+
+```ruby
+require 'slack_builder'
+
+class DeployNotifier
+  attr_reader :deploy
+
+  def initialize(deploy)
+    @deploy = deploy
+  end
+
+  def payload
+    SlackBuilder.message deploy_notification do
+      header deploy.title
+      section deploy_notification
+      context do
+        mrkdwn "Image: `#{image_reference}`"
+      end
+    end
+  end
+
+  private
+
+  def deploy_notification
+    "*#{deploy.version}* is live on #{deploy.environment}"
+  end
+
+  def image_reference
+    "#{deploy.image_repository}:#{deploy.image_tag}"
+  end
+end
+
+DeployNotifier.new(deploy).payload.to_h
+# => { text: '...', blocks: [...] }
+```
+
+> [!NOTE]
+> A method the builder knows, `Kernel`'s included, wins over yours: in a `rich_text` section, `link` adds a link element and `type` returns `'rich_text_section'`. The instance variables of your object are not visible in the blocks: read them through a method or a local variable.
+
+### Configuration
+
+The evaluator set with `SlackBuilder.configure` evaluates every DSL block. It's any object responding to `call(dsl, &blk)`, where `dsl` is the builder the block is written for. The builders do not use its return value.
+
+| Evaluator                                       | Behavior                                                                                                        |
+|-------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| `SlackBuilder::Evaluator::Delegating` (default) | Evaluates the block with the builder as `self`, and forwards the methods it does not know to the block receiver |
+| `SlackBuilder::Evaluator::InstanceExec`         | Evaluates the block with the builder as `self` only: an unknown method raises a `NameError`                     |
+
+```ruby
+SlackBuilder.configure do |config|
+  config.evaluator = SlackBuilder::Evaluator::InstanceExec
+end
+```
+
+Every DSL method is public, so your own evaluator can call them from outside the builder.
+
 ### Sending messages
 
 > [!NOTE]
