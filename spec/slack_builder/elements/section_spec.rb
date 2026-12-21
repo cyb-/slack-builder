@@ -7,12 +7,14 @@ RSpec.describe SlackBuilder::Elements::Section do
 
   let(:blocks) do
     proc do
-      plain_text 'Hello'
-      mrkdwn 'World'
+      fields do
+        plain_text 'Hello'
+        mrkdwn 'World'
+      end
     end
   end
 
-  let(:expected_blocks) do
+  let(:expected_fields) do
     [
       {
         type: 'plain_text',
@@ -33,11 +35,28 @@ RSpec.describe SlackBuilder::Elements::Section do
     let(:expected_attributes) do
       {
         type: 'section',
-        fields: expected_blocks,
+        fields: expected_fields,
       }
     end
 
     it { is_expected.to eq(expected_attributes) }
+
+    context 'without fields' do
+      let(:element) { described_class.new('Hello world') }
+
+      let(:expected_attributes) do
+        {
+          type: 'section',
+          text: {
+            type: 'mrkdwn',
+            text: 'Hello world',
+            verbatim: false,
+          },
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
 
     context 'with a text' do
       let(:element) { described_class.new('Hello world', verbatim: true, &blocks) }
@@ -50,7 +69,7 @@ RSpec.describe SlackBuilder::Elements::Section do
             text: 'Hello world',
             verbatim: true,
           },
-          fields: expected_blocks,
+          fields: expected_fields,
         }
       end
 
@@ -60,8 +79,10 @@ RSpec.describe SlackBuilder::Elements::Section do
     context 'with an accessory' do
       let(:blocks) do
         proc do
-          plain_text 'Hello'
-          mrkdwn 'World'
+          fields do
+            plain_text 'Hello'
+            mrkdwn 'World'
+          end
 
           accessory do
             image 'https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo bar baz' # ignored
@@ -73,7 +94,7 @@ RSpec.describe SlackBuilder::Elements::Section do
       let(:expected_attributes) do
         {
           type: 'section',
-          fields: expected_blocks,
+          fields: expected_fields,
           accessory: {
             type: 'button',
             text: {
@@ -90,6 +111,23 @@ RSpec.describe SlackBuilder::Elements::Section do
     end
   end
 
-  include_examples 'collection element'
+  describe '.new' do
+    context 'with two fields blocks' do
+      let(:blocks) do
+        proc do
+          fields do
+            mrkdwn 'Foo'
+          end
+
+          fields do
+            mrkdwn 'Bar'
+          end
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'Section fields are already set') }
+    end
+  end
+
   include_examples 'serializable element'
 end
