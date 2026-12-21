@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative '../../../dsl'
+require_relative '../../../evaluator'
 require_relative '../element'
 
 module SlackBuilder
@@ -7,6 +9,8 @@ module SlackBuilder
     module Base
       module Concerns
         module Collection
+          include SlackBuilder::DSL
+
           def initialize(*args, **kwargs, &blk)
             @elements = []
             super(*args, **kwargs)
@@ -30,7 +34,7 @@ module SlackBuilder
           end
 
           def append(&blk)
-            instance_exec(&blk) if block_given?
+            SlackBuilder::Evaluator.call(self, &blk) if block_given?
           end
 
           private

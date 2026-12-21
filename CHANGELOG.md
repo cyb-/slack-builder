@@ -10,6 +10,9 @@
 ### Features
 
 - [#1](https://github.com/cyb-/slack-builder/pull/1): Set the `section` text with a `text` block holding a `mrkdwn` or `plain_text` element
+- [#2](https://github.com/cyb-/slack-builder/pull/2): Forward unknown DSL methods to the block receiver
+  - Configure the evaluator with `SlackBuilder.configure`: `SlackBuilder::Evaluator::InstanceExec` keeps the previous behavior
+  - Make every DSL method public, so that an evaluator can call them from outside the builder
 
 ## [0.1.0] - 2024-08-15
 

@@ -111,8 +111,6 @@ module SlackBuilder
         end
       end
 
-      protected
-
       def section(...)
         add Section.new(...) if block_given?
       end
