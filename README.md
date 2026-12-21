@@ -1,7 +1,7 @@
 # SlackBuilder
 
 [![Gem Version](https://badge.fury.io/rb/slack_builder.svg)](https://badge.fury.io/rb/slack_builder)
-[![CircleCI](https://circleci.com/gh/cyb-/beta-app/tree/main.svg?style=shield&circle-token=a8ff610f989095686162e979db5babf49f34539b)](https://circleci.com/gh/cyb-/slack-builder/?branch=main)
+[![CircleCI](https://dl.circleci.com/status-badge/img/gh/cyb-/slack-builder/tree/main.svg?style=shield)](https://dl.circleci.com/status-badge/redirect/gh/cyb-/slack-builder/tree/main)
 
 This gem aims to help generating [Slack](https://slack.com/) message payloads using [Block-kit API](https://api.slack.com/reference/block-kit/blocks) with kind of comfortable Ruby DSL focused on readability ¯\\_(ツ)_/¯
 
