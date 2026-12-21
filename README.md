@@ -10,8 +10,6 @@ This gem aims to help generate [Slack](https://slack.com/) message payloads usin
 |    | Block type                                                                                          | Available fields                                  |
 |----|-----------------------------------------------------------------------------------------------------|---------------------------------------------------|
 | ✅ | [`actions`](https://docs.slack.dev/reference/block-kit/blocks/actions-block/)                       | `elements`                                        |
-| ❌ | [`alert`](https://docs.slack.dev/reference/block-kit/blocks/alert-block/)                           |                                                   |
-| ❌ | [`auth_provider`](https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block/)           |                                                   |
 | ❌ | [`card`](https://docs.slack.dev/reference/block-kit/blocks/card-block/)                             |                                                   |
 | ❌ | [`carousel`](https://docs.slack.dev/reference/block-kit/blocks/carousel-block/)                     |                                                   |
 | ❌ | [`container`](https://docs.slack.dev/reference/block-kit/blocks/container-block/)                   |                                                   |
@@ -80,10 +78,8 @@ This gem aims to help generate [Slack](https://slack.com/) message payloads usin
 | ❌ | [`conversations_select`](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/)             |                                                            |
 | ❌ | [`datepicker`](https://docs.slack.dev/reference/block-kit/block-elements/date-picker-element/)                       |                                                            |
 | ❌ | [`datetimepicker`](https://docs.slack.dev/reference/block-kit/block-elements/datetime-picker-element/)               |                                                            |
-| ❌ | [`email_text_input`](https://docs.slack.dev/reference/block-kit/block-elements/email-input-element/)                 |                                                            |
 | ❌ | [`external_select`](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/)                  |                                                            |
 | ❌ | [`feedback_buttons`](https://docs.slack.dev/reference/block-kit/block-elements/feedback-buttons-element/)            |                                                            |
-| ❌ | [`file_input`](https://docs.slack.dev/reference/block-kit/block-elements/file-input-element/)                        |                                                            |
 | ❌ | [`icon_button`](https://docs.slack.dev/reference/block-kit/block-elements/icon-button-element/)                      |                                                            |
 | 🏗️ | [`image`](https://docs.slack.dev/reference/block-kit/block-elements/image-element/)                                  | `image_url`, `alt_text`                                    |
 | ❌ | [`multi_channels_select`](https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/)      |                                                            |
@@ -91,15 +87,12 @@ This gem aims to help generate [Slack](https://slack.com/) message payloads usin
 | ❌ | [`multi_external_select`](https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/)      |                                                            |
 | ❌ | [`multi_static_select`](https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/)        |                                                            |
 | ❌ | [`multi_users_select`](https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/)         |                                                            |
-| ❌ | [`number_input`](https://docs.slack.dev/reference/block-kit/block-elements/number-input-element/)                    |                                                            |
 | ❌ | [`overflow`](https://docs.slack.dev/reference/block-kit/block-elements/overflow-menu-element/)                       |                                                            |
 | ❌ | [`plain_text_input`](https://docs.slack.dev/reference/block-kit/block-elements/plain-text-input-element/)            |                                                            |
 | ❌ | [`radio_buttons`](https://docs.slack.dev/reference/block-kit/block-elements/radio-button-group-element/)             |                                                            |
-| ❌ | [`rich_text_input`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-input-element/)              |                                                            |
 | ❌ | [`static_select`](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/)                    |                                                            |
 | ❌ | [`timepicker`](https://docs.slack.dev/reference/block-kit/block-elements/time-picker-element/)                       |                                                            |
 | ❌ | [`url`](https://docs.slack.dev/reference/block-kit/block-elements/url-source-element/)                               |                                                            |
-| ❌ | [`url_text_input`](https://docs.slack.dev/reference/block-kit/block-elements/url-input-element/)                     |                                                            |
 | ❌ | [`users_select`](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/)                     |                                                            |
 | ❌ | [`workflow_button`](https://docs.slack.dev/reference/block-kit/block-elements/workflow-button-element/)              |                                                            |
 
