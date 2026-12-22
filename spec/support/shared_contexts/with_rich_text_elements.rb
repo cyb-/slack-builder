@@ -12,6 +12,10 @@ RSpec.shared_context 'with rich_text elements' do
       usergroup 'SLACK_USERGROUP_ID', client_highlight: true, highlight: true, italic: true
       channel 'SLACK_CHANNEL_ID', client_highlight: true, bold: true, strike: true
       date 42, format: '{day_divider_pretty}', url: 'https://example.com'
+      tag 'Deployed', color: :green, bold: true
+      team 'SLACK_TEAM_ID', italic: true
+      message_mention 'SLACK_CHANNEL_ID', message_ts: '1712345678.000100', text: 'the release thread'
+      attachment_mention 'https://example.com/tasks/42', text: 'Task #42', app_id: 'SLACK_APP_ID'
     end
   end
 
@@ -75,6 +79,33 @@ RSpec.shared_context 'with rich_text elements' do
         timestamp: 42,
         format: '{day_divider_pretty}',
         url: 'https://example.com',
+      },
+      {
+        type: 'tag',
+        text: 'Deployed',
+        color: 'green',
+        style: {
+          bold: true,
+        },
+      },
+      {
+        type: 'team',
+        team_id: 'SLACK_TEAM_ID',
+        style: {
+          italic: true,
+        },
+      },
+      {
+        type: 'message_mention',
+        channel_id: 'SLACK_CHANNEL_ID',
+        message_ts: '1712345678.000100',
+        text: 'the release thread',
+      },
+      {
+        type: 'attachment_mention',
+        url: 'https://example.com/tasks/42',
+        text: 'Task #42',
+        app_id: 'SLACK_APP_ID',
       },
     ]
   end
