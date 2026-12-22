@@ -14,6 +14,13 @@
   - Configure the evaluator with `SlackBuilder.configure`: `SlackBuilder::Evaluator::InstanceExec` keeps the previous behavior
   - Make every DSL method public, so that an evaluator can call them from outside the builder
 
+### Fixes
+
+- [#6](https://github.com/cyb-/slack-builder/pull/6): Add the missing `style` properties to the rich text elements
+  - Accept `underline` on `text`, `link`, `user`, `channel` and `usergroup`
+  - Accept `highlight`, `client_highlight` and `unlink` on `text` and `link`
+  - Accept a `style` object on `broadcast`, `color`, `emoji` and `date`, with `code` on `date`
+
 ## [0.1.0] - 2024-08-15
 
 - Initial release
