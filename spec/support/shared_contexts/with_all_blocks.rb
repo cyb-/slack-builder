@@ -131,6 +131,17 @@ RSpec.shared_context 'with all blocks' do
         divider
       end
       markdown "## Summary\n\n**3** deploys today, see [the dashboard](https://example.com)"
+      task_card 'search_logs', title: 'Search the deploy logs', status: :complete, icon: :bug do
+        details do
+          section { text 'Searched 3 services' }
+        end
+        output do
+          section { text 'No errors found', bold: true }
+        end
+        sources do
+          url 'https://example.com/logs', text: 'Deploy logs'
+        end
+      end
     end
   end
 
@@ -510,6 +521,28 @@ RSpec.shared_context 'with all blocks' do
       {
         type: 'markdown',
         text: "## Summary\n\n**3** deploys today, see [the dashboard](https://example.com)",
+      },
+      {
+        type: 'task_card',
+        task_id: 'search_logs',
+        title: 'Search the deploy logs',
+        status: 'complete',
+        details: {
+          type: 'rich_text',
+          elements: [
+            { type: 'rich_text_section', elements: [{ type: 'text', text: 'Searched 3 services' }] },
+          ],
+        },
+        output: {
+          type: 'rich_text',
+          elements: [
+            { type: 'rich_text_section', elements: [{ type: 'text', text: 'No errors found', style: { bold: true } }] },
+          ],
+        },
+        sources: [
+          { type: 'url', url: 'https://example.com/logs', text: 'Deploy logs' },
+        ],
+        icon: { type: 'icon', name: 'bug' },
       },
     ]
   end

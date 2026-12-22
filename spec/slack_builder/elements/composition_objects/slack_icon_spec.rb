@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
-require 'slack_builder/elements/composition_objects/slack_icon'
 
 RSpec.describe SlackBuilder::Elements::CompositionObjects::SlackIcon do
   subject(:element) { described_class.new(:bug) }
