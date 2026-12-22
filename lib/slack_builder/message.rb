@@ -1,14 +1,14 @@
 # frozen_string_literal: true
 
 require_relative 'attachment'
-require_relative 'elements/actions'
-require_relative 'elements/divider'
-require_relative 'elements/header'
-require_relative 'elements/image'
-require_relative 'elements/context'
-require_relative 'elements/rich_text'
-require_relative 'elements/section'
-require_relative 'elements/video'
+require_relative 'blocks/actions'
+require_relative 'blocks/context'
+require_relative 'blocks/divider'
+require_relative 'blocks/header'
+require_relative 'blocks/image'
+require_relative 'blocks/rich_text'
+require_relative 'blocks/section'
+require_relative 'blocks/video'
 require_relative 'elements/base/concerns/collection'
 require_relative 'elements/base/concerns/serializable'
 
@@ -16,6 +16,14 @@ module SlackBuilder
   class Message
     include Elements::Base::Concerns::Collection
     include Elements::Base::Concerns::Serializable
+    include Blocks::Actions
+    include Blocks::Context
+    include Blocks::Divider
+    include Blocks::Header
+    include Blocks::Image
+    include Blocks::RichText
+    include Blocks::Section
+    include Blocks::Video
 
     def initialize(text = nil, &blk)
       @text = text unless text.nil?
@@ -37,38 +45,6 @@ module SlackBuilder
       Attachment.new(...).tap do |a|
         @attachments << a
       end
-    end
-
-    def actions(...)
-      add Elements::Actions.new(...) if block_given?
-    end
-
-    def context(...)
-      add Elements::Context.new(...) if block_given?
-    end
-
-    def divider(...)
-      add Elements::Divider.new(...)
-    end
-
-    def header(...)
-      add Elements::Header.new(...)
-    end
-
-    def image(...)
-      add Elements::Image.new(...)
-    end
-
-    def rich_text(...)
-      add Elements::RichText.new(...) if block_given?
-    end
-
-    def section(...)
-      add Elements::Section.new(...)
-    end
-
-    def video(...)
-      add Elements::Video.new(...)
     end
   end
 end

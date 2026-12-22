@@ -38,3 +38,14 @@ Style/TrailingCommaInArrayLiteral:
 Style/TrailingCommaInHashLiteral:
   EnforcedStyleForMultiline: consistent_comma
 
+Metrics/AbcSize:
+  AllowedMethods: [initialize, to_h]
+
+Metrics/CyclomaticComplexity:
+  AllowedMethods: [initialize, to_h]
+
+Metrics/MethodLength:
+  AllowedMethods: [initialize, to_h]
+
+Metrics/PerceivedComplexity:
+  AllowedMethods: [initialize, to_h]

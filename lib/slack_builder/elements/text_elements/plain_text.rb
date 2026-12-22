@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-require_relative '../base/text'
+require_relative '../base/text_element'
 
 module SlackBuilder
   module Elements
     module TextElements
-      class PlainText < Base::Text
+      class PlainText < Base::TextElement
         TYPE = 'plain_text'
 
         def initialize(*args, emoji: true, **kwargs)

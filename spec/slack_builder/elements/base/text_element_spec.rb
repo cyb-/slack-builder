@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::Base::Text do
+RSpec.describe SlackBuilder::Elements::Base::TextElement do
   subject(:element) { klass.new('Foo bar baz') }
 
   let(:klass) do
