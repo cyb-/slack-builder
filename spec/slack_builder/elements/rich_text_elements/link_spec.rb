@@ -54,7 +54,7 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::Link do
     end
 
     context 'with all styles' do
-      let(:element) { described_class.new('Hello', url: 'https://example.com', bold: true, italic: true, strike: true, code: true) }
+      let(:element) { described_class.new('Hello', url: 'https://example.com', bold: true, italic: true, strike: true, underline: true, code: true) }
 
       let(:expected_attributes) do
         {
@@ -66,6 +66,7 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::Link do
             bold: true,
             italic: true,
             strike: true,
+            underline: true,
             code: true,
           },
         }
