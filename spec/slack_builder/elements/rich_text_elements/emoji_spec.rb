@@ -17,6 +17,20 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::Emoji do
 
     it { is_expected.to eq(expected_attributes) }
 
+    context 'with unicode option' do
+      let(:element) { described_class.new(:wave, unicode: '1f44b') }
+
+      let(:expected_attributes) do
+        {
+          type: 'emoji',
+          name: 'wave',
+          unicode: '1f44b',
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
     context 'with some styles' do
       let(:element) { described_class.new(:wave, bold: true, highlight: true) }
 

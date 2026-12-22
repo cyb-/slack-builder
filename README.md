@@ -54,7 +54,7 @@ This gem aims to help generate [Slack](https://slack.com/) message payloads usin
 | ❌ | [`citation`](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/)                           |                                                                           |
 | ✅ | [`color`](https://docs.slack.dev/reference/block-kit/block-elements/color-element/)                                 | `value`, `style`                                                          |
 | ✅ | [`date`](https://docs.slack.dev/reference/block-kit/block-elements/date-element/)                                   | `timestamp`, `format`, `timezone`, `url`, `fallback`, `style`             |
-| ✅ | [`emoji`](https://docs.slack.dev/reference/block-kit/block-elements/emoji-element/)                                 | `name`, `style`                                                           |
+| ✅ | [`emoji`](https://docs.slack.dev/reference/block-kit/block-elements/emoji-element/)                                 | `name`, `unicode`, `style`                                                |
 | ❌ | [`file`](https://docs.slack.dev/reference/block-kit/block-elements/file-element/)                                   |                                                                           |
 | ✅ | [`link`](https://docs.slack.dev/reference/block-kit/block-elements/link-element/)                                   | `text`, `url`, `unsafe`, `from_llm`, `is_slack_url`, `truncated`, `style` |
 | ❌ | [`list_record`](https://docs.slack.dev/reference/block-kit/block-elements/list-record-element/)                     |                                                                           |

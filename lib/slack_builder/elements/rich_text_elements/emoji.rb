@@ -13,13 +13,16 @@ module SlackBuilder
 
         TYPE = 'emoji'
 
-        def initialize(name, ...)
+        def initialize(name, unicode: nil, **kwargs)
           @name = name&.to_s
-          super(...)
+          @unicode = unicode unless unicode.nil?
+          super(**kwargs)
         end
 
         def to_h
-          super.merge(name: @name)
+          super.merge(name: @name).tap do |h|
+            h[:unicode] = @unicode if defined?(@unicode)
+          end
         end
       end
     end
