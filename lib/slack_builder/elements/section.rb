@@ -3,6 +3,7 @@
 require_relative '../dsl'
 require_relative '../evaluator'
 require_relative 'base/element'
+require_relative 'base/slot'
 require_relative 'base/concerns/collection'
 require_relative 'interactive_elements/button'
 require_relative 'text_elements/markdown'
@@ -16,49 +17,27 @@ module SlackBuilder
 
       TYPE = 'section'
 
-      class Slot
-        include SlackBuilder::DSL
-
-        private_class_method :new
-
-        def self.build(&blk)
-          new.tap { |slot| SlackBuilder::Evaluator.call(slot, &blk) }
-        end
-
-        def to_h
-          @element.to_h
-        end
-
-        private
-
-        def assign(element)
-          raise ArgumentError, "Section #{self.class::KEY} accepts a single element" if defined?(@element)
-
-          @element = element
-        end
-      end
-
-      class Accessory < Slot
-        KEY = 'accessory'
+      class Accessory < Base::Slot
+        LABEL = 'Section accessory'
 
         def button(...)
-          assign InteractiveElements::Button.new(...)
+          add InteractiveElements::Button.new(...)
         end
 
         def image(...)
-          assign Image.new(...)
+          add Image.new(...)
         end
       end
 
-      class Text < Slot
-        KEY = 'text'
+      class Text < Base::Slot
+        LABEL = 'Section text'
 
         def mrkdwn(...)
-          assign TextElements::Markdown.new(...)
+          add TextElements::Markdown.new(...)
         end
 
         def plain_text(...)
-          assign TextElements::PlainText.new(...)
+          add TextElements::PlainText.new(...)
         end
       end
 
