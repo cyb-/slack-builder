@@ -1,19 +1,25 @@
 # frozen_string_literal: true
 
 require_relative '../base/element'
+require_relative 'concerns/has_highlight_style'
+require_relative 'concerns/has_text_style'
 
 module SlackBuilder
   module Elements
     module RichTextElements
       class Date < Base::Element
+        include Concerns::HasTextStyle
+        include Concerns::HasHighlightStyle
+
         TYPE = 'date'
 
-        def initialize(timestamp, format:, url: nil, fallback: nil, **kwargs)
+        def initialize(timestamp, format:, url: nil, fallback: nil, code: false, **kwargs)
           @timestamp = timestamp
           @format = format
           @url = url unless url.nil?
           @fallback = fallback unless fallback.nil?
           super(**kwargs)
+          style.merge!(code: code)
         end
 
         def to_h

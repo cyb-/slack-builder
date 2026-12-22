@@ -47,6 +47,48 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::Date do
 
       it { is_expected.to eq(expected_attributes) }
     end
+
+    context 'with some styles' do
+      let(:element) { described_class.new(42, format: '{foo}', bold: true, code: true) }
+
+      let(:expected_attributes) do
+        {
+          type: 'date',
+          timestamp: 42,
+          format: '{foo}',
+          style: {
+            bold: true,
+            code: true,
+          },
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
+    context 'with all styles' do
+      let(:element) { described_class.new(42, format: '{foo}', bold: true, italic: true, strike: true, underline: true, highlight: true, client_highlight: true, unlink: true, code: true) }
+
+      let(:expected_attributes) do
+        {
+          type: 'date',
+          timestamp: 42,
+          format: '{foo}',
+          style: {
+            bold: true,
+            italic: true,
+            strike: true,
+            underline: true,
+            highlight: true,
+            client_highlight: true,
+            unlink: true,
+            code: true,
+          },
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
   end
 
   include_examples 'serializable element'

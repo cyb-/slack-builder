@@ -81,6 +81,7 @@ RSpec.shared_context 'with all blocks' do
         section do
           text 'Shipped', underline: true, highlight: true
           broadcast :here, bold: true
+          date 1_712_345_678, format: '{time}', code: true
         end
       end
     end
@@ -362,6 +363,7 @@ RSpec.shared_context 'with all blocks' do
             elements: [
               { type: 'text', text: 'Shipped', style: { underline: true, highlight: true } },
               { type: 'broadcast', range: 'here', style: { bold: true } },
+              { type: 'date', timestamp: 1_712_345_678, format: '{time}', style: { code: true } },
             ],
           },
         ],
