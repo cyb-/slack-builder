@@ -7,30 +7,30 @@ This gem aims to help generate [Slack](https://slack.com/) message payloads usin
 
 ### Available blocks
 
-|    | Block type                                                                                          | Available fields                                  |
-|----|-----------------------------------------------------------------------------------------------------|---------------------------------------------------|
-| ✅ | [`actions`](https://docs.slack.dev/reference/block-kit/blocks/actions-block/)                       | `elements`                                        |
-| ❌ | [`card`](https://docs.slack.dev/reference/block-kit/blocks/card-block/)                             |                                                   |
-| ❌ | [`carousel`](https://docs.slack.dev/reference/block-kit/blocks/carousel-block/)                     |                                                   |
-| ❌ | [`container`](https://docs.slack.dev/reference/block-kit/blocks/container-block/)                   |                                                   |
-| ✅ | [`context`](https://docs.slack.dev/reference/block-kit/blocks/context-block/)                       | `elements`                                        |
-| ❌ | [`context_actions`](https://docs.slack.dev/reference/block-kit/blocks/context-actions-block/)       |                                                   |
-| ❌ | [`data_table`](https://docs.slack.dev/reference/block-kit/blocks/data-table-block/)                 |                                                   |
-| ❌ | [`data_visualization`](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block/) |                                                   |
-| ✅ | [`divider`](https://docs.slack.dev/reference/block-kit/blocks/divider-block/)                       | *N/A*                                             |
-| ❌ | [`file`](https://docs.slack.dev/reference/block-kit/blocks/file-block/)                             |                                                   |
-| ✅ | [`header`](https://docs.slack.dev/reference/block-kit/blocks/header-block/)                         | `text`                                            |
-| 🏗️ | [`image`](https://docs.slack.dev/reference/block-kit/blocks/image-block/)                           | `image_url`, `alt_text`, `title`                  |
-| ❌ | [`input`](https://docs.slack.dev/reference/block-kit/blocks/input-block/)                           |                                                   |
-| ❌ | [`layout`](https://docs.slack.dev/reference/block-kit/blocks/layout-block/)                         |                                                   |
-| ✅ | [`markdown`](https://docs.slack.dev/reference/block-kit/blocks/markdown-block/)                     | `text`                                            |
-| ❌ | [`plan`](https://docs.slack.dev/reference/block-kit/blocks/plan-block/)                             |                                                   |
-| ❌ | [`question`](https://docs.slack.dev/reference/block-kit/blocks/question-block/)                     |                                                   |
-| ✅ | [`rich_text`](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block/)                   | `elements`                                        |
-| ✅ | [`section`](https://docs.slack.dev/reference/block-kit/blocks/section-block/)                       | `text`, `fields`, `accessory`                     |
-| ❌ | [`table`](https://docs.slack.dev/reference/block-kit/blocks/table-block/)                           |                                                   |
-| ❌ | [`task_card`](https://docs.slack.dev/reference/block-kit/blocks/task-card-block/)                   |                                                   |
-| 🏗️ | [`video`](https://docs.slack.dev/reference/block-kit/blocks/video-block/)                           | `video_url`, `thumbnail_url`, `alt_text`, `title` |
+|    | Block type                                                                                          | Available fields                                                                                                                     |
+|----|-----------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
+| ✅ | [`actions`](https://docs.slack.dev/reference/block-kit/blocks/actions-block/)                       | `elements`                                                                                                                           |
+| ❌ | [`card`](https://docs.slack.dev/reference/block-kit/blocks/card-block/)                             |                                                                                                                                      |
+| ❌ | [`carousel`](https://docs.slack.dev/reference/block-kit/blocks/carousel-block/)                     |                                                                                                                                      |
+| ✅ | [`container`](https://docs.slack.dev/reference/block-kit/blocks/container-block/)                   | `title`, `rich_text_title`, `subtitle`, `child_blocks`, `width`, `icon`, `is_collapsible`, `default_collapsed`, `has_header_divider` |
+| ✅ | [`context`](https://docs.slack.dev/reference/block-kit/blocks/context-block/)                       | `elements`                                                                                                                           |
+| ❌ | [`context_actions`](https://docs.slack.dev/reference/block-kit/blocks/context-actions-block/)       |                                                                                                                                      |
+| ❌ | [`data_table`](https://docs.slack.dev/reference/block-kit/blocks/data-table-block/)                 |                                                                                                                                      |
+| ❌ | [`data_visualization`](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block/) |                                                                                                                                      |
+| ✅ | [`divider`](https://docs.slack.dev/reference/block-kit/blocks/divider-block/)                       | *N/A*                                                                                                                                |
+| ❌ | [`file`](https://docs.slack.dev/reference/block-kit/blocks/file-block/)                             |                                                                                                                                      |
+| ✅ | [`header`](https://docs.slack.dev/reference/block-kit/blocks/header-block/)                         | `text`                                                                                                                               |
+| 🏗️ | [`image`](https://docs.slack.dev/reference/block-kit/blocks/image-block/)                           | `image_url`, `alt_text`, `title`                                                                                                     |
+| ❌ | [`input`](https://docs.slack.dev/reference/block-kit/blocks/input-block/)                           |                                                                                                                                      |
+| ❌ | [`layout`](https://docs.slack.dev/reference/block-kit/blocks/layout-block/)                         |                                                                                                                                      |
+| ✅ | [`markdown`](https://docs.slack.dev/reference/block-kit/blocks/markdown-block/)                     | `text`                                                                                                                               |
+| ❌ | [`plan`](https://docs.slack.dev/reference/block-kit/blocks/plan-block/)                             |                                                                                                                                      |
+| ❌ | [`question`](https://docs.slack.dev/reference/block-kit/blocks/question-block/)                     |                                                                                                                                      |
+| ✅ | [`rich_text`](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block/)                   | `elements`                                                                                                                           |
+| ✅ | [`section`](https://docs.slack.dev/reference/block-kit/blocks/section-block/)                       | `text`, `fields`, `accessory`                                                                                                        |
+| ❌ | [`table`](https://docs.slack.dev/reference/block-kit/blocks/table-block/)                           |                                                                                                                                      |
+| ❌ | [`task_card`](https://docs.slack.dev/reference/block-kit/blocks/task-card-block/)                   |                                                                                                                                      |
+| 🏗️ | [`video`](https://docs.slack.dev/reference/block-kit/blocks/video-block/)                           | `video_url`, `thumbnail_url`, `alt_text`, `title`                                                                                    |
 
 ### Rich text blocks
 

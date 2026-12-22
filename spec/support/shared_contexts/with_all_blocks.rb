@@ -114,6 +114,22 @@ RSpec.shared_context 'with all blocks' do
           attachment_mention 'https://example.com/tasks/42', text: 'Task #42', app_id: 'A0123ABC'
         end
       end
+      container 'Deploy #42', width: :wide, is_collapsible: true do
+        subtitle { mrkdwn '*production*' }
+        icon 'https://example.com/logo.png', alt_text: 'App logo'
+        header 'Summary'
+        section 'All checks passed :white_check_mark:'
+        actions do
+          button 'Open', url: 'https://example.com/deploys/42'
+        end
+      end
+      container do
+        rich_text_title do
+          section { text 'Checks' }
+        end
+        subtitle { plain_text 'All green' }
+        divider
+      end
       markdown "## Summary\n\n**3** deploys today, see [the dashboard](https://example.com)"
     end
   end
@@ -461,6 +477,35 @@ RSpec.shared_context 'with all blocks' do
             ],
           },
         ],
+      },
+      {
+        type: 'container',
+        title: { type: 'plain_text', text: 'Deploy #42', emoji: true },
+        subtitle: { type: 'mrkdwn', text: '*production*', verbatim: false },
+        width: 'wide',
+        is_collapsible: true,
+        icon: { type: 'image', image_url: 'https://example.com/logo.png', alt_text: 'App logo' },
+        child_blocks: [
+          { type: 'header', text: { type: 'plain_text', text: 'Summary', emoji: true } },
+          { type: 'section', text: { type: 'mrkdwn', text: 'All checks passed :white_check_mark:', verbatim: false } },
+          {
+            type: 'actions',
+            elements: [
+              { type: 'button', text: { type: 'plain_text', text: 'Open', emoji: true }, url: 'https://example.com/deploys/42' },
+            ],
+          },
+        ],
+      },
+      {
+        type: 'container',
+        rich_text_title: {
+          type: 'rich_text',
+          elements: [
+            { type: 'rich_text_section', elements: [{ type: 'text', text: 'Checks' }] },
+          ],
+        },
+        subtitle: { type: 'plain_text', text: 'All green', emoji: true },
+        child_blocks: [{ type: 'divider' }],
       },
       {
         type: 'markdown',
