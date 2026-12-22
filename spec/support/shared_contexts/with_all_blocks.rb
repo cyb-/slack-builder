@@ -77,6 +77,13 @@ RSpec.shared_context 'with all blocks' do
       actions do
         button 'Click me :bomb:', url: 'https://github.com/cyb-/slack-builder', style: :danger
       end
+      rich_text do
+        section do
+          text 'Shipped', underline: true, highlight: true
+          broadcast :here, bold: true
+          date 1_712_345_678, format: '{time}', code: true
+        end
+      end
     end
   end
 
@@ -345,6 +352,19 @@ RSpec.shared_context 'with all blocks' do
             },
             url: 'https://github.com/cyb-/slack-builder',
             style: 'danger',
+          },
+        ],
+      },
+      {
+        type: 'rich_text',
+        elements: [
+          {
+            type: 'rich_text_section',
+            elements: [
+              { type: 'text', text: 'Shipped', style: { underline: true, highlight: true } },
+              { type: 'broadcast', range: 'here', style: { bold: true } },
+              { type: 'date', timestamp: 1_712_345_678, format: '{time}', style: { code: true } },
+            ],
           },
         ],
       },

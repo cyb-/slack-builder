@@ -35,7 +35,7 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::User do
     end
 
     context 'with all styles' do
-      let(:element) { described_class.new('ABC42', bold: true, italic: true, strike: true, highlight: true, client_highlight: true, unlink: true) }
+      let(:element) { described_class.new('ABC42', bold: true, italic: true, strike: true, underline: true, highlight: true, client_highlight: true, unlink: true) }
 
       let(:expected_attributes) do
         {
@@ -45,6 +45,7 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::User do
             bold: true,
             italic: true,
             strike: true,
+            underline: true,
             highlight: true,
             client_highlight: true,
             unlink: true,
