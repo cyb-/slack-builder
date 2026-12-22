@@ -60,7 +60,7 @@ This gem aims to help generate [Slack](https://slack.com/) message payloads usin
 | ❌ | [`list_record`](https://docs.slack.dev/reference/block-kit/block-elements/list-record-element/)                     |                                                                           |
 | ❌ | [`message_mention`](https://docs.slack.dev/reference/block-kit/block-elements/message-mention-element/)             |                                                                           |
 | ❌ | [`salesforce_data_field`](https://docs.slack.dev/reference/block-kit/block-elements/salesforce-data-field-element/) |                                                                           |
-| ❌ | [`tag`](https://docs.slack.dev/reference/block-kit/block-elements/tag-element/)                                     |                                                                           |
+| ✅ | [`tag`](https://docs.slack.dev/reference/block-kit/block-elements/tag-element/)                                     | `text`, `color`, `style`                                                  |
 | ❌ | [`team`](https://docs.slack.dev/reference/block-kit/block-elements/team-element/)                                   |                                                                           |
 | ✅ | [`text`](https://docs.slack.dev/reference/block-kit/block-elements/text-element/)                                   | `text`, `style`                                                           |
 | ✅ | [`user`](https://docs.slack.dev/reference/block-kit/block-elements/user-element/)                                   | `user_id`, `style`, `from_llm`                                            |

@@ -12,6 +12,7 @@ RSpec.shared_context 'with rich_text elements' do
       usergroup 'SLACK_USERGROUP_ID', client_highlight: true, highlight: true, italic: true
       channel 'SLACK_CHANNEL_ID', client_highlight: true, bold: true, strike: true
       date 42, format: '{day_divider_pretty}', url: 'https://example.com'
+      tag 'Deployed', color: :green, bold: true
     end
   end
 
@@ -75,6 +76,14 @@ RSpec.shared_context 'with rich_text elements' do
         timestamp: 42,
         format: '{day_divider_pretty}',
         url: 'https://example.com',
+      },
+      {
+        type: 'tag',
+        text: 'Deployed',
+        color: 'green',
+        style: {
+          bold: true,
+        },
       },
     ]
   end

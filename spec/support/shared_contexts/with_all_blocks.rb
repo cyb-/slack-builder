@@ -106,6 +106,11 @@ RSpec.shared_context 'with all blocks' do
           end
         end
       end
+      rich_text do
+        section do
+          tag 'Deployed', color: :green, bold: true
+        end
+      end
     end
   end
 
@@ -436,6 +441,17 @@ RSpec.shared_context 'with all blocks' do
               deny: { type: 'plain_text', text: 'Cancel', emoji: true },
               style: 'danger',
             },
+          },
+        ],
+      },
+      {
+        type: 'rich_text',
+        elements: [
+          {
+            type: 'rich_text_section',
+            elements: [
+              { type: 'tag', text: 'Deployed', color: 'green', style: { bold: true } },
+            ],
           },
         ],
       },
