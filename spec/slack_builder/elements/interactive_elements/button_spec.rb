@@ -172,6 +172,103 @@ RSpec.describe SlackBuilder::Elements::InteractiveElements::Button do
 
       it { is_expected.to eq(expected_attributes) }
     end
+
+    context 'with a confirm' do
+      let(:element) do
+        described_class.new('Roll back') do
+          confirm 'Roll back the deploy?', text: 'This *cannot* be undone.', confirm: 'Roll back', deny: 'Cancel', style: :danger
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'button',
+          text: {
+            type: 'plain_text',
+            text: 'Roll back',
+            emoji: true,
+          },
+          confirm: {
+            title: {
+              type: 'plain_text',
+              text: 'Roll back the deploy?',
+              emoji: true,
+            },
+            text: {
+              type: 'mrkdwn',
+              text: 'This *cannot* be undone.',
+              verbatim: false,
+            },
+            confirm: {
+              type: 'plain_text',
+              text: 'Roll back',
+              emoji: true,
+            },
+            deny: {
+              type: 'plain_text',
+              text: 'Cancel',
+              emoji: true,
+            },
+            style: 'danger',
+          },
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+  end
+
+  describe '.new' do
+    context 'with two confirms' do
+      let(:element) do
+        described_class.new('Roll back') do
+          confirm 'Roll back the deploy?', confirm: 'Roll back', deny: 'Cancel'
+          confirm 'Really?', confirm: 'Yes', deny: 'No'
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'Button confirm is already set') }
+    end
+
+    context 'with a custom evaluator' do
+      around do |example|
+        evaluator = SlackBuilder.configuration.evaluator
+        example.run
+      ensure
+        SlackBuilder.configure { |config| config.evaluator = evaluator }
+      end
+
+      let(:element) do
+        described_class.new('Roll back') do
+          confirm 'Roll back the deploy?', confirm: 'Roll back', deny: 'Cancel' do
+            text { plain_text 'This cannot be undone.' }
+          end
+        end
+      end
+
+      let(:evaluated) { [] }
+
+      let(:expected_evaluated) do
+        [
+          described_class,
+          SlackBuilder::Elements::CompositionObjects::Confirm,
+          SlackBuilder::Elements::CompositionObjects::Confirm::Text,
+        ]
+      end
+
+      before do
+        SlackBuilder.configure do |config|
+          config.evaluator = lambda do |dsl, &blk|
+            evaluated << dsl.class
+            dsl.instance_exec(&blk)
+          end
+        end
+      end
+
+      it 'evaluates every DSL block through it' do
+        expect { element }.to change { evaluated }.from([]).to(expected_evaluated)
+      end
+    end
   end
 
   include_examples 'serializable element'
