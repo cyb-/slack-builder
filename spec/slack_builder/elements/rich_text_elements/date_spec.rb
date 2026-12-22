@@ -18,6 +18,21 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::Date do
 
     it { is_expected.to eq(expected_attributes) }
 
+    context 'with timezone option' do
+      let(:element) { described_class.new(42, format: '{foo}', timezone: 'America/New_York') }
+
+      let(:expected_attributes) do
+        {
+          type: 'date',
+          timestamp: 42,
+          format: '{foo}',
+          timezone: 'America/New_York',
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
     context 'with url option' do
       let(:element) { described_class.new(42, format: '{foo}', url: 'https://example.com') }
 

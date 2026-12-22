@@ -20,6 +20,12 @@
   - Accept `underline` on `text`, `link`, `user`, `channel` and `usergroup`
   - Accept `highlight`, `client_highlight` and `unlink` on `text` and `link`
   - Accept a `style` object on `broadcast`, `color`, `emoji` and `date`, with `code` on `date`
+- [#8](https://github.com/cyb-/slack-builder/pull/8): Add the missing fields to the rich text elements
+  - Accept `from_llm` on `user`, `channel` and `link`
+  - Accept `tab_id` on `channel`
+  - Accept `is_slack_url` and `truncated` on `link`
+  - Accept `timezone` on `date`
+  - Accept `unicode` on `emoji`
 
 ## [0.1.0] - 2024-08-15
 
