@@ -79,7 +79,7 @@ RSpec.shared_context 'with all blocks' do
       end
       rich_text do
         section do
-          text 'Shipped', underline: true
+          text 'Shipped', underline: true, highlight: true
         end
       end
     end
@@ -359,7 +359,7 @@ RSpec.shared_context 'with all blocks' do
           {
             type: 'rich_text_section',
             elements: [
-              { type: 'text', text: 'Shipped', style: { underline: true } },
+              { type: 'text', text: 'Shipped', style: { underline: true, highlight: true } },
             ],
           },
         ],
