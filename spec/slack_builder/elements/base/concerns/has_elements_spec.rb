@@ -14,7 +14,7 @@ RSpec.describe SlackBuilder::Elements::Base::Concerns::HasElements do
       include SlackBuilder::Elements::Base::Concerns::HasElements
       const_set('TYPE', 'hello')
 
-      const_set('TestElement', Class.new(SlackBuilder::Elements::Base::Text) do
+      const_set('TestElement', Class.new(SlackBuilder::Elements::Base::TextElement) do
         const_set('TYPE', 'world')
       end)
 

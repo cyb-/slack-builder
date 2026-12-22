@@ -5,7 +5,7 @@ require_relative 'element'
 module SlackBuilder
   module Elements
     module Base
-      class Text < Element
+      class TextElement < Element
         def initialize(text, ...)
           @text = text
           super(...)

@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
-require_relative '../base/text'
+require_relative '../base/text_element'
 require_relative 'concerns/has_style'
 require_relative 'concerns/has_text_style'
 
 module SlackBuilder
   module Elements
     module RichTextElements
-      class Text < Base::Text
+      class Text < Base::TextElement
         include Concerns::HasStyle
         include Concerns::HasTextStyle
 
