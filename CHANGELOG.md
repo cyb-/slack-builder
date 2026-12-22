@@ -17,6 +17,7 @@
   - Make `url` optional
   - Accept `value`, `agent_prompt`, `agent_prompt_display`, `visible_to_user_ids`, `disabled` and `disabled_reason`
   - Set a confirmation dialog with `confirm` in the button block
+- [#12](https://github.com/cyb-/slack-builder/pull/12): Add the `tag`, `team`, `message_mention` and `attachment_mention` rich text elements
 
 ### Fixes
 
