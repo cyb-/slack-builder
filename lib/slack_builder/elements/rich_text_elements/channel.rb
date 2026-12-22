@@ -13,13 +13,16 @@ module SlackBuilder
 
         TYPE = 'channel'
 
-        def initialize(channel_id, ...)
+        def initialize(channel_id, from_llm: nil, **kwargs)
           @channel_id = channel_id
-          super(...)
+          @from_llm = from_llm unless from_llm.nil?
+          super(**kwargs)
         end
 
         def to_h
-          super.merge(channel_id: @channel_id)
+          super.merge(channel_id: @channel_id).tap do |h|
+            h[:from_llm] = @from_llm if defined?(@from_llm)
+          end
         end
       end
     end

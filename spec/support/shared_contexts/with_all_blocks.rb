@@ -84,6 +84,11 @@ RSpec.shared_context 'with all blocks' do
           date 1_712_345_678, format: '{time}', code: true
         end
       end
+      rich_text do
+        section do
+          user 'SLACK_USER_ID', from_llm: true
+        end
+      end
     end
   end
 
@@ -364,6 +369,17 @@ RSpec.shared_context 'with all blocks' do
               { type: 'text', text: 'Shipped', style: { underline: true, highlight: true } },
               { type: 'broadcast', range: 'here', style: { bold: true } },
               { type: 'date', timestamp: 1_712_345_678, format: '{time}', style: { code: true } },
+            ],
+          },
+        ],
+      },
+      {
+        type: 'rich_text',
+        elements: [
+          {
+            type: 'rich_text_section',
+            elements: [
+              { type: 'user', user_id: 'SLACK_USER_ID', from_llm: true },
             ],
           },
         ],

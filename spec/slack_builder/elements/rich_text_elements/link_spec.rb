@@ -34,6 +34,22 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::Link do
       it { is_expected.to eq(expected_attributes) }
     end
 
+    context 'with from_llm option' do
+      let(:element) { described_class.new('Hello', url: 'https://example.com', from_llm: true) }
+
+      let(:expected_attributes) do
+        {
+          type: 'link',
+          text: 'Hello',
+          url: 'https://example.com',
+          unsafe: false,
+          from_llm: true,
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
     context 'with some styles' do
       let(:element) { described_class.new('Hello', url: 'https://example.com', bold: true, code: true) }
 

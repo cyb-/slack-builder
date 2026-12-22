@@ -17,6 +17,20 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::User do
 
     it { is_expected.to eq(expected_attributes) }
 
+    context 'with from_llm option' do
+      let(:element) { described_class.new('ABC42', from_llm: true) }
+
+      let(:expected_attributes) do
+        {
+          type: 'user',
+          user_id: 'ABC42',
+          from_llm: true,
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
     context 'with some styles' do
       let(:element) { described_class.new('ABC42', bold: true, highlight: true) }
 

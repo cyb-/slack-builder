@@ -8,14 +8,17 @@ module SlackBuilder
       class Link < Text
         TYPE = 'link'
 
-        def initialize(*args, url:, unsafe: false, **kwargs)
+        def initialize(*args, url:, unsafe: false, from_llm: nil, **kwargs)
           @url = url
           @unsafe = unsafe
+          @from_llm = from_llm unless from_llm.nil?
           super(*args, **kwargs)
         end
 
         def to_h
-          super.merge(url: @url, unsafe: @unsafe)
+          super.merge(url: @url, unsafe: @unsafe).tap do |h|
+            h[:from_llm] = @from_llm if defined?(@from_llm)
+          end
         end
       end
     end

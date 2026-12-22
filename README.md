@@ -50,20 +50,20 @@ This gem aims to help generate [Slack](https://slack.com/) message payloads usin
 | ❌ | [`canvas`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-element/)                               |                                                   |
 | ❌ | [`canvas_message_unfurl`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element/) |                                                   |
 | ❌ | [`canvas_user_mention`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-user-mention-element/)     |                                                   |
-| ✅ | [`channel`](https://docs.slack.dev/reference/block-kit/block-elements/channel-element/)                             | `channel_id`, `style`                             |
+| ✅ | [`channel`](https://docs.slack.dev/reference/block-kit/block-elements/channel-element/)                             | `channel_id`, `style`, `from_llm`                 |
 | ❌ | [`citation`](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/)                           |                                                   |
 | ✅ | [`color`](https://docs.slack.dev/reference/block-kit/block-elements/color-element/)                                 | `value`, `style`                                  |
 | ✅ | [`date`](https://docs.slack.dev/reference/block-kit/block-elements/date-element/)                                   | `timestamp`, `format`, `url`, `fallback`, `style` |
 | ✅ | [`emoji`](https://docs.slack.dev/reference/block-kit/block-elements/emoji-element/)                                 | `name`, `style`                                   |
 | ❌ | [`file`](https://docs.slack.dev/reference/block-kit/block-elements/file-element/)                                   |                                                   |
-| ✅ | [`link`](https://docs.slack.dev/reference/block-kit/block-elements/link-element/)                                   | `text`, `url`, `unsafe`, `style`                  |
+| ✅ | [`link`](https://docs.slack.dev/reference/block-kit/block-elements/link-element/)                                   | `text`, `url`, `unsafe`, `from_llm`, `style`      |
 | ❌ | [`list_record`](https://docs.slack.dev/reference/block-kit/block-elements/list-record-element/)                     |                                                   |
 | ❌ | [`message_mention`](https://docs.slack.dev/reference/block-kit/block-elements/message-mention-element/)             |                                                   |
 | ❌ | [`salesforce_data_field`](https://docs.slack.dev/reference/block-kit/block-elements/salesforce-data-field-element/) |                                                   |
 | ❌ | [`tag`](https://docs.slack.dev/reference/block-kit/block-elements/tag-element/)                                     |                                                   |
 | ❌ | [`team`](https://docs.slack.dev/reference/block-kit/block-elements/team-element/)                                   |                                                   |
 | ✅ | [`text`](https://docs.slack.dev/reference/block-kit/block-elements/text-element/)                                   | `text`, `style`                                   |
-| ✅ | [`user`](https://docs.slack.dev/reference/block-kit/block-elements/user-element/)                                   | `user_id`, `style`                                |
+| ✅ | [`user`](https://docs.slack.dev/reference/block-kit/block-elements/user-element/)                                   | `user_id`, `style`, `from_llm`                    |
 | ✅ | [`usergroup`](https://docs.slack.dev/reference/block-kit/block-elements/usergroup-element/)                         | `usergroup_id`, `style`                           |
 | ❌ | [`work_object_mention`](https://docs.slack.dev/reference/block-kit/block-elements/work-object-mention-element/)     |                                                   |
 | ❌ | [`workflow_mention`](https://docs.slack.dev/reference/block-kit/block-elements/workflow-mention-element/)           |                                                   |
