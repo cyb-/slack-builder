@@ -23,7 +23,7 @@ This gem aims to help generate [Slack](https://slack.com/) message payloads usin
 | 🏗️ | [`image`](https://docs.slack.dev/reference/block-kit/blocks/image-block/)                           | `image_url`, `alt_text`, `title`                  |
 | ❌ | [`input`](https://docs.slack.dev/reference/block-kit/blocks/input-block/)                           |                                                   |
 | ❌ | [`layout`](https://docs.slack.dev/reference/block-kit/blocks/layout-block/)                         |                                                   |
-| ❌ | [`markdown`](https://docs.slack.dev/reference/block-kit/blocks/markdown-block/)                     |                                                   |
+| ✅ | [`markdown`](https://docs.slack.dev/reference/block-kit/blocks/markdown-block/)                     | `text`                                            |
 | ❌ | [`plan`](https://docs.slack.dev/reference/block-kit/blocks/plan-block/)                             |                                                   |
 | ❌ | [`question`](https://docs.slack.dev/reference/block-kit/blocks/question-block/)                     |                                                   |
 | ✅ | [`rich_text`](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block/)                   | `elements`                                        |
