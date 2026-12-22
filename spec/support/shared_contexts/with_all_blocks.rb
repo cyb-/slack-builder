@@ -87,6 +87,7 @@ RSpec.shared_context 'with all blocks' do
       rich_text do
         section do
           user 'SLACK_USER_ID', from_llm: true
+          channel 'SLACK_CHANNEL_ID', tab_id: 'SLACK_TAB_ID'
         end
       end
     end
@@ -380,6 +381,7 @@ RSpec.shared_context 'with all blocks' do
             type: 'rich_text_section',
             elements: [
               { type: 'user', user_id: 'SLACK_USER_ID', from_llm: true },
+              { type: 'channel', channel_id: 'SLACK_CHANNEL_ID', tab_id: 'SLACK_TAB_ID' },
             ],
           },
         ],

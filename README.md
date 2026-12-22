@@ -50,7 +50,7 @@ This gem aims to help generate [Slack](https://slack.com/) message payloads usin
 | ❌ | [`canvas`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-element/)                               |                                                   |
 | ❌ | [`canvas_message_unfurl`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element/) |                                                   |
 | ❌ | [`canvas_user_mention`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-user-mention-element/)     |                                                   |
-| ✅ | [`channel`](https://docs.slack.dev/reference/block-kit/block-elements/channel-element/)                             | `channel_id`, `style`, `from_llm`                 |
+| ✅ | [`channel`](https://docs.slack.dev/reference/block-kit/block-elements/channel-element/)                             | `channel_id`, `tab_id`, `style`, `from_llm`       |
 | ❌ | [`citation`](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/)                           |                                                   |
 | ✅ | [`color`](https://docs.slack.dev/reference/block-kit/block-elements/color-element/)                                 | `value`, `style`                                  |
 | ✅ | [`date`](https://docs.slack.dev/reference/block-kit/block-elements/date-element/)                                   | `timestamp`, `format`, `url`, `fallback`, `style` |

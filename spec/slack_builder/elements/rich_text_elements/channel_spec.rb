@@ -17,6 +17,20 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::Channel do
 
     it { is_expected.to eq(expected_attributes) }
 
+    context 'with tab_id option' do
+      let(:element) { described_class.new('ABC42', tab_id: 'XYZ42') }
+
+      let(:expected_attributes) do
+        {
+          type: 'channel',
+          channel_id: 'ABC42',
+          tab_id: 'XYZ42',
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
     context 'with from_llm option' do
       let(:element) { described_class.new('ABC42', from_llm: true) }
 
