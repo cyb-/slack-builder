@@ -9,13 +9,20 @@ module SlackBuilder
       class Button < Base::Element
         TYPE = 'button'
 
-        def initialize(text, url: nil, style: nil, emoji: true, action_id: nil, value: nil, accessibility_label: nil, **kwargs)
+        def initialize(text, url: nil, style: nil, emoji: true, action_id: nil, value: nil, accessibility_label: nil,
+                       agent_prompt: nil, agent_prompt_display: nil, visible_to_user_ids: nil, disabled: nil,
+                       disabled_reason: nil, **kwargs)
           @text = TextElements::PlainText.new(text, emoji: emoji)
           @url = url unless url.nil?
           @style = style.to_s unless style.nil?
           @action_id = action_id unless action_id.nil?
           @value = value unless value.nil?
           @accessibility_label = accessibility_label unless accessibility_label.nil?
+          @agent_prompt = agent_prompt unless agent_prompt.nil?
+          @agent_prompt_display = agent_prompt_display unless agent_prompt_display.nil?
+          @visible_to_user_ids = visible_to_user_ids unless visible_to_user_ids.nil?
+          @disabled = disabled unless disabled.nil?
+          @disabled_reason = TextElements::PlainText.new(disabled_reason) unless disabled_reason.nil?
           super(**kwargs)
         end
 
@@ -26,6 +33,11 @@ module SlackBuilder
             h[:action_id] = @action_id if defined?(@action_id)
             h[:value] = @value if defined?(@value)
             h[:accessibility_label] = @accessibility_label if defined?(@accessibility_label)
+            h[:agent_prompt] = @agent_prompt if defined?(@agent_prompt)
+            h[:agent_prompt_display] = @agent_prompt_display if defined?(@agent_prompt_display)
+            h[:visible_to_user_ids] = @visible_to_user_ids if defined?(@visible_to_user_ids)
+            h[:disabled] = @disabled if defined?(@disabled)
+            h[:disabled_reason] = @disabled_reason.to_h if defined?(@disabled_reason)
           end
         end
       end
