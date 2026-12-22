@@ -130,6 +130,7 @@ RSpec.shared_context 'with all blocks' do
         subtitle { plain_text 'All green' }
         divider
       end
+      markdown "## Summary\n\n**3** deploys today, see [the dashboard](https://example.com)"
     end
   end
 
@@ -505,6 +506,10 @@ RSpec.shared_context 'with all blocks' do
         },
         subtitle: { type: 'plain_text', text: 'All green', emoji: true },
         child_blocks: [{ type: 'divider' }],
+      },
+      {
+        type: 'markdown',
+        text: "## Summary\n\n**3** deploys today, see [the dashboard](https://example.com)",
       },
     ]
   end
