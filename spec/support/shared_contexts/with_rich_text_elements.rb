@@ -14,6 +14,7 @@ RSpec.shared_context 'with rich_text elements' do
       date 42, format: '{day_divider_pretty}', url: 'https://example.com'
       tag 'Deployed', color: :green, bold: true
       team 'SLACK_TEAM_ID', italic: true
+      message_mention 'SLACK_CHANNEL_ID', message_ts: '1712345678.000100', text: 'the release thread'
     end
   end
 
@@ -92,6 +93,12 @@ RSpec.shared_context 'with rich_text elements' do
         style: {
           italic: true,
         },
+      },
+      {
+        type: 'message_mention',
+        channel_id: 'SLACK_CHANNEL_ID',
+        message_ts: '1712345678.000100',
+        text: 'the release thread',
       },
     ]
   end

@@ -110,6 +110,7 @@ RSpec.shared_context 'with all blocks' do
         section do
           tag 'Deployed', color: :green, bold: true
           team 'T0123ABC'
+          message_mention 'C0123ABC', message_ts: '1712345678.000100', text: 'the release thread'
         end
       end
     end
@@ -453,6 +454,7 @@ RSpec.shared_context 'with all blocks' do
             elements: [
               { type: 'tag', text: 'Deployed', color: 'green', style: { bold: true } },
               { type: 'team', team_id: 'T0123ABC' },
+              { type: 'message_mention', channel_id: 'C0123ABC', message_ts: '1712345678.000100', text: 'the release thread' },
             ],
           },
         ],
