@@ -114,6 +114,7 @@ RSpec.shared_context 'with all blocks' do
           attachment_mention 'https://example.com/tasks/42', text: 'Task #42', app_id: 'A0123ABC'
         end
       end
+      markdown "## Summary\n\n**3** deploys today, see [the dashboard](https://example.com)"
     end
   end
 
@@ -460,6 +461,10 @@ RSpec.shared_context 'with all blocks' do
             ],
           },
         ],
+      },
+      {
+        type: 'markdown',
+        text: "## Summary\n\n**3** deploys today, see [the dashboard](https://example.com)",
       },
     ]
   end

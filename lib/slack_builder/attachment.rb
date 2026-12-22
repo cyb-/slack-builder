@@ -5,6 +5,7 @@ require_relative 'blocks/context'
 require_relative 'blocks/divider'
 require_relative 'blocks/header'
 require_relative 'blocks/image'
+require_relative 'blocks/markdown'
 require_relative 'blocks/rich_text'
 require_relative 'blocks/section'
 require_relative 'blocks/video'
@@ -20,6 +21,7 @@ module SlackBuilder
     include Blocks::Divider
     include Blocks::Header
     include Blocks::Image
+    include Blocks::Markdown
     include Blocks::RichText
     include Blocks::Section
     include Blocks::Video
