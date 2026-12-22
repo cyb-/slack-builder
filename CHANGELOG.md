@@ -13,6 +13,10 @@
 - [#2](https://github.com/cyb-/slack-builder/pull/2): Forward unknown DSL methods to the block receiver
   - Configure the evaluator with `SlackBuilder.configure`: `SlackBuilder::Evaluator::InstanceExec` keeps the previous behavior
   - Make every DSL method public, so that an evaluator can call them from outside the builder
+- [#9](https://github.com/cyb-/slack-builder/pull/9): Complete the `button` element
+  - Make `url` optional
+  - Accept `value`, `agent_prompt`, `agent_prompt_display`, `visible_to_user_ids`, `disabled` and `disabled_reason`
+  - Set a confirmation dialog with `confirm` in the button block
 
 ### Fixes
 

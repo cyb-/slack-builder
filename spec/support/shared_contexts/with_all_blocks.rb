@@ -93,6 +93,19 @@ RSpec.shared_context 'with all blocks' do
           emoji :wave, unicode: '1f44b'
         end
       end
+      actions do
+        button 'Approve', action_id: 'approve', value: '42', style: :primary do
+          confirm 'Deploy to production?', confirm: 'Deploy', deny: 'Cancel' do
+            text { mrkdwn '*Production* will be updated.' }
+          end
+        end
+        button 'Roll back', action_id: 'rollback', value: '42', style: :danger,
+                            disabled: true, disabled_reason: 'Nothing to roll back' do
+          confirm 'Roll back the deploy?', confirm: 'Roll back', deny: 'Cancel', style: :danger do
+            text { plain_text 'This cannot be undone.' }
+          end
+        end
+      end
     end
   end
 
@@ -389,6 +402,40 @@ RSpec.shared_context 'with all blocks' do
               { type: 'date', timestamp: 1_712_345_678, format: '{time}', timezone: 'America/New_York' },
               { type: 'emoji', name: 'wave', unicode: '1f44b' },
             ],
+          },
+        ],
+      },
+      {
+        type: 'actions',
+        elements: [
+          {
+            type: 'button',
+            text: { type: 'plain_text', text: 'Approve', emoji: true },
+            action_id: 'approve',
+            value: '42',
+            style: 'primary',
+            confirm: {
+              title: { type: 'plain_text', text: 'Deploy to production?', emoji: true },
+              text: { type: 'mrkdwn', text: '*Production* will be updated.', verbatim: false },
+              confirm: { type: 'plain_text', text: 'Deploy', emoji: true },
+              deny: { type: 'plain_text', text: 'Cancel', emoji: true },
+            },
+          },
+          {
+            type: 'button',
+            text: { type: 'plain_text', text: 'Roll back', emoji: true },
+            action_id: 'rollback',
+            value: '42',
+            style: 'danger',
+            disabled: true,
+            disabled_reason: { type: 'plain_text', text: 'Nothing to roll back', emoji: true },
+            confirm: {
+              title: { type: 'plain_text', text: 'Roll back the deploy?', emoji: true },
+              text: { type: 'plain_text', text: 'This cannot be undone.', emoji: true },
+              confirm: { type: 'plain_text', text: 'Roll back', emoji: true },
+              deny: { type: 'plain_text', text: 'Cancel', emoji: true },
+              style: 'danger',
+            },
           },
         ],
       },
