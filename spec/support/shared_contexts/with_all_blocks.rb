@@ -88,6 +88,7 @@ RSpec.shared_context 'with all blocks' do
         section do
           user 'SLACK_USER_ID', from_llm: true
           channel 'SLACK_CHANNEL_ID', tab_id: 'SLACK_TAB_ID'
+          link 'Help', url: 'https://slack.com/help', is_slack_url: true, truncated: true
         end
       end
     end
@@ -382,6 +383,7 @@ RSpec.shared_context 'with all blocks' do
             elements: [
               { type: 'user', user_id: 'SLACK_USER_ID', from_llm: true },
               { type: 'channel', channel_id: 'SLACK_CHANNEL_ID', tab_id: 'SLACK_TAB_ID' },
+              { type: 'link', text: 'Help', url: 'https://slack.com/help', unsafe: false, is_slack_url: true, truncated: true },
             ],
           },
         ],
