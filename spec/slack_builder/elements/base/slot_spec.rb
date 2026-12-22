@@ -42,6 +42,16 @@ RSpec.describe SlackBuilder::Elements::Base::Slot do
     end
   end
 
+  describe '#empty?' do
+    it { is_expected.not_to be_empty }
+
+    context 'without an element' do
+      let(:blocks) { proc {} }
+
+      it { is_expected.to be_empty }
+    end
+  end
+
   describe '#to_h' do
     subject { slot.to_h }
 

@@ -19,6 +19,10 @@ module SlackBuilder
           @element.to_h
         end
 
+        def empty?
+          !defined?(@element)
+        end
+
         private
 
         def add(element)
