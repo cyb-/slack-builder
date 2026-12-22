@@ -2,6 +2,7 @@
 
 require_relative 'base/element'
 require_relative 'base/concerns/has_elements'
+require_relative 'rich_text_elements/attachment_mention'
 require_relative 'rich_text_elements/broadcast'
 require_relative 'rich_text_elements/channel'
 require_relative 'rich_text_elements/color'
@@ -39,6 +40,10 @@ module SlackBuilder
         include Base::Concerns::HasElements
 
         TYPE = 'rich_text_section'
+
+        def attachment_mention(...)
+          add RichTextElements::AttachmentMention.new(...)
+        end
 
         def broadcast(...)
           add RichTextElements::Broadcast.new(...)

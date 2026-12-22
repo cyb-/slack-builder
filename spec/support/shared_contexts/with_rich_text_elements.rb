@@ -15,6 +15,7 @@ RSpec.shared_context 'with rich_text elements' do
       tag 'Deployed', color: :green, bold: true
       team 'SLACK_TEAM_ID', italic: true
       message_mention 'SLACK_CHANNEL_ID', message_ts: '1712345678.000100', text: 'the release thread'
+      attachment_mention 'https://example.com/tasks/42', text: 'Task #42', app_id: 'SLACK_APP_ID'
     end
   end
 
@@ -99,6 +100,12 @@ RSpec.shared_context 'with rich_text elements' do
         channel_id: 'SLACK_CHANNEL_ID',
         message_ts: '1712345678.000100',
         text: 'the release thread',
+      },
+      {
+        type: 'attachment_mention',
+        url: 'https://example.com/tasks/42',
+        text: 'Task #42',
+        app_id: 'SLACK_APP_ID',
       },
     ]
   end

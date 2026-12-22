@@ -111,6 +111,7 @@ RSpec.shared_context 'with all blocks' do
           tag 'Deployed', color: :green, bold: true
           team 'T0123ABC'
           message_mention 'C0123ABC', message_ts: '1712345678.000100', text: 'the release thread'
+          attachment_mention 'https://example.com/tasks/42', text: 'Task #42', app_id: 'A0123ABC'
         end
       end
     end
@@ -455,6 +456,7 @@ RSpec.shared_context 'with all blocks' do
               { type: 'tag', text: 'Deployed', color: 'green', style: { bold: true } },
               { type: 'team', team_id: 'T0123ABC' },
               { type: 'message_mention', channel_id: 'C0123ABC', message_ts: '1712345678.000100', text: 'the release thread' },
+              { type: 'attachment_mention', url: 'https://example.com/tasks/42', text: 'Task #42', app_id: 'A0123ABC' },
             ],
           },
         ],
