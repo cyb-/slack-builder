@@ -13,6 +13,7 @@ RSpec.shared_context 'with rich_text elements' do
       channel 'SLACK_CHANNEL_ID', client_highlight: true, bold: true, strike: true
       date 42, format: '{day_divider_pretty}', url: 'https://example.com'
       tag 'Deployed', color: :green, bold: true
+      team 'SLACK_TEAM_ID', italic: true
     end
   end
 
@@ -83,6 +84,13 @@ RSpec.shared_context 'with rich_text elements' do
         color: 'green',
         style: {
           bold: true,
+        },
+      },
+      {
+        type: 'team',
+        team_id: 'SLACK_TEAM_ID',
+        style: {
+          italic: true,
         },
       },
     ]

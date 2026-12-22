@@ -109,6 +109,7 @@ RSpec.shared_context 'with all blocks' do
       rich_text do
         section do
           tag 'Deployed', color: :green, bold: true
+          team 'T0123ABC'
         end
       end
     end
@@ -451,6 +452,7 @@ RSpec.shared_context 'with all blocks' do
             type: 'rich_text_section',
             elements: [
               { type: 'tag', text: 'Deployed', color: 'green', style: { bold: true } },
+              { type: 'team', team_id: 'T0123ABC' },
             ],
           },
         ],

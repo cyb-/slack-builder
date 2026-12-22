@@ -9,6 +9,7 @@ require_relative 'rich_text_elements/date'
 require_relative 'rich_text_elements/emoji'
 require_relative 'rich_text_elements/link'
 require_relative 'rich_text_elements/tag'
+require_relative 'rich_text_elements/team'
 require_relative 'rich_text_elements/text'
 require_relative 'rich_text_elements/user'
 require_relative 'rich_text_elements/usergroup'
@@ -64,6 +65,10 @@ module SlackBuilder
 
         def tag(...)
           add RichTextElements::Tag.new(...)
+        end
+
+        def team(...)
+          add RichTextElements::Team.new(...)
         end
 
         def text(...)
