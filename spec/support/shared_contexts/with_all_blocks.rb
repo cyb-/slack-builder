@@ -142,6 +142,29 @@ RSpec.shared_context 'with all blocks' do
           url 'https://example.com/logs', text: 'Deploy logs'
         end
       end
+      table do
+        column 'Repository', is_wrapped: true
+        column align: :right do
+          rich_text do
+            section do
+              emoji :star
+              text ' Stars', bold: true
+            end
+          end
+        end
+        row do
+          rich_text do
+            section do
+              link 'slack-builder', url: 'https://github.com/cyb-/slack-builder'
+            end
+          end
+          raw_number 1250, text: '1,250'
+        end
+        row do
+          raw_text 'slack-ruby-client'
+          raw_number 830, text: '830'
+        end
+      end
     end
   end
 
@@ -543,6 +566,48 @@ RSpec.shared_context 'with all blocks' do
           { type: 'url', url: 'https://example.com/logs', text: 'Deploy logs' },
         ],
         icon: { type: 'icon', name: 'bug' },
+      },
+      {
+        type: 'table',
+        column_settings: [
+          { is_wrapped: true },
+          { align: 'right' },
+        ],
+        rows: [
+          [
+            { type: 'raw_text', text: 'Repository' },
+            {
+              type: 'rich_text',
+              elements: [
+                {
+                  type: 'rich_text_section',
+                  elements: [
+                    { type: 'emoji', name: 'star' },
+                    { type: 'text', text: ' Stars', style: { bold: true } },
+                  ],
+                },
+              ],
+            },
+          ],
+          [
+            {
+              type: 'rich_text',
+              elements: [
+                {
+                  type: 'rich_text_section',
+                  elements: [
+                    { type: 'link', text: 'slack-builder', url: 'https://github.com/cyb-/slack-builder', unsafe: false },
+                  ],
+                },
+              ],
+            },
+            { type: 'raw_number', value: 1250, text: '1,250' },
+          ],
+          [
+            { type: 'raw_text', text: 'slack-ruby-client' },
+            { type: 'raw_number', value: 830, text: '830' },
+          ],
+        ],
       },
     ]
   end
