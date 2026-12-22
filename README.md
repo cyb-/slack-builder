@@ -46,15 +46,15 @@ This gem aims to help generate [Slack](https://slack.com/) message payloads usin
 |    | Element type                                                                                                        | Available fields                         |
 |----|---------------------------------------------------------------------------------------------------------------------|------------------------------------------|
 | ❌ | [`attachment_mention`](https://docs.slack.dev/reference/block-kit/block-elements/attachment-mention-element/)       |                                          |
-| ✅ | [`broadcast`](https://docs.slack.dev/reference/block-kit/block-elements/broadcast-element/)                         | `range`                                  |
+| ✅ | [`broadcast`](https://docs.slack.dev/reference/block-kit/block-elements/broadcast-element/)                         | `range`, `style`                         |
 | ❌ | [`canvas`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-element/)                               |                                          |
 | ❌ | [`canvas_message_unfurl`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element/) |                                          |
 | ❌ | [`canvas_user_mention`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-user-mention-element/)     |                                          |
 | ✅ | [`channel`](https://docs.slack.dev/reference/block-kit/block-elements/channel-element/)                             | `channel_id`, `style`                    |
 | ❌ | [`citation`](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/)                           |                                          |
-| ✅ | [`color`](https://docs.slack.dev/reference/block-kit/block-elements/color-element/)                                 | `value`                                  |
+| ✅ | [`color`](https://docs.slack.dev/reference/block-kit/block-elements/color-element/)                                 | `value`, `style`                         |
 | ✅ | [`date`](https://docs.slack.dev/reference/block-kit/block-elements/date-element/)                                   | `timestamp`, `format`, `url`, `fallback` |
-| ✅ | [`emoji`](https://docs.slack.dev/reference/block-kit/block-elements/emoji-element/)                                 | `name`                                   |
+| ✅ | [`emoji`](https://docs.slack.dev/reference/block-kit/block-elements/emoji-element/)                                 | `name`, `style`                          |
 | ❌ | [`file`](https://docs.slack.dev/reference/block-kit/block-elements/file-element/)                                   |                                          |
 | ✅ | [`link`](https://docs.slack.dev/reference/block-kit/block-elements/link-element/)                                   | `text`, `url`, `unsafe`, `style`         |
 | ❌ | [`list_record`](https://docs.slack.dev/reference/block-kit/block-elements/list-record-element/)                     |                                          |

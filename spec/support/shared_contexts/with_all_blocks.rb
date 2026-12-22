@@ -80,6 +80,7 @@ RSpec.shared_context 'with all blocks' do
       rich_text do
         section do
           text 'Shipped', underline: true, highlight: true
+          broadcast :here, bold: true
         end
       end
     end
@@ -360,6 +361,7 @@ RSpec.shared_context 'with all blocks' do
             type: 'rich_text_section',
             elements: [
               { type: 'text', text: 'Shipped', style: { underline: true, highlight: true } },
+              { type: 'broadcast', range: 'here', style: { bold: true } },
             ],
           },
         ],
