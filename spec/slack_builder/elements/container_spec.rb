@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
-require 'slack_builder/elements/container'
 
 RSpec.describe SlackBuilder::Elements::Container do
   subject(:element) { described_class.new('Deploy #42', &blocks) }
