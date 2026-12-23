@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
-require 'slack_builder/elements/interactive_elements/icon_button'
 
 RSpec.describe SlackBuilder::Elements::InteractiveElements::IconButton do
   subject(:element) { described_class.new('Delete', icon: :trash, emoji: false) }

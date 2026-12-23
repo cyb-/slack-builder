@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
-require 'slack_builder/elements/interactive_elements/feedback_buttons'
 
 RSpec.describe SlackBuilder::Elements::InteractiveElements::FeedbackButtons do
   subject(:element) { described_class.new(action_id: 'answer_feedback', &blocks) }
