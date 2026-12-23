@@ -27,6 +27,9 @@
   - Set the title as first argument, or as a rich text block with `rich_text_title`
   - Set `subtitle` as a `mrkdwn` string or in a block, and `icon` in the container block
   - Declare the child blocks directly in the container block
+- [#16](https://github.com/cyb-/slack-builder/pull/16): Add the `context_actions` block
+  - Declare the `feedback_buttons` element, with its `positive_button` and `negative_button`, in its block
+  - Add the `icon_button` element, with a confirmation dialog set with `confirm` in its block
 
 ### Fixes
 
