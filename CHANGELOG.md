@@ -18,6 +18,10 @@
   - Accept `value`, `agent_prompt`, `agent_prompt_display`, `visible_to_user_ids`, `disabled` and `disabled_reason`
   - Set a confirmation dialog with `confirm` in the button block
 - [#10](https://github.com/cyb-/slack-builder/pull/10): Add the `markdown` block to messages and attachments
+- [#11](https://github.com/cyb-/slack-builder/pull/11): Add the `task_card` block
+  - Build the `details` and `output` rich text blocks in a `details` or `output` block
+  - List the URL sources with `url` in a `sources` block
+  - Set the Slack icon by name with `icon:`
 - [#12](https://github.com/cyb-/slack-builder/pull/12): Add the `tag`, `team`, `message_mention` and `attachment_mention` rich text elements
 - [#13](https://github.com/cyb-/slack-builder/pull/13): Add the `container` block
   - Set the title as first argument, or as a rich text block with `rich_text_title`
