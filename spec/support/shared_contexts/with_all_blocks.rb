@@ -142,6 +142,14 @@ RSpec.shared_context 'with all blocks' do
           url 'https://example.com/logs', text: 'Deploy logs'
         end
       end
+      plan 'Investigating the failed deploy' do
+        task 'search_logs', title: 'Search the logs', status: :complete do
+          output do
+            section { text 'Timeout on api' }
+          end
+        end
+        task 'rollback', title: 'Roll back api', status: :in_progress
+      end
       context_actions do
         feedback_buttons action_id: 'answer_feedback' do
           positive_button 'Good answer', value: 'positive'
@@ -552,6 +560,24 @@ RSpec.shared_context 'with all blocks' do
           { type: 'url', url: 'https://example.com/logs', text: 'Deploy logs' },
         ],
         icon: { type: 'icon', name: 'bug' },
+      },
+      {
+        type: 'plan',
+        title: 'Investigating the failed deploy',
+        tasks: [
+          {
+            task_id: 'search_logs',
+            title: 'Search the logs',
+            status: 'complete',
+            output: {
+              type: 'rich_text',
+              elements: [
+                { type: 'rich_text_section', elements: [{ type: 'text', text: 'Timeout on api' }] },
+              ],
+            },
+          },
+          { task_id: 'rollback', title: 'Roll back api', status: 'in_progress' },
+        ],
       },
       {
         type: 'context_actions',
