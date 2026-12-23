@@ -27,6 +27,8 @@
   - Set the title as first argument, or as a rich text block with `rich_text_title`
   - Set `subtitle` as a `mrkdwn` string or in a block, and `icon` in the container block
   - Declare the child blocks directly in the container block
+- [#15](https://github.com/cyb-/slack-builder/pull/15): Add the `plan` block
+  - Declare each task with `task`, which takes the fields of a `task_card` block
 
 ### Fixes
 
