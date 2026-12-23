@@ -142,6 +142,24 @@ RSpec.shared_context 'with all blocks' do
           url 'https://example.com/logs', text: 'Deploy logs'
         end
       end
+      card slack_icon: :calendar do
+        title { mrkdwn '*Quarterly* planning' }
+        subtitle { mrkdwn 'Thursday, _10:00 AM_' }
+        body { plain_text 'Bring your roadmap updates.' }
+        subtext { mrkdwn '<https://example.com/agenda|Agenda>' }
+        hero_image 'https://example.com/hero.png', alt_text: 'Planning board'
+        actions do
+          button 'Decline', action_id: 'decline', style: :danger
+          button 'Accept', action_id: 'accept', style: :primary
+        end
+      end
+      card do
+        icon 'https://example.com/sync.png', alt_text: 'Team sync'
+        title { plain_text 'Team sync' }
+        subtitle { plain_text 'Every Monday' }
+        body { mrkdwn 'Bring *one* topic.' }
+        subtext { plain_text 'Optional' }
+      end
     end
   end
 
@@ -543,6 +561,27 @@ RSpec.shared_context 'with all blocks' do
           { type: 'url', url: 'https://example.com/logs', text: 'Deploy logs' },
         ],
         icon: { type: 'icon', name: 'bug' },
+      },
+      {
+        type: 'card',
+        hero_image: { type: 'image', image_url: 'https://example.com/hero.png', alt_text: 'Planning board' },
+        slack_icon: { type: 'icon', name: 'calendar' },
+        title: { type: 'mrkdwn', text: '*Quarterly* planning', verbatim: false },
+        subtitle: { type: 'mrkdwn', text: 'Thursday, _10:00 AM_', verbatim: false },
+        body: { type: 'plain_text', text: 'Bring your roadmap updates.', emoji: true },
+        subtext: { type: 'mrkdwn', text: '<https://example.com/agenda|Agenda>', verbatim: false },
+        actions: [
+          { type: 'button', text: { type: 'plain_text', text: 'Decline', emoji: true }, action_id: 'decline', style: 'danger' },
+          { type: 'button', text: { type: 'plain_text', text: 'Accept', emoji: true }, action_id: 'accept', style: 'primary' },
+        ],
+      },
+      {
+        type: 'card',
+        icon: { type: 'image', image_url: 'https://example.com/sync.png', alt_text: 'Team sync' },
+        title: { type: 'plain_text', text: 'Team sync', emoji: true },
+        subtitle: { type: 'plain_text', text: 'Every Monday', emoji: true },
+        body: { type: 'mrkdwn', text: 'Bring *one* topic.', verbatim: false },
+        subtext: { type: 'plain_text', text: 'Optional', emoji: true },
       },
     ]
   end

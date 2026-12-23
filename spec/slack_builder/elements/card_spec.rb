@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
-require 'slack_builder/elements/card'
 
 RSpec.describe SlackBuilder::Elements::Card do
   subject(:element) { described_class.new(**attributes, &blocks) }

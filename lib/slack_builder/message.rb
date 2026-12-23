@@ -2,6 +2,7 @@
 
 require_relative 'attachment'
 require_relative 'blocks/actions'
+require_relative 'blocks/card'
 require_relative 'blocks/container'
 require_relative 'blocks/context'
 require_relative 'blocks/divider'
@@ -20,6 +21,7 @@ module SlackBuilder
     include Elements::Base::Concerns::Collection
     include Elements::Base::Concerns::Serializable
     include Blocks::Actions
+    include Blocks::Card
     include Blocks::Container
     include Blocks::Context
     include Blocks::Divider
