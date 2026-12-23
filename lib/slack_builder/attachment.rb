@@ -7,6 +7,7 @@ require_relative 'blocks/divider'
 require_relative 'blocks/header'
 require_relative 'blocks/image'
 require_relative 'blocks/markdown'
+require_relative 'blocks/plan'
 require_relative 'blocks/rich_text'
 require_relative 'blocks/section'
 require_relative 'blocks/task_card'
@@ -25,6 +26,7 @@ module SlackBuilder
     include Blocks::Header
     include Blocks::Image
     include Blocks::Markdown
+    include Blocks::Plan
     include Blocks::RichText
     include Blocks::Section
     include Blocks::TaskCard

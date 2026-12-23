@@ -14,6 +14,7 @@ module SlackBuilder
       include SlackBuilder::DSL
 
       TYPE = 'task_card'
+      LABEL = 'Task card'
 
       class Sources
         include Base::Concerns::Collection
@@ -45,21 +46,21 @@ module SlackBuilder
 
       def details(...)
         return unless block_given?
-        raise ArgumentError, 'Task card details are already set' if defined?(@details)
+        raise ArgumentError, "#{self.class::LABEL} details are already set" if defined?(@details)
 
         @details = RichText.new(...)
       end
 
       def output(...)
         return unless block_given?
-        raise ArgumentError, 'Task card output is already set' if defined?(@output)
+        raise ArgumentError, "#{self.class::LABEL} output is already set" if defined?(@output)
 
         @output = RichText.new(...)
       end
 
       def sources(...)
         return unless block_given?
-        raise ArgumentError, 'Task card sources are already set' if defined?(@sources)
+        raise ArgumentError, "#{self.class::LABEL} sources are already set" if defined?(@sources)
 
         @sources = Sources.new(...)
       end
