@@ -291,6 +291,7 @@ RSpec.describe SlackBuilder::Elements::Container do
         SlackBuilder::Blocks::Image,
         SlackBuilder::Blocks::RichText,
         SlackBuilder::Blocks::Section,
+        SlackBuilder::Blocks::Table,
         SlackBuilder::Blocks::Video,
       ]
     end
