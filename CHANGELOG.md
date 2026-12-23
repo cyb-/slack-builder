@@ -29,6 +29,9 @@
   - Declare the child blocks directly in the container block
 - [#15](https://github.com/cyb-/slack-builder/pull/15): Add the `plan` block
   - Declare each task with `task`, which takes the fields of a `task_card` block
+- [#16](https://github.com/cyb-/slack-builder/pull/16): Add the `context_actions` block
+  - Declare the `feedback_buttons` element, with its `positive_button` and `negative_button`, in its block
+  - Add the `icon_button` element, with a confirmation dialog set with `confirm` in its block
 
 ### Fixes
 

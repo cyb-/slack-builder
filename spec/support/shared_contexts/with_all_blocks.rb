@@ -150,6 +150,15 @@ RSpec.shared_context 'with all blocks' do
         end
         task 'rollback', title: 'Roll back api', status: :in_progress
       end
+      context_actions do
+        feedback_buttons action_id: 'answer_feedback' do
+          positive_button 'Good answer', value: 'positive'
+          negative_button 'Bad answer', value: 'negative', accessibility_label: 'Report a bad answer'
+        end
+        icon_button 'Delete', icon: :trash, action_id: 'delete', value: '42', visible_to_user_ids: ['U0123ABC'] do
+          confirm 'Delete this answer?', text: 'It will disappear for everyone.', confirm: 'Delete', deny: 'Cancel'
+        end
+      end
     end
   end
 
@@ -568,6 +577,38 @@ RSpec.shared_context 'with all blocks' do
             },
           },
           { task_id: 'rollback', title: 'Roll back api', status: 'in_progress' },
+        ],
+      },
+      {
+        type: 'context_actions',
+        elements: [
+          {
+            type: 'feedback_buttons',
+            action_id: 'answer_feedback',
+            positive_button: {
+              text: { type: 'plain_text', text: 'Good answer', emoji: true },
+              value: 'positive',
+            },
+            negative_button: {
+              text: { type: 'plain_text', text: 'Bad answer', emoji: true },
+              value: 'negative',
+              accessibility_label: 'Report a bad answer',
+            },
+          },
+          {
+            type: 'icon_button',
+            icon: 'trash',
+            text: { type: 'plain_text', text: 'Delete', emoji: true },
+            action_id: 'delete',
+            value: '42',
+            visible_to_user_ids: ['U0123ABC'],
+            confirm: {
+              title: { type: 'plain_text', text: 'Delete this answer?', emoji: true },
+              text: { type: 'mrkdwn', text: 'It will disappear for everyone.', verbatim: false },
+              confirm: { type: 'plain_text', text: 'Delete', emoji: true },
+              deny: { type: 'plain_text', text: 'Cancel', emoji: true },
+            },
+          },
         ],
       },
     ]

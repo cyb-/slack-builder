@@ -3,6 +3,7 @@
 require_relative 'blocks/actions'
 require_relative 'blocks/container'
 require_relative 'blocks/context'
+require_relative 'blocks/context_actions'
 require_relative 'blocks/divider'
 require_relative 'blocks/header'
 require_relative 'blocks/image'
@@ -22,6 +23,7 @@ module SlackBuilder
     include Blocks::Actions
     include Blocks::Container
     include Blocks::Context
+    include Blocks::ContextActions
     include Blocks::Divider
     include Blocks::Header
     include Blocks::Image
