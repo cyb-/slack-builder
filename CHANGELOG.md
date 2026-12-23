@@ -27,6 +27,10 @@
   - Set the title as first argument, or as a rich text block with `rich_text_title`
   - Set `subtitle` as a `mrkdwn` string or in a block, and `icon` in the container block
   - Declare the child blocks directly in the container block
+- [#17](https://github.com/cyb-/slack-builder/pull/17): Add the `card` block
+  - Set `title`, `subtitle`, `body` and `subtext` as `mrkdwn` strings or in a block
+  - Set `hero_image` and `icon` in the card block, or a Slack icon by name with `slack_icon:`
+  - Declare the buttons in an `actions` block
 
 ### Fixes
 
