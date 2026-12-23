@@ -10,6 +10,7 @@ require_relative 'blocks/image'
 require_relative 'blocks/markdown'
 require_relative 'blocks/rich_text'
 require_relative 'blocks/section'
+require_relative 'blocks/table'
 require_relative 'blocks/task_card'
 require_relative 'blocks/video'
 require_relative 'elements/base/concerns/collection'
@@ -28,6 +29,7 @@ module SlackBuilder
     include Blocks::Markdown
     include Blocks::RichText
     include Blocks::Section
+    include Blocks::Table
     include Blocks::TaskCard
     include Blocks::Video
 

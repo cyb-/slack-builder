@@ -27,6 +27,10 @@
   - Set the title as first argument, or as a rich text block with `rich_text_title`
   - Set `subtitle` as a `mrkdwn` string or in a block, and `icon` in the container block
   - Declare the child blocks directly in the container block
+- [#14](https://github.com/cyb-/slack-builder/pull/14): Add the `table` block
+  - Declare each column with `column`, holding its header cell and its `align` and `is_wrapped` settings
+  - Declare each data row with `row`, holding `raw_text`, `raw_number` and `rich_text` cells
+  - Allow the `table` block in containers
 
 ### Fixes
 

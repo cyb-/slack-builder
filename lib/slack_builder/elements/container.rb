@@ -7,6 +7,7 @@ require_relative '../blocks/header'
 require_relative '../blocks/image'
 require_relative '../blocks/rich_text'
 require_relative '../blocks/section'
+require_relative '../blocks/table'
 require_relative '../blocks/video'
 require_relative 'base/element'
 require_relative 'base/slot'
@@ -27,6 +28,7 @@ module SlackBuilder
       include Blocks::Image
       include Blocks::RichText
       include Blocks::Section
+      include Blocks::Table
       include Blocks::Video
 
       TYPE = 'container'
