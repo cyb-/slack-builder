@@ -45,6 +45,7 @@
   - Accept `is_slack_url` and `truncated` on `link`
   - Accept `timezone` on `date`
   - Accept `unicode` on `emoji`
+- [#18](https://github.com/cyb-/slack-builder/pull/18): Serialize messages, attachments and elements to JSON with `to_json`, `JSON.generate` and `JSON.dump`
 
 ## [0.1.0] - 2024-08-15
 
