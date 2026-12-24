@@ -18,6 +18,20 @@ RSpec.describe SlackBuilder::Elements::RichText::Preformatted do
     end
 
     it { is_expected.to eq(expected_payload) }
+
+    context 'with language option' do
+      let(:element) { described_class.new(language: :ruby, &blocks) }
+
+      let(:expected_payload) do
+        {
+          type: 'rich_text_preformatted',
+          elements: expected_blocks,
+          language: 'ruby',
+        }
+      end
+
+      it { is_expected.to eq(expected_payload) }
+    end
   end
 
   include_examples 'collection element'

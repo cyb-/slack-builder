@@ -37,7 +37,7 @@ This gem aims to help generate [Slack](https://slack.com/) message payloads usin
 |    | Block type                                                                                                            | Available fields                        |
 |----|-----------------------------------------------------------------------------------------------------------------------|-----------------------------------------|
 | ✅ | [`rich_text_section`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-section-element/)           | `elements`                              |
-| ✅ | [`rich_text_preformatted`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-preformatted-element/) | `elements`                              |
+| ✅ | [`rich_text_preformatted`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-preformatted-element/) | `elements`, `language`                  |
 | ✅ | [`rich_text_quote`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-quote-element/)               | `elements`                              |
 | ✅ | [`rich_text_list`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-list-element/)                 | `elements`, `style`, `indent`, `offset` |
 

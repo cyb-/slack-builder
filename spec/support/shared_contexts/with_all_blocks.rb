@@ -68,7 +68,7 @@ RSpec.shared_context 'with all blocks' do
             emoji :trollface
           end
         end
-        preformatted do
+        preformatted language: :ruby do
           text 'Hello', italic: true
           user 'SLACK_USER_ID', unlink: true, highlight: true, bold: true
         end
@@ -411,6 +411,7 @@ RSpec.shared_context 'with all blocks' do
                 },
               },
             ],
+            language: 'ruby',
           },
         ],
       },
