@@ -123,6 +123,69 @@ RSpec.describe SlackBuilder::Elements::Section do
       it { is_expected.to eq(expected_attributes) }
     end
 
+    context 'with a text provided as string in the block' do
+      let(:blocks) do
+        proc do
+          text 'Bar'
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'section',
+          text: {
+            type: 'mrkdwn',
+            text: 'Bar',
+            verbatim: false,
+          },
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
+    context 'with a verbatim text provided as string in the block' do
+      let(:blocks) do
+        proc do
+          text 'Bar', verbatim: true
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'section',
+          text: {
+            type: 'mrkdwn',
+            text: 'Bar',
+            verbatim: true,
+          },
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
+    context 'with a text provided as argument and a text call without a string nor a block' do
+      let(:element) do
+        described_class.new('Hello world') do
+          text
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'section',
+          text: {
+            type: 'mrkdwn',
+            text: 'Hello world',
+            verbatim: false,
+          },
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
     context 'with an accessory' do
       let(:blocks) do
         proc do
@@ -168,6 +231,40 @@ RSpec.describe SlackBuilder::Elements::Section do
       end
 
       it { expect { element }.to raise_error(ArgumentError, 'Section text is already set') }
+    end
+
+    context 'with a text provided as argument and as string in the block' do
+      let(:element) do
+        described_class.new('Hello world') do
+          text 'Bar'
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'Section text is already set') }
+    end
+
+    context 'with a text provided as string and as block' do
+      let(:blocks) do
+        proc do
+          text 'Bar' do
+            plain_text 'Baz'
+          end
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'Section text accepts a string or a block, not both') }
+    end
+
+    context 'with a text option and a text block' do
+      let(:blocks) do
+        proc do
+          text verbatim: true do
+            mrkdwn 'Bar'
+          end
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'Section text accepts a string or a block, not both') }
     end
 
     context 'with two elements in the text block' do
