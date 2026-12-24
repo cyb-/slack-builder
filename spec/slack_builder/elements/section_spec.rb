@@ -76,6 +76,24 @@ RSpec.describe SlackBuilder::Elements::Section do
       it { is_expected.to eq(expected_attributes) }
     end
 
+    context 'with expand option' do
+      let(:element) { described_class.new('Hello world', expand: true) }
+
+      let(:expected_attributes) do
+        {
+          type: 'section',
+          text: {
+            type: 'mrkdwn',
+            text: 'Hello world',
+            verbatim: false,
+          },
+          expand: true,
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
     context 'with a text defined as block' do
       let(:blocks) do
         proc do

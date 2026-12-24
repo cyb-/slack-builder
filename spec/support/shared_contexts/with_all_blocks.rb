@@ -118,7 +118,7 @@ RSpec.shared_context 'with all blocks' do
         subtitle { mrkdwn '*production*' }
         icon 'https://example.com/logo.png', alt_text: 'App logo'
         header 'Summary', level: 2
-        section 'All checks passed :white_check_mark:'
+        section 'All checks passed :white_check_mark:', expand: true
         actions do
           button 'Open', url: 'https://example.com/deploys/42'
         end
@@ -515,7 +515,7 @@ RSpec.shared_context 'with all blocks' do
         icon: { type: 'image', image_url: 'https://example.com/logo.png', alt_text: 'App logo' },
         child_blocks: [
           { type: 'header', text: { type: 'plain_text', text: 'Summary', emoji: true }, level: 2 },
-          { type: 'section', text: { type: 'mrkdwn', text: 'All checks passed :white_check_mark:', verbatim: false } },
+          { type: 'section', text: { type: 'mrkdwn', text: 'All checks passed :white_check_mark:', verbatim: false }, expand: true },
           {
             type: 'actions',
             elements: [
