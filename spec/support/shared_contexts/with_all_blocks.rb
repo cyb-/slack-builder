@@ -117,7 +117,7 @@ RSpec.shared_context 'with all blocks' do
       container 'Deploy #42', width: :wide, is_collapsible: true do
         subtitle { mrkdwn '*production*' }
         icon 'https://example.com/logo.png', alt_text: 'App logo'
-        header 'Summary'
+        header 'Summary', level: 2
         section 'All checks passed :white_check_mark:'
         actions do
           button 'Open', url: 'https://example.com/deploys/42'
@@ -514,7 +514,7 @@ RSpec.shared_context 'with all blocks' do
         is_collapsible: true,
         icon: { type: 'image', image_url: 'https://example.com/logo.png', alt_text: 'App logo' },
         child_blocks: [
-          { type: 'header', text: { type: 'plain_text', text: 'Summary', emoji: true } },
+          { type: 'header', text: { type: 'plain_text', text: 'Summary', emoji: true }, level: 2 },
           { type: 'section', text: { type: 'mrkdwn', text: 'All checks passed :white_check_mark:', verbatim: false } },
           {
             type: 'actions',
