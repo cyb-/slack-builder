@@ -19,7 +19,7 @@ This gem aims to help generate [Slack](https://slack.com/) message payloads usin
 | ❌ | [`data_visualization`](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block/) |                                                                                                                                      |
 | ✅ | [`divider`](https://docs.slack.dev/reference/block-kit/blocks/divider-block/)                       | *N/A*                                                                                                                                |
 | ❌ | [`file`](https://docs.slack.dev/reference/block-kit/blocks/file-block/)                             |                                                                                                                                      |
-| ✅ | [`header`](https://docs.slack.dev/reference/block-kit/blocks/header-block/)                         | `text`                                                                                                                               |
+| ✅ | [`header`](https://docs.slack.dev/reference/block-kit/blocks/header-block/)                         | `text`, `level`                                                                                                                      |
 | 🏗️ | [`image`](https://docs.slack.dev/reference/block-kit/blocks/image-block/)                           | `image_url`, `alt_text`, `title`                                                                                                     |
 | ❌ | [`input`](https://docs.slack.dev/reference/block-kit/blocks/input-block/)                           |                                                                                                                                      |
 | ❌ | [`layout`](https://docs.slack.dev/reference/block-kit/blocks/layout-block/)                         |                                                                                                                                      |
@@ -27,19 +27,19 @@ This gem aims to help generate [Slack](https://slack.com/) message payloads usin
 | ✅ | [`plan`](https://docs.slack.dev/reference/block-kit/blocks/plan-block/)                             | `title`, `tasks`                                                                                                                     |
 | ❌ | [`question`](https://docs.slack.dev/reference/block-kit/blocks/question-block/)                     |                                                                                                                                      |
 | ✅ | [`rich_text`](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block/)                   | `elements`                                                                                                                           |
-| ✅ | [`section`](https://docs.slack.dev/reference/block-kit/blocks/section-block/)                       | `text`, `fields`, `accessory`                                                                                                        |
+| ✅ | [`section`](https://docs.slack.dev/reference/block-kit/blocks/section-block/)                       | `text`, `fields`, `accessory`, `expand`                                                                                              |
 | ❌ | [`table`](https://docs.slack.dev/reference/block-kit/blocks/table-block/)                           |                                                                                                                                      |
 | ✅ | [`task_card`](https://docs.slack.dev/reference/block-kit/blocks/task-card-block/)                   | `task_id`, `title`, `status`, `details`, `output`, `sources`, `icon`, `hide_title`                                                   |
 | 🏗️ | [`video`](https://docs.slack.dev/reference/block-kit/blocks/video-block/)                           | `video_url`, `thumbnail_url`, `alt_text`, `title`                                                                                    |
 
 ### Rich text blocks
 
-|    | Block type                                                                                                            | Available fields                        |
-|----|-----------------------------------------------------------------------------------------------------------------------|-----------------------------------------|
-| ✅ | [`rich_text_section`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-section-element/)           | `elements`                              |
-| ✅ | [`rich_text_preformatted`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-preformatted-element/) | `elements`                              |
-| ✅ | [`rich_text_quote`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-quote-element/)               | `elements`                              |
-| ✅ | [`rich_text_list`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-list-element/)                 | `elements`, `style`, `indent`, `offset` |
+|    | Block type                                                                                                            | Available fields                                  |
+|----|-----------------------------------------------------------------------------------------------------------------------|---------------------------------------------------|
+| ✅ | [`rich_text_section`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-section-element/)           | `elements`                                        |
+| ✅ | [`rich_text_preformatted`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-preformatted-element/) | `elements`, `border`, `language`                  |
+| ✅ | [`rich_text_quote`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-quote-element/)               | `elements`, `border`                              |
+| ✅ | [`rich_text_list`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-list-element/)                 | `elements`, `style`, `indent`, `offset`, `border` |
 
 ### Rich text elements
 

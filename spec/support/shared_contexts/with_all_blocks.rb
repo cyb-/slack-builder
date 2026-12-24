@@ -68,7 +68,7 @@ RSpec.shared_context 'with all blocks' do
             emoji :trollface
           end
         end
-        preformatted do
+        preformatted language: :ruby do
           text 'Hello', italic: true
           user 'SLACK_USER_ID', unlink: true, highlight: true, bold: true
         end
@@ -117,8 +117,8 @@ RSpec.shared_context 'with all blocks' do
       container 'Deploy #42', width: :wide, is_collapsible: true do
         subtitle { mrkdwn '*production*' }
         icon 'https://example.com/logo.png', alt_text: 'App logo'
-        header 'Summary'
-        section 'All checks passed :white_check_mark:'
+        header 'Summary', level: 2
+        section 'All checks passed :white_check_mark:', expand: true
         actions do
           button 'Open', url: 'https://example.com/deploys/42'
         end
@@ -411,6 +411,7 @@ RSpec.shared_context 'with all blocks' do
                 },
               },
             ],
+            language: 'ruby',
           },
         ],
       },
@@ -514,8 +515,8 @@ RSpec.shared_context 'with all blocks' do
         is_collapsible: true,
         icon: { type: 'image', image_url: 'https://example.com/logo.png', alt_text: 'App logo' },
         child_blocks: [
-          { type: 'header', text: { type: 'plain_text', text: 'Summary', emoji: true } },
-          { type: 'section', text: { type: 'mrkdwn', text: 'All checks passed :white_check_mark:', verbatim: false } },
+          { type: 'header', text: { type: 'plain_text', text: 'Summary', emoji: true }, level: 2 },
+          { type: 'section', text: { type: 'mrkdwn', text: 'All checks passed :white_check_mark:', verbatim: false }, expand: true },
           {
             type: 'actions',
             elements: [

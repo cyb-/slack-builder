@@ -53,8 +53,9 @@ module SlackBuilder
         end
       end
 
-      def initialize(text = nil, verbatim: false, **kwargs, &blk)
+      def initialize(text = nil, verbatim: false, expand: nil, **kwargs, &blk)
         @text = TextElements::Markdown.new(text, verbatim: verbatim) unless text.nil?
+        @expand = expand unless expand.nil?
         super(**kwargs)
         SlackBuilder::Evaluator.call(self, &blk) if blk
       end
@@ -64,6 +65,7 @@ module SlackBuilder
           h[:text] = @text.to_h if defined?(@text)
           h[:fields] = @fields.to_a if defined?(@fields)
           h[:accessory] = @accessory.to_h if defined?(@accessory)
+          h[:expand] = @expand if defined?(@expand)
         end
       end
 

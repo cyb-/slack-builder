@@ -46,6 +46,10 @@
   - Accept `timezone` on `date`
   - Accept `unicode` on `emoji`
 - [#18](https://github.com/cyb-/slack-builder/pull/18): Serialize messages, attachments and elements to JSON with `to_json`, `JSON.generate` and `JSON.dump`
+- [#19](https://github.com/cyb-/slack-builder/pull/19): Add the missing fields to the `header` and `section` blocks and to the `rich_text_preformatted` element
+  - Accept `level` on `header`
+  - Accept `expand` on `section`
+  - Accept `language` on `rich_text_preformatted`
 
 ## [0.1.0] - 2024-08-15
 

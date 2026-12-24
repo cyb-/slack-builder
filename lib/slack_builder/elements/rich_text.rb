@@ -98,6 +98,17 @@ module SlackBuilder
         include HasBorder
 
         TYPE = 'rich_text_preformatted'
+
+        def initialize(language: nil, **kwargs, &blk)
+          @language = language.to_s unless language.nil?
+          super(**kwargs, &blk)
+        end
+
+        def to_h
+          super.tap do |h|
+            h[:language] = @language if defined?(@language)
+          end
+        end
       end
 
       class Quote < Section
