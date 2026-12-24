@@ -42,4 +42,16 @@ RSpec.describe SlackBuilder::Attachment do
 
     it { is_expected.to eq(attachment.to_h) }
   end
+
+  describe '#to_json' do
+    subject { attachment.to_json }
+
+    it { is_expected.to eq(attachment.to_h.to_json) }
+
+    context 'when called by JSON.generate' do
+      subject { JSON.generate(attachment) }
+
+      it { is_expected.to eq(attachment.to_h.to_json) }
+    end
+  end
 end

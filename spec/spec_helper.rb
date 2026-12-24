@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'json'
 require 'slack_builder'
 
 Dir[File.expand_path(File.join(File.dirname(__FILE__), 'support', '**', '*.rb'))].each { |f| require f }

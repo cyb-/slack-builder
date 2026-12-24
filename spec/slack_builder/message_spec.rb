@@ -118,4 +118,16 @@ RSpec.describe SlackBuilder::Message do
 
     it { is_expected.to eq(message.to_h) }
   end
+
+  describe '#to_json' do
+    subject { message.to_json }
+
+    it { is_expected.to eq(message.to_h.to_json) }
+
+    context 'when called by JSON.generate' do
+      subject { JSON.generate(message) }
+
+      it { is_expected.to eq(message.to_h.to_json) }
+    end
+  end
 end
