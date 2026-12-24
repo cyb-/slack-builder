@@ -12,4 +12,16 @@ RSpec.shared_examples 'serializable element' do
 
     it { is_expected.to eq(element.to_h) }
   end
+
+  describe '#to_json' do
+    subject { element.to_json }
+
+    it { is_expected.to eq(element.to_h.to_json) }
+
+    context 'when called by JSON.generate' do
+      subject { JSON.generate(element) }
+
+      it { is_expected.to eq(element.to_h.to_json) }
+    end
+  end
 end

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'json'
+
 module SlackBuilder
   module Elements
     module Base
@@ -11,6 +13,10 @@ module SlackBuilder
 
           def as_json(*)
             to_h
+          end
+
+          def to_json(*args)
+            to_h.to_json(*args)
           end
         end
       end
