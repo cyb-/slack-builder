@@ -12,8 +12,10 @@ module SlackBuilder
 
       TYPE = 'context_actions'
 
-      def feedback_buttons(...)
-        add InteractiveElements::FeedbackButtons.new(...) if block_given?
+      def feedback_buttons(*args, **kwargs, &blk)
+        return if [*args, *kwargs.values, blk].compact.empty?
+
+        add InteractiveElements::FeedbackButtons.new(*args, **kwargs, &blk)
       end
 
       def icon_button(...)

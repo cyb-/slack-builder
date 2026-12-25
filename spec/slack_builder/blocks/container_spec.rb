@@ -33,13 +33,37 @@ RSpec.describe SlackBuilder::Blocks::Container do
 
   it { is_expected.to eq(expected_blocks) }
 
-  context 'without a block' do
+  context 'without arguments or a block' do
+    let(:blocks) do
+      proc do
+        container
+      end
+    end
+
+    it { is_expected.to be_empty }
+  end
+
+  context 'with a title and without a block' do
     let(:blocks) do
       proc do
         container 'Deploy #42'
       end
     end
 
-    it { is_expected.to be_empty }
+    let(:expected_blocks) do
+      [
+        {
+          type: 'container',
+          title: {
+            type: 'plain_text',
+            text: 'Deploy #42',
+            emoji: true,
+          },
+          child_blocks: [],
+        },
+      ]
+    end
+
+    it { is_expected.to eq(expected_blocks) }
   end
 end

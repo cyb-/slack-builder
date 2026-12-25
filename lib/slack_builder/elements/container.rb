@@ -69,17 +69,17 @@ module SlackBuilder
         end
       end
 
-      def rich_text_title(...)
-        return unless block_given?
+      def rich_text_title(*args, **kwargs, &blk)
+        return if [*args, *kwargs.values, blk].compact.empty?
         raise SlackBuilder::Error, 'Container rich_text_title is already set' if defined?(@rich_text_title)
 
-        @rich_text_title = RichText.new(...)
+        @rich_text_title = RichText.new(*args, **kwargs, &blk)
       end
 
       def subtitle(*args, **kwargs, &blk)
-        return if [*args, *kwargs, blk].none?
+        return if [*args, *kwargs.values, blk].compact.empty?
         raise SlackBuilder::Error, 'Container subtitle is already set' if defined?(@subtitle)
-        raise SlackBuilder::Error, 'Container subtitle accepts a string or a block, not both' if blk && (args.any? || kwargs.any?)
+        raise SlackBuilder::Error, 'Container subtitle accepts a string or a block, not both' if blk && ![*args, *kwargs.values].compact.empty?
 
         @subtitle = blk ? Subtitle.new(&blk) : TextElements::Markdown.new(*args, **kwargs)
       end

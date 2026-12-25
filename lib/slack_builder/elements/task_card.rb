@@ -49,25 +49,25 @@ module SlackBuilder
         end
       end
 
-      def details(...)
-        return unless block_given?
+      def details(*args, **kwargs, &blk)
+        return if [*args, *kwargs.values, blk].compact.empty?
         raise SlackBuilder::Error, "#{self.class::LABEL} details are already set" if defined?(@details)
 
-        @details = RichText.new(...)
+        @details = RichText.new(*args, **kwargs, &blk)
       end
 
-      def output(...)
-        return unless block_given?
+      def output(*args, **kwargs, &blk)
+        return if [*args, *kwargs.values, blk].compact.empty?
         raise SlackBuilder::Error, "#{self.class::LABEL} output is already set" if defined?(@output)
 
-        @output = RichText.new(...)
+        @output = RichText.new(*args, **kwargs, &blk)
       end
 
-      def sources(...)
-        return unless block_given?
+      def sources(*args, **kwargs, &blk)
+        return if [*args, *kwargs.values, blk].compact.empty?
         raise SlackBuilder::Error, "#{self.class::LABEL} sources are already set" if defined?(@sources)
 
-        @sources = Sources.new(...)
+        @sources = Sources.new(*args, **kwargs, &blk)
       end
     end
   end

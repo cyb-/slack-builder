@@ -34,7 +34,7 @@ RSpec.describe SlackBuilder::Blocks::Context do
 
   it { is_expected.to eq(expected_blocks) }
 
-  context 'without a block' do
+  context 'without arguments or a block' do
     let(:blocks) do
       proc do
         context
@@ -42,5 +42,25 @@ RSpec.describe SlackBuilder::Blocks::Context do
     end
 
     it { is_expected.to be_empty }
+  end
+
+  context 'with a block_id and without a block' do
+    let(:blocks) do
+      proc do
+        context block_id: 'deploy_context'
+      end
+    end
+
+    let(:expected_blocks) do
+      [
+        {
+          type: 'context',
+          block_id: 'deploy_context',
+          elements: [],
+        },
+      ]
+    end
+
+    it { is_expected.to eq(expected_blocks) }
   end
 end

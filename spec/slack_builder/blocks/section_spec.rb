@@ -27,4 +27,24 @@ RSpec.describe SlackBuilder::Blocks::Section do
   end
 
   it { is_expected.to eq(expected_blocks) }
+
+  context 'without arguments or a block' do
+    let(:blocks) do
+      proc do
+        section
+      end
+    end
+
+    it { is_expected.to be_empty }
+  end
+
+  context 'with expand set to false and without a block' do
+    let(:blocks) do
+      proc do
+        section expand: false
+      end
+    end
+
+    it { is_expected.to eq([{ type: 'section', expand: false }]) }
+  end
 end

@@ -74,26 +74,26 @@ module SlackBuilder
         end
       end
 
-      def accessory(...)
-        return unless block_given?
+      def accessory(*args, **kwargs, &blk)
+        return if [*args, *kwargs.values, blk].compact.empty?
         raise SlackBuilder::Error, 'Section accessory is already set' if defined?(@accessory)
 
-        @accessory = Accessory.new(...)
+        @accessory = Accessory.new(*args, **kwargs, &blk)
       end
 
       def text(*args, **kwargs, &blk)
-        return if [*args, *kwargs, blk].none?
+        return if [*args, *kwargs.values, blk].compact.empty?
         raise SlackBuilder::Error, 'Section text is already set' if defined?(@text)
-        raise SlackBuilder::Error, 'Section text accepts a string or a block, not both' if blk && (args.any? || kwargs.any?)
+        raise SlackBuilder::Error, 'Section text accepts a string or a block, not both' if blk && ![*args, *kwargs.values].compact.empty?
 
         @text = blk ? Text.new(&blk) : TextElements::Markdown.new(*args, **kwargs)
       end
 
-      def fields(...)
-        return unless block_given?
+      def fields(*args, **kwargs, &blk)
+        return if [*args, *kwargs.values, blk].compact.empty?
         raise SlackBuilder::Error, 'Section fields are already set' if defined?(@fields)
 
-        @fields = Fields.new(...)
+        @fields = Fields.new(*args, **kwargs, &blk)
       end
     end
   end

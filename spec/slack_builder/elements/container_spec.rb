@@ -294,6 +294,65 @@ RSpec.describe SlackBuilder::Elements::Container do
 
       it { is_expected.to eq(expected_attributes) }
     end
+
+    context 'when rich_text_title is called without arguments or a block' do
+      let(:blocks) do
+        proc do
+          rich_text_title
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'container',
+          title: expected_title,
+          child_blocks: [],
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
+    context 'when rich_text_title is called with a nil block_id and without a block' do
+      let(:blocks) do
+        proc do
+          rich_text_title block_id: nil
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'container',
+          title: expected_title,
+          child_blocks: [],
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
+    context 'when rich_text_title is called with a block_id and without a block' do
+      let(:blocks) do
+        proc do
+          rich_text_title block_id: 'deploy_title'
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'container',
+          title: expected_title,
+          rich_text_title: {
+            type: 'rich_text',
+            block_id: 'deploy_title',
+            elements: [],
+          },
+          child_blocks: [],
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
   end
 
   describe '.new' do

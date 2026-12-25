@@ -49,10 +49,10 @@ module SlackBuilder
       end
     end
 
-    def attachment(...)
-      return unless block_given?
+    def attachment(*args, **kwargs, &blk)
+      return if [*args, *kwargs.values, blk].compact.empty?
 
-      Attachment.new(...).tap do |a|
+      Attachment.new(*args, **kwargs, &blk).tap do |a|
         @attachments << a
       end
     end

@@ -77,6 +77,28 @@ RSpec.describe SlackBuilder::Elements::RichText::List do
 
       it { is_expected.to eq(expected_payload) }
     end
+
+    context 'when section is called without arguments or a block' do
+      let(:blocks) do
+        proc do
+          section
+        end
+      end
+
+      it { is_expected.to eq(type: 'rich_text_list', style: 'bullet', elements: []) }
+    end
+  end
+
+  describe '.new' do
+    context 'when section is called with a string' do
+      let(:blocks) do
+        proc do
+          section 'Hello'
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'wrong number of arguments (given 1, expected 0)') }
+    end
   end
 
   include_examples 'collection element'
