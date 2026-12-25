@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative '../dsl'
+require_relative '../error'
 require_relative '../evaluator'
 require_relative 'base/element'
 require_relative 'base/concerns/collection'
@@ -50,21 +51,21 @@ module SlackBuilder
 
       def details(...)
         return unless block_given?
-        raise ArgumentError, "#{self.class::LABEL} details are already set" if defined?(@details)
+        raise SlackBuilder::Error, "#{self.class::LABEL} details are already set" if defined?(@details)
 
         @details = RichText.new(...)
       end
 
       def output(...)
         return unless block_given?
-        raise ArgumentError, "#{self.class::LABEL} output is already set" if defined?(@output)
+        raise SlackBuilder::Error, "#{self.class::LABEL} output is already set" if defined?(@output)
 
         @output = RichText.new(...)
       end
 
       def sources(...)
         return unless block_given?
-        raise ArgumentError, "#{self.class::LABEL} sources are already set" if defined?(@sources)
+        raise SlackBuilder::Error, "#{self.class::LABEL} sources are already set" if defined?(@sources)
 
         @sources = Sources.new(...)
       end

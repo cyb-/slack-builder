@@ -143,7 +143,7 @@ RSpec.describe SlackBuilder::Elements::InteractiveElements::IconButton do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Icon button confirm is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Icon button confirm is already set') }
     end
   end
 

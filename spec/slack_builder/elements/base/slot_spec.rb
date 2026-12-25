@@ -34,7 +34,7 @@ RSpec.describe SlackBuilder::Elements::Base::Slot do
         end
       end
 
-      it { expect { slot }.to raise_error(ArgumentError, 'Test slot accepts a single element') }
+      it { expect { slot }.to raise_error(SlackBuilder::Error, 'Test slot accepts a single element') }
     end
   end
 

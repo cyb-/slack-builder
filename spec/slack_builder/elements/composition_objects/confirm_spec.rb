@@ -116,7 +116,7 @@ RSpec.describe SlackBuilder::Elements::CompositionObjects::Confirm do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Confirm text is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Confirm text is already set') }
     end
 
     context 'with a text provided as argument and as string in the block' do
@@ -126,7 +126,7 @@ RSpec.describe SlackBuilder::Elements::CompositionObjects::Confirm do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Confirm text is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Confirm text is already set') }
     end
 
     context 'with a text provided as string and as block' do
@@ -136,7 +136,7 @@ RSpec.describe SlackBuilder::Elements::CompositionObjects::Confirm do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Confirm text accepts a string or a block, not both') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Confirm text accepts a string or a block, not both') }
     end
 
     context 'with a text option and a text block' do
@@ -146,7 +146,7 @@ RSpec.describe SlackBuilder::Elements::CompositionObjects::Confirm do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Confirm text accepts a string or a block, not both') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Confirm text accepts a string or a block, not both') }
     end
 
     context 'with two text blocks' do
@@ -157,7 +157,7 @@ RSpec.describe SlackBuilder::Elements::CompositionObjects::Confirm do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Confirm text is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Confirm text is already set') }
     end
 
     context 'with two elements in the text block' do
@@ -170,7 +170,7 @@ RSpec.describe SlackBuilder::Elements::CompositionObjects::Confirm do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Confirm text accepts a single element') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Confirm text accepts a single element') }
     end
   end
 end

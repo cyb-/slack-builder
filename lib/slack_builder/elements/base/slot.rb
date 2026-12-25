@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative '../../dsl'
+require_relative '../../error'
 require_relative '../../evaluator'
 
 module SlackBuilder
@@ -24,7 +25,7 @@ module SlackBuilder
         private
 
         def add(element)
-          raise ArgumentError, "#{self.class::LABEL} accepts a single element" if defined?(@element)
+          raise SlackBuilder::Error, "#{self.class::LABEL} accepts a single element" if defined?(@element)
 
           @element = element
         end

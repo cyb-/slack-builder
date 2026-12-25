@@ -230,7 +230,7 @@ RSpec.describe SlackBuilder::Elements::Section do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Section text is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section text is already set') }
     end
 
     context 'with a text provided as argument and as string in the block' do
@@ -240,7 +240,7 @@ RSpec.describe SlackBuilder::Elements::Section do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Section text is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section text is already set') }
     end
 
     context 'with a text provided as string and as block' do
@@ -252,7 +252,7 @@ RSpec.describe SlackBuilder::Elements::Section do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Section text accepts a string or a block, not both') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section text accepts a string or a block, not both') }
     end
 
     context 'with a text option and a text block' do
@@ -264,7 +264,7 @@ RSpec.describe SlackBuilder::Elements::Section do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Section text accepts a string or a block, not both') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section text accepts a string or a block, not both') }
     end
 
     context 'with two elements in the text block' do
@@ -277,7 +277,7 @@ RSpec.describe SlackBuilder::Elements::Section do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Section text accepts a single element') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section text accepts a single element') }
     end
 
     context 'with two fields blocks' do
@@ -293,7 +293,7 @@ RSpec.describe SlackBuilder::Elements::Section do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Section fields are already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section fields are already set') }
     end
 
     context 'with two accessory blocks' do
@@ -309,7 +309,7 @@ RSpec.describe SlackBuilder::Elements::Section do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Section accessory is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section accessory is already set') }
     end
 
     context 'with two elements in the accessory block' do
@@ -322,7 +322,7 @@ RSpec.describe SlackBuilder::Elements::Section do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Section accessory accepts a single element') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section accessory accepts a single element') }
     end
   end
 

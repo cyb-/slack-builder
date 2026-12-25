@@ -139,7 +139,7 @@ RSpec.describe SlackBuilder::Elements::TaskCard do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Task card details are already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Task card details are already set') }
     end
 
     context 'with two output blocks' do
@@ -150,7 +150,7 @@ RSpec.describe SlackBuilder::Elements::TaskCard do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Task card output is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Task card output is already set') }
     end
 
     context 'with two sources blocks' do
@@ -161,7 +161,7 @@ RSpec.describe SlackBuilder::Elements::TaskCard do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Task card sources are already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Task card sources are already set') }
     end
   end
 

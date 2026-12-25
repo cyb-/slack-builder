@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative '../dsl'
+require_relative '../error'
 require_relative '../evaluator'
 require_relative 'base/element'
 require_relative 'base/slot'
@@ -75,22 +76,22 @@ module SlackBuilder
 
       def accessory(...)
         return unless block_given?
-        raise ArgumentError, 'Section accessory is already set' if defined?(@accessory)
+        raise SlackBuilder::Error, 'Section accessory is already set' if defined?(@accessory)
 
         @accessory = Accessory.new(...)
       end
 
       def text(*args, **kwargs, &blk)
         return if [*args, *kwargs, blk].none?
-        raise ArgumentError, 'Section text is already set' if defined?(@text)
-        raise ArgumentError, 'Section text accepts a string or a block, not both' if blk && (args.any? || kwargs.any?)
+        raise SlackBuilder::Error, 'Section text is already set' if defined?(@text)
+        raise SlackBuilder::Error, 'Section text accepts a string or a block, not both' if blk && (args.any? || kwargs.any?)
 
         @text = blk ? Text.new(&blk) : TextElements::Markdown.new(*args, **kwargs)
       end
 
       def fields(...)
         return unless block_given?
-        raise ArgumentError, 'Section fields are already set' if defined?(@fields)
+        raise SlackBuilder::Error, 'Section fields are already set' if defined?(@fields)
 
         @fields = Fields.new(...)
       end

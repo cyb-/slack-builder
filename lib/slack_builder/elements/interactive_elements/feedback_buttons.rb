@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative '../../dsl'
+require_relative '../../error'
 require_relative '../../evaluator'
 require_relative '../base/element'
 require_relative '../text_elements/plain_text'
@@ -46,13 +47,13 @@ module SlackBuilder
         end
 
         def positive_button(...)
-          raise ArgumentError, 'Feedback buttons positive_button is already set' if defined?(@positive_button)
+          raise SlackBuilder::Error, 'Feedback buttons positive_button is already set' if defined?(@positive_button)
 
           @positive_button = Button.new(...)
         end
 
         def negative_button(...)
-          raise ArgumentError, 'Feedback buttons negative_button is already set' if defined?(@negative_button)
+          raise SlackBuilder::Error, 'Feedback buttons negative_button is already set' if defined?(@negative_button)
 
           @negative_button = Button.new(...)
         end

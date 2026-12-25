@@ -70,4 +70,10 @@ RSpec.describe SlackBuilder::Elements::Base::Concerns::Collection do
       expect(collection.to_a).to eq(expected_blocks + new_blocks)
     end
   end
+
+  describe '#add' do
+    context 'with an object that is not an element' do
+      it { expect { collection.__send__(:add, 'Foo') }.to raise_error(SlackBuilder::Error, 'Invalid element') }
+    end
+  end
 end
