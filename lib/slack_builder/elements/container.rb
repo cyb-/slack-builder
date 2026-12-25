@@ -80,7 +80,7 @@ module SlackBuilder
         raise ArgumentError, 'Container subtitle is already set' if defined?(@subtitle)
         raise ArgumentError, 'Container subtitle accepts a string or a block, not both' if blk && (args.any? || kwargs.any?)
 
-        @subtitle = blk ? Subtitle.build(&blk) : TextElements::Markdown.new(*args, **kwargs)
+        @subtitle = blk ? Subtitle.new(&blk) : TextElements::Markdown.new(*args, **kwargs)
       end
 
       def icon(...)

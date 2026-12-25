@@ -9,10 +9,8 @@ module SlackBuilder
       class Slot
         include SlackBuilder::DSL
 
-        private_class_method :new
-
-        def self.build(&blk)
-          new.tap { |slot| SlackBuilder::Evaluator.call(slot, &blk) }
+        def initialize(&blk)
+          SlackBuilder::Evaluator.call(self, &blk) if blk
         end
 
         def to_h
