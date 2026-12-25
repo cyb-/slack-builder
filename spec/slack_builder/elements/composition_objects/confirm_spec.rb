@@ -68,6 +68,44 @@ RSpec.describe SlackBuilder::Elements::CompositionObjects::Confirm do
 
       it { is_expected.to eq(expected_attributes.merge(text: expected_text)) }
     end
+
+    context 'with a text provided as string in the block' do
+      let(:element) do
+        described_class.new('Roll back the deploy?', confirm: 'Roll back', deny: 'Cancel') do
+          text 'This *cannot* be undone.'
+        end
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
+    context 'with a verbatim text provided as string in the block' do
+      let(:element) do
+        described_class.new('Roll back the deploy?', confirm: 'Roll back', deny: 'Cancel') do
+          text 'This *cannot* be undone.', verbatim: true
+        end
+      end
+
+      let(:expected_text) do
+        {
+          type: 'mrkdwn',
+          text: 'This *cannot* be undone.',
+          verbatim: true,
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes.merge(text: expected_text)) }
+    end
+
+    context 'with a text provided as argument and a text call without a string nor a block' do
+      let(:element) do
+        described_class.new('Roll back the deploy?', text: 'This *cannot* be undone.', confirm: 'Roll back', deny: 'Cancel') do
+          text
+        end
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
   end
 
   describe '.new' do
@@ -79,6 +117,36 @@ RSpec.describe SlackBuilder::Elements::CompositionObjects::Confirm do
       end
 
       it { expect { element }.to raise_error(ArgumentError, 'Confirm text is already set') }
+    end
+
+    context 'with a text provided as argument and as string in the block' do
+      let(:element) do
+        described_class.new('Roll back the deploy?', text: 'This *cannot* be undone.', confirm: 'Roll back', deny: 'Cancel') do
+          text 'This cannot be undone.'
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'Confirm text is already set') }
+    end
+
+    context 'with a text provided as string and as block' do
+      let(:element) do
+        described_class.new('Roll back the deploy?', confirm: 'Roll back', deny: 'Cancel') do
+          text('This *cannot* be undone.') { plain_text 'This cannot be undone.' }
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'Confirm text accepts a string or a block, not both') }
+    end
+
+    context 'with a text option and a text block' do
+      let(:element) do
+        described_class.new('Roll back the deploy?', confirm: 'Roll back', deny: 'Cancel') do
+          text(verbatim: true) { mrkdwn 'This *cannot* be undone.' }
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'Confirm text accepts a string or a block, not both') }
     end
 
     context 'with two text blocks' do

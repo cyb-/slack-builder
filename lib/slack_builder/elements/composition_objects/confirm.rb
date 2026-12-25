@@ -42,11 +42,12 @@ module SlackBuilder
           end
         end
 
-        def text(...)
-          return unless block_given?
+        def text(*args, **kwargs, &blk)
+          return if [*args, *kwargs, blk].none?
           raise ArgumentError, 'Confirm text is already set' if defined?(@text)
+          raise ArgumentError, 'Confirm text accepts a string or a block, not both' if blk && (args.any? || kwargs.any?)
 
-          @text = Text.build(...)
+          @text = blk ? Text.build(&blk) : TextElements::Markdown.new(*args, **kwargs)
         end
       end
     end
