@@ -76,11 +76,12 @@ module SlackBuilder
         @accessory = Accessory.build(...)
       end
 
-      def text(...)
-        return unless block_given?
+      def text(*args, **kwargs, &blk)
+        return if [*args, *kwargs, blk].none?
         raise ArgumentError, 'Section text is already set' if defined?(@text)
+        raise ArgumentError, 'Section text accepts a string or a block, not both' if blk && (args.any? || kwargs.any?)
 
-        @text = Text.build(...)
+        @text = blk ? Text.build(&blk) : TextElements::Markdown.new(*args, **kwargs)
       end
 
       def fields(...)

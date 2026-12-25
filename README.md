@@ -144,6 +144,12 @@ payload = SlackBuilder.message do
       image 'https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Baz'
     end
   end
+  section do
+    text '*Hello* world :wave:'
+    accessory do
+      button 'Click me', url: 'https://github.com/cyb-/slack-builder'
+    end
+  end
   video 'https://www.youtube.com/watch?v=PdaAHMztNVE', thumbnail_url: 'https://media.giphy.com/media/cYNjbM2MvPzM8raKvh/giphy.gif', alt_text: 'Foo', title: 'Bar :collision:'
   divider
   rich_text do
