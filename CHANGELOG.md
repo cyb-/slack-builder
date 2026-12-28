@@ -6,7 +6,7 @@
   - Declare the fields in a `fields` block
   - Set the accessory once: a second one raises an `ArgumentError`
   - Stop calling `to_a`, `to_ary`, `empty?`, `any?` and `append` on a `section`
-- [#XX](https://github.com/cyb-/slack-builder/pull/XX): Stop converting messages, attachments and blocks to arrays
+- [#21](https://github.com/cyb-/slack-builder/pull/21): Stop converting messages, attachments and blocks to arrays
   - Remove their `to_a` and `to_ary`: `[payload].flatten`, `Array(payload)` and `puts payload` no longer drop the text and the attachments
   - Read the blocks with `payload.to_h[:blocks]`
 
