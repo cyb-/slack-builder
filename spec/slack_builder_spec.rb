@@ -73,7 +73,7 @@ RSpec.describe SlackBuilder do
     end
 
     context 'with an evaluator calling the public methods only' do
-      subject { described_class.message(&blocks).to_a }
+      subject { described_class.message(&blocks).to_h[:blocks] }
 
       include_context 'with all blocks'
 

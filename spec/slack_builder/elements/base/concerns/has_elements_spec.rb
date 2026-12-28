@@ -77,9 +77,9 @@ RSpec.describe SlackBuilder::Elements::Base::Concerns::HasElements do
     end
 
     it 'appends the elements', :aggregate_failures do
-      expect(element.to_a).to eq(expected_blocks)
+      expect(element.to_h[:elements]).to eq(expected_blocks)
       element.append(&blocks)
-      expect(element.to_a).to eq(expected_blocks + new_blocks)
+      expect(element.to_h[:elements]).to eq(expected_blocks + new_blocks)
     end
   end
 end
