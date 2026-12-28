@@ -19,6 +19,10 @@ module SlackBuilder
       class Sources
         include Base::Concerns::Collection
 
+        def to_a
+          serialized_elements
+        end
+
         def url(...)
           add UrlSource.new(...)
         end

@@ -23,7 +23,7 @@ RSpec.describe SlackBuilder::Evaluator::InstanceExec do
     it 'evaluates the block with the DSL object as self' do
       described_class.call(dsl) { button 'Click me', url: 'https://example.com' }
 
-      expect(dsl.to_a).to eq(expected_elements)
+      expect(dsl.to_h[:elements]).to eq(expected_elements)
     end
 
     it 'does not reach the methods of the block receiver' do

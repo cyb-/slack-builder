@@ -44,7 +44,7 @@ module SlackBuilder
     def to_h
       {}.tap do |h|
         h[:text] = @text if @text
-        h[:blocks] = to_a if any?
+        h[:blocks] = serialized_elements if any?
         h[:attachments] = @attachments.map(&:to_h) if @attachments.any?
       end
     end

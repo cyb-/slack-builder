@@ -112,7 +112,7 @@ RSpec.describe SlackBuilder::Evaluator::Delegating do
   end
 
   it 'forwards the methods unknown to the message to the block receiver' do
-    expect(notifier.header_message.to_a).to eq([expected_header])
+    expect(notifier.header_message.to_h[:blocks]).to eq([expected_header])
   end
 
   it 'forwards the methods unknown to the nested builders to the block receiver' do
@@ -120,15 +120,15 @@ RSpec.describe SlackBuilder::Evaluator::Delegating do
   end
 
   it 'forwards the methods unknown to the section slots to the block receiver' do
-    expect(notifier.section_message.to_a).to eq([expected_section])
+    expect(notifier.section_message.to_h[:blocks]).to eq([expected_section])
   end
 
   it 'answers to the methods of the block receiver' do
-    expect(notifier.responding_message.to_a).to eq([expected_header])
+    expect(notifier.responding_message.to_h[:blocks]).to eq([expected_header])
   end
 
   it 'prefers the builder methods to the receiver methods of the same name' do
-    expect(notifier.divider_message.to_a).to eq([{ type: 'divider' }])
+    expect(notifier.divider_message.to_h[:blocks]).to eq([{ type: 'divider' }])
   end
 
   it 'raises when neither the builder nor the receiver knows the method' do
@@ -136,7 +136,7 @@ RSpec.describe SlackBuilder::Evaluator::Delegating do
   end
 
   it 'keeps forwarding after a nested evaluation on the same builder' do
-    expect(notifier.appended_message.to_a.map { |block| block[:text][:text] }).to eq(%w[Deploy production])
+    expect(notifier.appended_message.to_h[:blocks].map { |block| block[:text][:text] }).to eq(%w[Deploy production])
   end
 
   it 'stops forwarding once the block is evaluated' do
@@ -155,7 +155,7 @@ RSpec.describe SlackBuilder::Evaluator::Delegating do
     end
 
     it 'evaluates the builder methods' do
-      expect(notifier.header_message.to_a).to eq([expected_header])
+      expect(notifier.header_message.to_h[:blocks]).to eq([expected_header])
     end
   end
 end

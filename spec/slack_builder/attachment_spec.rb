@@ -7,16 +7,8 @@ RSpec.describe SlackBuilder::Attachment do
 
   include_context 'with all blocks'
 
-  describe '#to_a' do
-    subject { attachment.to_a }
-
-    it { is_expected.to eq(expected_blocks) }
-  end
-
-  describe '#to_ary' do
-    subject { attachment.to_ary }
-
-    it { is_expected.to eq(attachment.to_a) }
+  it 'is not converted to the array of its blocks' do
+    expect(Array(attachment)).to eq([attachment])
   end
 
   describe '#to_h' do

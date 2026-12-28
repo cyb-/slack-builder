@@ -7,6 +7,10 @@ RSpec.shared_context 'with block collection' do
     Class.new do
       include SlackBuilder::Elements::Base::Concerns::Collection
       include block_module
+
+      def to_a
+        serialized_elements
+      end
     end.new(&blocks)
   end
 end
