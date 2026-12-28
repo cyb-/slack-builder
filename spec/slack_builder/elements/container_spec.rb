@@ -134,6 +134,84 @@ RSpec.describe SlackBuilder::Elements::Container do
       it { is_expected.to eq(expected_attributes) }
     end
 
+    context 'with a subtitle provided as string in the block' do
+      let(:element) do
+        described_class.new('Deploy #42') do
+          subtitle '*production*'
+          divider
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'container',
+          title: expected_title,
+          subtitle: {
+            type: 'mrkdwn',
+            text: '*production*',
+            verbatim: false,
+          },
+          child_blocks: [
+            { type: 'divider' },
+          ],
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
+    context 'with a verbatim subtitle provided as string in the block' do
+      let(:element) do
+        described_class.new('Deploy #42') do
+          subtitle '*production*', verbatim: true
+          divider
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'container',
+          title: expected_title,
+          subtitle: {
+            type: 'mrkdwn',
+            text: '*production*',
+            verbatim: true,
+          },
+          child_blocks: [
+            { type: 'divider' },
+          ],
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
+    context 'with a subtitle provided as argument and a subtitle call without a string nor a block' do
+      let(:element) do
+        described_class.new('Deploy #42', subtitle: '*production*') do
+          subtitle
+          divider
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'container',
+          title: expected_title,
+          subtitle: {
+            type: 'mrkdwn',
+            text: '*production*',
+            verbatim: false,
+          },
+          child_blocks: [
+            { type: 'divider' },
+          ],
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
     context 'with a rich text title' do
       let(:element) do
         described_class.new do
@@ -227,6 +305,36 @@ RSpec.describe SlackBuilder::Elements::Container do
       end
 
       it { expect { element }.to raise_error(ArgumentError, 'Container subtitle is already set') }
+    end
+
+    context 'with a subtitle provided as argument and as string in the block' do
+      let(:element) do
+        described_class.new('Deploy #42', subtitle: '*production*') do
+          subtitle '3 changes'
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'Container subtitle is already set') }
+    end
+
+    context 'with a subtitle provided as string and as block' do
+      let(:blocks) do
+        proc do
+          subtitle('*production*') { plain_text '3 changes' }
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'Container subtitle accepts a string or a block, not both') }
+    end
+
+    context 'with a subtitle option and a subtitle block' do
+      let(:blocks) do
+        proc do
+          subtitle(verbatim: true) { mrkdwn '*production*' }
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'Container subtitle accepts a string or a block, not both') }
     end
 
     context 'with two subtitle blocks' do

@@ -75,11 +75,12 @@ module SlackBuilder
         @rich_text_title = RichText.new(...)
       end
 
-      def subtitle(...)
-        return unless block_given?
+      def subtitle(*args, **kwargs, &blk)
+        return if [*args, *kwargs, blk].none?
         raise ArgumentError, 'Container subtitle is already set' if defined?(@subtitle)
+        raise ArgumentError, 'Container subtitle accepts a string or a block, not both' if blk && (args.any? || kwargs.any?)
 
-        @subtitle = Subtitle.build(...)
+        @subtitle = blk ? Subtitle.build(&blk) : TextElements::Markdown.new(*args, **kwargs)
       end
 
       def icon(...)

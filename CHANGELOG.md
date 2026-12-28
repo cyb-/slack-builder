@@ -32,6 +32,9 @@
 - [#16](https://github.com/cyb-/slack-builder/pull/16): Add the `context_actions` block
   - Declare the `feedback_buttons` element, with its `positive_button` and `negative_button`, in its block
   - Add the `icon_button` element, with a confirmation dialog set with `confirm` in its block
+- [#20](https://github.com/cyb-/slack-builder/pull/20): Set a text with a string in its block, as a shortcut for a `mrkdwn` element
+  - `text` in the `section` and `confirm` blocks
+  - `subtitle` in the `container` block
 
 ### Fixes
 
