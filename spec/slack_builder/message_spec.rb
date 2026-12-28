@@ -7,16 +7,8 @@ RSpec.describe SlackBuilder::Message do
 
   include_context 'with all blocks'
 
-  describe '#to_a' do
-    subject { message.to_a }
-
-    it { is_expected.to eq(expected_blocks) }
-  end
-
-  describe '#to_ary' do
-    subject { message.to_ary }
-
-    it { is_expected.to eq(message.to_a) }
+  it 'is not converted to the array of its blocks' do
+    expect(Array(message)).to eq([message])
   end
 
   describe '#to_h' do

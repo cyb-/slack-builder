@@ -40,7 +40,7 @@ module SlackBuilder
     end
 
     def to_h
-      { blocks: to_a }.tap do |h|
+      { blocks: serialized_elements }.tap do |h|
         h[:color] = @color if defined?(@color)
       end
     end

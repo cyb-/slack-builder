@@ -44,6 +44,10 @@ module SlackBuilder
       class Fields
         include Base::Concerns::Collection
 
+        def to_a
+          serialized_elements
+        end
+
         def mrkdwn(...)
           add TextElements::Markdown.new(...)
         end

@@ -46,19 +46,8 @@ RSpec.describe SlackBuilder::Elements::Base::Concerns::HasElements do
     it { is_expected.to eq(expected_attributes) }
   end
 
+  include_examples 'collection element'
   include_examples 'serializable element'
-
-  describe '#to_a' do
-    subject { element.to_a }
-
-    it { is_expected.to eq(expected_blocks) }
-  end
-
-  describe '#to_ary' do
-    subject { element.to_ary }
-
-    it { is_expected.to eq(element.to_a) }
-  end
 
   describe '#append' do
     let(:blocks) do

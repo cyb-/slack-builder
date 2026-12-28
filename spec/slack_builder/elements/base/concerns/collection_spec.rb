@@ -17,6 +17,10 @@ RSpec.describe SlackBuilder::Elements::Base::Concerns::Collection do
         const_set('TYPE', 'world')
       end)
 
+      def to_a
+        serialized_elements
+      end
+
       def test(...)
         add self.class::TestElement.new(...)
       end
@@ -34,16 +38,14 @@ RSpec.describe SlackBuilder::Elements::Base::Concerns::Collection do
 
   it { is_expected.not_to respond_to(:to_h) }
 
+  it 'defines neither to_a nor to_ary' do
+    expect(described_class.public_instance_methods).not_to include(:to_a, :to_ary)
+  end
+
   describe '#to_a' do
     subject { collection.to_a }
 
     it { is_expected.to eq(expected_blocks) }
-  end
-
-  describe '#to_ary' do
-    subject { collection.to_ary }
-
-    it { is_expected.to eq(collection.to_a) }
   end
 
   describe '#append' do

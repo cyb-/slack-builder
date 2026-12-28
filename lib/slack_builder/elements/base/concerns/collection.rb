@@ -17,14 +17,6 @@ module SlackBuilder
             append(&blk)
           end
 
-          def to_a
-            @elements.map(&:to_h)
-          end
-
-          def to_ary
-            to_a
-          end
-
           def empty?
             @elements.empty?
           end
@@ -44,6 +36,10 @@ module SlackBuilder
 
             @elements << element
             element
+          end
+
+          def serialized_elements
+            @elements.map(&:to_h)
           end
         end
       end
