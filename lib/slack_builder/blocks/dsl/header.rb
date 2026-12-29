@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
-require_relative '../../elements/header'
+require_relative '../header'
 
 module SlackBuilder
   module Blocks
     module DSL
       module Header
         def header(...)
-          add Elements::Header.new(...)
+          add Blocks::Header.new(...)
         end
       end
     end

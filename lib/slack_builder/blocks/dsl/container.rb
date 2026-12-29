@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
-require_relative '../../elements/container'
+require_relative '../container'
 
 module SlackBuilder
   module Blocks
     module DSL
       module Container
         def container(...)
-          add Elements::Container.new(...) if block_given?
+          add Blocks::Container.new(...) if block_given?
         end
       end
     end

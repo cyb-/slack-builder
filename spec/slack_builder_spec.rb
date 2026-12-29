@@ -48,13 +48,13 @@ RSpec.describe SlackBuilder do
       let(:expected_evaluated) do
         [
           SlackBuilder::Message,
-          SlackBuilder::Elements::Section,
-          SlackBuilder::Elements::Section::Text,
-          SlackBuilder::Elements::Section::Fields,
-          SlackBuilder::Elements::Section::Accessory,
+          SlackBuilder::Blocks::Section,
+          SlackBuilder::Blocks::Section::Text,
+          SlackBuilder::Blocks::Section::Fields,
+          SlackBuilder::Blocks::Section::Accessory,
           SlackBuilder::Attachment,
-          SlackBuilder::Elements::RichText,
-          SlackBuilder::Elements::RichText::Section,
+          SlackBuilder::Blocks::RichText,
+          SlackBuilder::Blocks::RichText::Section,
         ]
       end
 
@@ -73,7 +73,7 @@ RSpec.describe SlackBuilder do
 
       it 'skips the blocks taking a parameter' do
         expect { described_class.message { |message| message.section { text { mrkdwn 'Hello' } } } }
-          .to change { evaluated }.from([]).to([SlackBuilder::Elements::Section, SlackBuilder::Elements::Section::Text])
+          .to change { evaluated }.from([]).to([SlackBuilder::Blocks::Section, SlackBuilder::Blocks::Section::Text])
       end
     end
 
