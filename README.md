@@ -187,7 +187,7 @@ payload = SlackBuilder.message do
     end
     preformatted do
       text 'Hello', italic: true
-      user SLACK_USER_ID, unlink: true, highlight: true, bold: true
+      link 'world', url: 'https://example.com', bold: true
     end
   end
   divider
