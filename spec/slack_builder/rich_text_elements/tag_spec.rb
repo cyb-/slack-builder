@@ -2,31 +2,45 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::RichTextElements::Text do
-  subject(:element) { described_class.new('Hello') }
+RSpec.describe SlackBuilder::RichTextElements::Tag do
+  subject(:element) { described_class.new('Deployed') }
 
   describe '#to_h' do
     subject { element.to_h }
 
     let(:expected_attributes) do
       {
-        type: 'text',
-        text: 'Hello',
+        type: 'tag',
+        text: 'Deployed',
       }
     end
 
     it { is_expected.to eq(expected_attributes) }
 
-    context 'with some styles' do
-      let(:element) { described_class.new('Hello', bold: true, code: true) }
+    context 'with a color' do
+      let(:element) { described_class.new('Deployed', color: :green) }
 
       let(:expected_attributes) do
         {
-          type: 'text',
-          text: 'Hello',
+          type: 'tag',
+          text: 'Deployed',
+          color: 'green',
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
+    context 'with some styles' do
+      let(:element) { described_class.new('Deployed', bold: true, highlight: true) }
+
+      let(:expected_attributes) do
+        {
+          type: 'tag',
+          text: 'Deployed',
           style: {
             bold: true,
-            code: true,
+            highlight: true,
           },
         }
       end
@@ -35,12 +49,12 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::Text do
     end
 
     context 'with all styles' do
-      let(:element) { described_class.new('Hello', bold: true, italic: true, strike: true, underline: true, highlight: true, client_highlight: true, unlink: true, code: true) }
+      let(:element) { described_class.new('Deployed', bold: true, italic: true, strike: true, underline: true, highlight: true, client_highlight: true, unlink: true) }
 
       let(:expected_attributes) do
         {
-          type: 'text',
-          text: 'Hello',
+          type: 'tag',
+          text: 'Deployed',
           style: {
             bold: true,
             italic: true,
@@ -49,7 +63,6 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::Text do
             highlight: true,
             client_highlight: true,
             unlink: true,
-            code: true,
           },
         }
       end

@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::RichTextElements::MessageMention do
+RSpec.describe SlackBuilder::RichTextElements::MessageMention do
   subject(:element) { described_class.new('C0123ABC', message_ts: '1712345678.000100') }
 
   describe '#to_h' do

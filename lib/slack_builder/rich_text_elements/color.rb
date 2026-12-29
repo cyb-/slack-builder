@@ -5,22 +5,20 @@ require_relative 'mixins/has_highlight_style'
 require_relative 'mixins/has_text_style'
 
 module SlackBuilder
-  module Elements
-    module RichTextElements
-      class Color < Base::Element
-        include Concerns::HasTextStyle
-        include Concerns::HasHighlightStyle
+  module RichTextElements
+    class Color < Base::Element
+      include Mixins::HasTextStyle
+      include Mixins::HasHighlightStyle
 
-        TYPE = 'color'
+      TYPE = 'color'
 
-        def initialize(value, ...)
-          @value = value&.to_s
-          super(...)
-        end
+      def initialize(value, ...)
+        @value = value&.to_s
+        super(...)
+      end
 
-        def to_h
-          super.merge(value: @value)
-        end
+      def to_h
+        super.merge(value: @value)
       end
     end
   end

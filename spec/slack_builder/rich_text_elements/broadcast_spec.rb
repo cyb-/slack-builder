@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::RichTextElements::Broadcast do
+RSpec.describe SlackBuilder::RichTextElements::Broadcast do
   subject(:element) { described_class.new(:broadcast_range) }
 
   describe '#to_h' do

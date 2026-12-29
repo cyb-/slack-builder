@@ -2,31 +2,31 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::RichTextElements::Team do
-  subject(:element) { described_class.new('T0123ABC') }
+RSpec.describe SlackBuilder::RichTextElements::Text do
+  subject(:element) { described_class.new('Hello') }
 
   describe '#to_h' do
     subject { element.to_h }
 
     let(:expected_attributes) do
       {
-        type: 'team',
-        team_id: 'T0123ABC',
+        type: 'text',
+        text: 'Hello',
       }
     end
 
     it { is_expected.to eq(expected_attributes) }
 
     context 'with some styles' do
-      let(:element) { described_class.new('T0123ABC', bold: true, highlight: true) }
+      let(:element) { described_class.new('Hello', bold: true, code: true) }
 
       let(:expected_attributes) do
         {
-          type: 'team',
-          team_id: 'T0123ABC',
+          type: 'text',
+          text: 'Hello',
           style: {
             bold: true,
-            highlight: true,
+            code: true,
           },
         }
       end
@@ -35,12 +35,12 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::Team do
     end
 
     context 'with all styles' do
-      let(:element) { described_class.new('T0123ABC', bold: true, italic: true, strike: true, underline: true, highlight: true, client_highlight: true, unlink: true) }
+      let(:element) { described_class.new('Hello', bold: true, italic: true, strike: true, underline: true, highlight: true, client_highlight: true, unlink: true, code: true) }
 
       let(:expected_attributes) do
         {
-          type: 'team',
-          team_id: 'T0123ABC',
+          type: 'text',
+          text: 'Hello',
           style: {
             bold: true,
             italic: true,
@@ -49,6 +49,7 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::Team do
             highlight: true,
             client_highlight: true,
             unlink: true,
+            code: true,
           },
         }
       end

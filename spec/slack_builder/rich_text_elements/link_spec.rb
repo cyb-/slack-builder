@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::RichTextElements::Link do
+RSpec.describe SlackBuilder::RichTextElements::Link do
   subject(:element) { described_class.new('Hello', url: 'https://example.com') }
 
   describe '#to_h' do

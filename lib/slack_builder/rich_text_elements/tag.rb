@@ -5,23 +5,21 @@ require_relative 'mixins/has_highlight_style'
 require_relative 'mixins/has_text_style'
 
 module SlackBuilder
-  module Elements
-    module RichTextElements
-      class Tag < Base::TextElement
-        include Concerns::HasTextStyle
-        include Concerns::HasHighlightStyle
+  module RichTextElements
+    class Tag < Base::TextElement
+      include Mixins::HasTextStyle
+      include Mixins::HasHighlightStyle
 
-        TYPE = 'tag'
+      TYPE = 'tag'
 
-        def initialize(text, color: nil, **kwargs)
-          @color = color.to_s unless color.nil?
-          super(text, **kwargs)
-        end
+      def initialize(text, color: nil, **kwargs)
+        @color = color.to_s unless color.nil?
+        super(text, **kwargs)
+      end
 
-        def to_h
-          super.tap do |h|
-            h[:color] = @color if defined?(@color)
-          end
+      def to_h
+        super.tap do |h|
+          h[:color] = @color if defined?(@color)
         end
       end
     end

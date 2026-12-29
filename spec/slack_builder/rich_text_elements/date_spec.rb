@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::RichTextElements::Date do
+RSpec.describe SlackBuilder::RichTextElements::Date do
   subject(:element) { described_class.new(42, format: '{foo}') }
 
   describe '#to_h' do
