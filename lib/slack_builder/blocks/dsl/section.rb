@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
-require_relative '../../elements/section'
+require_relative '../section'
 
 module SlackBuilder
   module Blocks
     module DSL
       module Section
         def section(...)
-          add Elements::Section.new(...)
+          add Blocks::Section.new(...)
         end
       end
     end

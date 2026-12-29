@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
-require_relative '../../elements/markdown'
+require_relative '../markdown'
 
 module SlackBuilder
   module Blocks
     module DSL
       module Markdown
         def markdown(...)
-          add Elements::Markdown.new(...)
+          add Blocks::Markdown.new(...)
         end
       end
     end

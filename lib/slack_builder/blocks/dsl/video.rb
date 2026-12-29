@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
-require_relative '../../elements/video'
+require_relative '../video'
 
 module SlackBuilder
   module Blocks
     module DSL
       module Video
         def video(...)
-          add Elements::Video.new(...)
+          add Blocks::Video.new(...)
         end
       end
     end

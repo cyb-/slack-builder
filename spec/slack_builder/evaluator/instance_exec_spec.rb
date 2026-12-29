@@ -4,7 +4,7 @@ require 'spec_helper'
 
 RSpec.describe SlackBuilder::Evaluator::InstanceExec do
   describe '.call' do
-    let(:dsl) { SlackBuilder::Elements::Actions.new }
+    let(:dsl) { SlackBuilder::Blocks::Actions.new }
 
     let(:expected_elements) do
       [

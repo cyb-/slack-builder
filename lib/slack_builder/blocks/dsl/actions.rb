@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
-require_relative '../../elements/actions'
+require_relative '../actions'
 
 module SlackBuilder
   module Blocks
     module DSL
       module Actions
         def actions(...)
-          add Elements::Actions.new(...) if block_given?
+          add Blocks::Actions.new(...) if block_given?
         end
       end
     end

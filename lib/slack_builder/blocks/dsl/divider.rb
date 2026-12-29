@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
-require_relative '../../elements/divider'
+require_relative '../divider'
 
 module SlackBuilder
   module Blocks
     module DSL
       module Divider
         def divider(...)
-          add Elements::Divider.new(...)
+          add Blocks::Divider.new(...)
         end
       end
     end
