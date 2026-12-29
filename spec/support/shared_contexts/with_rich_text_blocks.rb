@@ -37,7 +37,7 @@ RSpec.shared_context 'with rich_text blocks' do
       end
       preformatted do
         text 'Hello', italic: true
-        user 'SLACK_USER_ID', unlink: true, highlight: true, bold: true
+        link 'world', url: 'https://example.com', bold: true
       end
     end
   end
@@ -175,12 +175,12 @@ RSpec.shared_context 'with rich_text blocks' do
             },
           },
           {
-            type: 'user',
-            user_id: 'SLACK_USER_ID',
+            type: 'link',
+            text: 'world',
+            url: 'https://example.com',
+            unsafe: false,
             style: {
               bold: true,
-              highlight: true,
-              unlink: true,
             },
           },
         ],

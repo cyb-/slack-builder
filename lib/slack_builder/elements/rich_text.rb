@@ -94,7 +94,8 @@ module SlackBuilder
         end
       end
 
-      class Preformatted < Section
+      class Preformatted < Base::Element
+        include Base::Concerns::HasElements
         include HasBorder
 
         TYPE = 'rich_text_preformatted'
@@ -108,6 +109,14 @@ module SlackBuilder
           super.tap do |h|
             h[:language] = @language if defined?(@language)
           end
+        end
+
+        def link(...)
+          add RichTextElements::Link.new(...)
+        end
+
+        def text(...)
+          add RichTextElements::Text.new(...)
         end
       end
 

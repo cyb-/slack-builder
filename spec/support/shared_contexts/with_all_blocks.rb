@@ -70,7 +70,7 @@ RSpec.shared_context 'with all blocks' do
         end
         preformatted language: :ruby do
           text 'Hello', italic: true
-          user 'SLACK_USER_ID', unlink: true, highlight: true, bold: true
+          link 'world', url: 'https://example.com', bold: true
         end
       end
       divider
@@ -402,12 +402,12 @@ RSpec.shared_context 'with all blocks' do
                 },
               },
               {
-                type: 'user',
-                user_id: 'SLACK_USER_ID',
+                type: 'link',
+                text: 'world',
+                url: 'https://example.com',
+                unsafe: false,
                 style: {
                   bold: true,
-                  highlight: true,
-                  unlink: true,
                 },
               },
             ],
