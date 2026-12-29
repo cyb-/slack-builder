@@ -46,6 +46,6 @@ RSpec.describe SlackBuilder::Elements::Context do
     it { is_expected.to eq(expected_attributes) }
   end
 
-  include_examples 'collection element'
+  include_examples 'appendable element'
   include_examples 'serializable element'
 end

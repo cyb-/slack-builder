@@ -18,8 +18,8 @@ require_relative 'blocks/dsl/video'
 
 module SlackBuilder
   class Attachment
-    include Elements::Base::Concerns::Collection
-    include Elements::Base::Concerns::Serializable
+    include Base::Mixins::Appendable
+    include Base::Mixins::Serializable
     include Blocks::Actions
     include Blocks::Container
     include Blocks::Context

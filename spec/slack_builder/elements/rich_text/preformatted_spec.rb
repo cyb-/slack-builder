@@ -84,6 +84,6 @@ RSpec.describe SlackBuilder::Elements::RichText::Preformatted do
     end
   end
 
-  include_examples 'collection element'
+  include_examples 'appendable element'
   include_examples 'serializable element'
 end

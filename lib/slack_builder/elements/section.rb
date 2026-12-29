@@ -42,7 +42,7 @@ module SlackBuilder
       end
 
       class Fields
-        include Base::Concerns::Collection
+        include Base::Mixins::Appendable
 
         def to_a
           serialized_elements

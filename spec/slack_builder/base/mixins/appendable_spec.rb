@@ -2,8 +2,8 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::Base::Concerns::Collection do
-  subject(:collection) do
+RSpec.describe SlackBuilder::Base::Mixins::Appendable do
+  subject(:appendable) do
     klass.new do
       test 'Foo'
     end
@@ -11,9 +11,9 @@ RSpec.describe SlackBuilder::Elements::Base::Concerns::Collection do
 
   let(:klass) do
     Class.new do
-      include SlackBuilder::Elements::Base::Concerns::Collection
+      include SlackBuilder::Base::Mixins::Appendable
 
-      const_set('TestElement', Class.new(SlackBuilder::Elements::Base::TextElement) do
+      const_set('TestElement', Class.new(SlackBuilder::Base::TextElement) do
         const_set('TYPE', 'world')
       end)
 
@@ -43,7 +43,7 @@ RSpec.describe SlackBuilder::Elements::Base::Concerns::Collection do
   end
 
   describe '#to_a' do
-    subject { collection.to_a }
+    subject { appendable.to_a }
 
     it { is_expected.to eq(expected_blocks) }
   end
@@ -65,9 +65,9 @@ RSpec.describe SlackBuilder::Elements::Base::Concerns::Collection do
     end
 
     it 'appends the elements', :aggregate_failures do
-      expect(collection.to_a).to eq(expected_blocks)
-      collection.append(&blocks)
-      expect(collection.to_a).to eq(expected_blocks + new_blocks)
+      expect(appendable.to_a).to eq(expected_blocks)
+      appendable.append(&blocks)
+      expect(appendable.to_a).to eq(expected_blocks + new_blocks)
     end
   end
 end

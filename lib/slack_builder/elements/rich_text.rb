@@ -19,7 +19,7 @@ require_relative '../rich_text_elements/usergroup'
 module SlackBuilder
   module Elements
     class RichText < Base::Element
-      include Base::Concerns::HasElements
+      include Base::Mixins::HasElements
 
       TYPE = 'rich_text'
 
@@ -37,7 +37,7 @@ module SlackBuilder
       end
 
       class Section < Base::Element
-        include Base::Concerns::HasElements
+        include Base::Mixins::HasElements
 
         TYPE = 'rich_text_section'
 
@@ -95,7 +95,7 @@ module SlackBuilder
       end
 
       class Preformatted < Base::Element
-        include Base::Concerns::HasElements
+        include Base::Mixins::HasElements
         include HasBorder
 
         TYPE = 'rich_text_preformatted'
@@ -127,7 +127,7 @@ module SlackBuilder
       end
 
       class List < Base::Element
-        include Base::Concerns::HasElements
+        include Base::Mixins::HasElements
         include HasBorder
 
         TYPE = 'rich_text_list'

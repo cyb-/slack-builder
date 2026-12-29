@@ -2,14 +2,14 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::Base::Slot do
+RSpec.describe SlackBuilder::Base::Slot do
   subject(:slot) { klass.build(&blocks) }
 
   let(:klass) do
     Class.new(described_class) do
       const_set('LABEL', 'Test slot')
 
-      const_set('TestElement', Class.new(SlackBuilder::Elements::Base::TextElement) do
+      const_set('TestElement', Class.new(SlackBuilder::Base::TextElement) do
         const_set('TYPE', 'world')
       end)
 

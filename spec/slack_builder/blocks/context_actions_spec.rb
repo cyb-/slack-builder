@@ -3,9 +3,9 @@
 require 'spec_helper'
 
 RSpec.describe SlackBuilder::Blocks::ContextActions do
-  subject { collection.to_a }
+  subject { appendable.to_a }
 
-  include_context 'with block collection'
+  include_context 'with an appendable'
 
   let(:blocks) do
     proc do

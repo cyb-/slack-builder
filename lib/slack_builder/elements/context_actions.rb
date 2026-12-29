@@ -8,7 +8,7 @@ require_relative '../block_elements/icon_button'
 module SlackBuilder
   module Elements
     class ContextActions < Base::Element
-      include Base::Concerns::HasElements
+      include Base::Mixins::HasElements
 
       TYPE = 'context_actions'
 

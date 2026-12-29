@@ -20,6 +20,6 @@ RSpec.describe SlackBuilder::Elements::RichText::Quote do
     it { is_expected.to eq(expected_payload) }
   end
 
-  include_examples 'collection element'
+  include_examples 'appendable element'
   include_examples 'serializable element'
 end

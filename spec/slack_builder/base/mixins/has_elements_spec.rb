@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::Base::Concerns::HasElements do
+RSpec.describe SlackBuilder::Base::Mixins::HasElements do
   subject(:element) do
     klass.new do
       test 'Foo'
@@ -10,11 +10,11 @@ RSpec.describe SlackBuilder::Elements::Base::Concerns::HasElements do
   end
 
   let(:klass) do
-    Class.new(SlackBuilder::Elements::Base::Element) do
-      include SlackBuilder::Elements::Base::Concerns::HasElements
+    Class.new(SlackBuilder::Base::Element) do
+      include SlackBuilder::Base::Mixins::HasElements
       const_set('TYPE', 'hello')
 
-      const_set('TestElement', Class.new(SlackBuilder::Elements::Base::TextElement) do
+      const_set('TestElement', Class.new(SlackBuilder::Base::TextElement) do
         const_set('TYPE', 'world')
       end)
 
@@ -46,7 +46,7 @@ RSpec.describe SlackBuilder::Elements::Base::Concerns::HasElements do
     it { is_expected.to eq(expected_attributes) }
   end
 
-  include_examples 'collection element'
+  include_examples 'appendable element'
   include_examples 'serializable element'
 
   describe '#append' do

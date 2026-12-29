@@ -17,7 +17,7 @@ module SlackBuilder
       LABEL = 'Task card'
 
       class Sources
-        include Base::Concerns::Collection
+        include Base::Mixins::Appendable
 
         def to_a
           serialized_elements
