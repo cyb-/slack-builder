@@ -9,6 +9,8 @@
 - [#21](https://github.com/cyb-/slack-builder/pull/21): Stop converting messages, attachments and blocks to arrays
   - Remove their `to_a` and `to_ary`: `[payload].flatten`, `Array(payload)` and `puts payload` no longer drop the text and the attachments
   - Read the blocks with `payload.to_h[:blocks]`
+- [#23](https://github.com/cyb-/slack-builder/pull/23): Pass the builder to the DSL blocks that take a parameter
+  - Run the DSL blocks that take a parameter with their own `self`, even when they ignore it
 
 ### Features
 
@@ -38,6 +40,9 @@
 - [#20](https://github.com/cyb-/slack-builder/pull/20): Set a text with a string in its block, as a shortcut for a `mrkdwn` element
   - `text` in the `section` and `confirm` blocks
   - `subtitle` in the `container` block
+- [#23](https://github.com/cyb-/slack-builder/pull/23): Pass the builder to the DSL blocks that take a parameter
+  - Run these blocks with their own `self`, to reach the instance variables and the methods shadowed by the DSL
+  - Keep evaluating the blocks without parameter with the configured evaluator
 
 ### Fixes
 
