@@ -24,7 +24,7 @@ module SlackBuilder
         end
 
         def url(...)
-          add UrlSource.new(...)
+          add BlockElements::UrlSource.new(...)
         end
       end
 

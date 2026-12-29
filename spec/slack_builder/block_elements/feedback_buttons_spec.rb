@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::InteractiveElements::FeedbackButtons do
+RSpec.describe SlackBuilder::BlockElements::FeedbackButtons do
   subject(:element) { described_class.new(action_id: 'answer_feedback', &blocks) }
 
   let(:blocks) do

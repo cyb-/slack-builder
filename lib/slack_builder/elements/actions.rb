@@ -12,7 +12,7 @@ module SlackBuilder
       TYPE = 'actions'
 
       def button(...)
-        add InteractiveElements::Button.new(...)
+        add BlockElements::Button.new(...)
       end
     end
   end

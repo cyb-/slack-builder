@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::InteractiveElements::Button do
+RSpec.describe SlackBuilder::BlockElements::Button do
   subject(:element) { described_class.new('Hello', emoji: false) }
 
   describe '#to_h' do
