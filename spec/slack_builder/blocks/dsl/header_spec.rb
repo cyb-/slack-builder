@@ -2,25 +2,25 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Blocks::Section do
+RSpec.describe SlackBuilder::Blocks::DSL::Header do
   subject { appendable.to_a }
 
   include_context 'with an appendable'
 
   let(:blocks) do
     proc do
-      section 'Hello'
+      header 'Hello'
     end
   end
 
   let(:expected_blocks) do
     [
       {
-        type: 'section',
+        type: 'header',
         text: {
-          type: 'mrkdwn',
+          type: 'plain_text',
           text: 'Hello',
-          verbatim: false,
+          emoji: true,
         },
       },
     ]

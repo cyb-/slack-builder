@@ -4,9 +4,11 @@ require_relative '../../elements/markdown'
 
 module SlackBuilder
   module Blocks
-    module Markdown
-      def markdown(...)
-        add Elements::Markdown.new(...)
+    module DSL
+      module Markdown
+        def markdown(...)
+          add Elements::Markdown.new(...)
+        end
       end
     end
   end

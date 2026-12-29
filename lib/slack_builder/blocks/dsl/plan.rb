@@ -4,9 +4,11 @@ require_relative '../../elements/plan'
 
 module SlackBuilder
   module Blocks
-    module Plan
-      def plan(...)
-        add Elements::Plan.new(...) if block_given?
+    module DSL
+      module Plan
+        def plan(...)
+          add Elements::Plan.new(...) if block_given?
+        end
       end
     end
   end

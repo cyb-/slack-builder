@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Blocks::Plan do
+RSpec.describe SlackBuilder::Blocks::DSL::Plan do
   subject { appendable.to_a }
 
   include_context 'with an appendable'

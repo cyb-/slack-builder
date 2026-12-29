@@ -2,26 +2,23 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Blocks::Header do
+RSpec.describe SlackBuilder::Blocks::DSL::Image do
   subject { appendable.to_a }
 
   include_context 'with an appendable'
 
   let(:blocks) do
     proc do
-      header 'Hello'
+      image 'https://example.com/image.png', alt_text: 'Foo'
     end
   end
 
   let(:expected_blocks) do
     [
       {
-        type: 'header',
-        text: {
-          type: 'plain_text',
-          text: 'Hello',
-          emoji: true,
-        },
+        type: 'image',
+        image_url: 'https://example.com/image.png',
+        alt_text: 'Foo',
       },
     ]
   end

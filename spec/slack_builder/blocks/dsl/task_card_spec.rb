@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Blocks::TaskCard do
+RSpec.describe SlackBuilder::Blocks::DSL::TaskCard do
   subject { appendable.to_a }
 
   include_context 'with an appendable'
