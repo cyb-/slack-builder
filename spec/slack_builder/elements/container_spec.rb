@@ -389,17 +389,17 @@ RSpec.describe SlackBuilder::Elements::Container do
   end
 
   describe '.ancestors' do
-    let(:block_modules) { SlackBuilder::Blocks.constants.map { |name| SlackBuilder::Blocks.const_get(name) } }
+    let(:block_modules) { SlackBuilder::Blocks::DSL.constants.map { |name| SlackBuilder::Blocks::DSL.const_get(name) } }
     let(:allowed_blocks) do
       [
-        SlackBuilder::Blocks::Actions,
-        SlackBuilder::Blocks::Context,
-        SlackBuilder::Blocks::Divider,
-        SlackBuilder::Blocks::Header,
-        SlackBuilder::Blocks::Image,
-        SlackBuilder::Blocks::RichText,
-        SlackBuilder::Blocks::Section,
-        SlackBuilder::Blocks::Video,
+        SlackBuilder::Blocks::DSL::Actions,
+        SlackBuilder::Blocks::DSL::Context,
+        SlackBuilder::Blocks::DSL::Divider,
+        SlackBuilder::Blocks::DSL::Header,
+        SlackBuilder::Blocks::DSL::Image,
+        SlackBuilder::Blocks::DSL::RichText,
+        SlackBuilder::Blocks::DSL::Section,
+        SlackBuilder::Blocks::DSL::Video,
       ]
     end
 

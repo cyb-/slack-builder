@@ -21,19 +21,19 @@ module SlackBuilder
   class Message
     include Base::Mixins::Appendable
     include Base::Mixins::Serializable
-    include Blocks::Actions
-    include Blocks::Container
-    include Blocks::Context
-    include Blocks::ContextActions
-    include Blocks::Divider
-    include Blocks::Header
-    include Blocks::Image
-    include Blocks::Markdown
-    include Blocks::Plan
-    include Blocks::RichText
-    include Blocks::Section
-    include Blocks::TaskCard
-    include Blocks::Video
+    include Blocks::DSL::Actions
+    include Blocks::DSL::Container
+    include Blocks::DSL::Context
+    include Blocks::DSL::ContextActions
+    include Blocks::DSL::Divider
+    include Blocks::DSL::Header
+    include Blocks::DSL::Image
+    include Blocks::DSL::Markdown
+    include Blocks::DSL::Plan
+    include Blocks::DSL::RichText
+    include Blocks::DSL::Section
+    include Blocks::DSL::TaskCard
+    include Blocks::DSL::Video
 
     def initialize(text = nil, &blk)
       @text = text unless text.nil?

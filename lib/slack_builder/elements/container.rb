@@ -20,14 +20,14 @@ module SlackBuilder
   module Elements
     class Container < Base::Element
       include Base::Mixins::HasElements
-      include Blocks::Actions
-      include Blocks::Context
-      include Blocks::Divider
-      include Blocks::Header
-      include Blocks::Image
-      include Blocks::RichText
-      include Blocks::Section
-      include Blocks::Video
+      include Blocks::DSL::Actions
+      include Blocks::DSL::Context
+      include Blocks::DSL::Divider
+      include Blocks::DSL::Header
+      include Blocks::DSL::Image
+      include Blocks::DSL::RichText
+      include Blocks::DSL::Section
+      include Blocks::DSL::Video
 
       TYPE = 'container'
       ELEMENTS_KEY_NAME = :child_blocks

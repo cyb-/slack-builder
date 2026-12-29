@@ -2,30 +2,33 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Blocks::Context do
+RSpec.describe SlackBuilder::Blocks::DSL::ContextActions do
   subject { appendable.to_a }
 
   include_context 'with an appendable'
 
   let(:blocks) do
     proc do
-      # rubocop:disable RSpec/EmptyExampleGroup, RSpec/MissingExampleGroupArgument
-      context do
-        mrkdwn 'Hello'
+      context_actions block_id: 'answer_actions' do
+        icon_button 'Delete', icon: :trash
       end
-      # rubocop:enable RSpec/EmptyExampleGroup, RSpec/MissingExampleGroupArgument
     end
   end
 
   let(:expected_blocks) do
     [
       {
-        type: 'context',
+        type: 'context_actions',
+        block_id: 'answer_actions',
         elements: [
           {
-            type: 'mrkdwn',
-            text: 'Hello',
-            verbatim: false,
+            type: 'icon_button',
+            icon: 'trash',
+            text: {
+              type: 'plain_text',
+              text: 'Delete',
+              emoji: true,
+            },
           },
         ],
       },
@@ -37,7 +40,7 @@ RSpec.describe SlackBuilder::Blocks::Context do
   context 'without a block' do
     let(:blocks) do
       proc do
-        context
+        context_actions block_id: 'answer_actions'
       end
     end
 

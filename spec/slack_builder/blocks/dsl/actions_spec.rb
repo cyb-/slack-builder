@@ -2,30 +2,31 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Blocks::Container do
+RSpec.describe SlackBuilder::Blocks::DSL::Actions do
   subject { appendable.to_a }
 
   include_context 'with an appendable'
 
   let(:blocks) do
     proc do
-      container 'Deploy #42' do
-        divider
-      end
+      actions { button 'Open', url: 'https://example.com' }
     end
   end
 
   let(:expected_blocks) do
     [
       {
-        type: 'container',
-        title: {
-          type: 'plain_text',
-          text: 'Deploy #42',
-          emoji: true,
-        },
-        child_blocks: [
-          { type: 'divider' },
+        type: 'actions',
+        elements: [
+          {
+            type: 'button',
+            text: {
+              type: 'plain_text',
+              text: 'Open',
+              emoji: true,
+            },
+            url: 'https://example.com',
+          },
         ],
       },
     ]
@@ -36,7 +37,7 @@ RSpec.describe SlackBuilder::Blocks::Container do
   context 'without a block' do
     let(:blocks) do
       proc do
-        container 'Deploy #42'
+        actions
       end
     end
 

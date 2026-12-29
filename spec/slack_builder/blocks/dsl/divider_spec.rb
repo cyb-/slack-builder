@@ -2,24 +2,20 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Blocks::Image do
+RSpec.describe SlackBuilder::Blocks::DSL::Divider do
   subject { appendable.to_a }
 
   include_context 'with an appendable'
 
   let(:blocks) do
     proc do
-      image 'https://example.com/image.png', alt_text: 'Foo'
+      divider
     end
   end
 
   let(:expected_blocks) do
     [
-      {
-        type: 'image',
-        image_url: 'https://example.com/image.png',
-        alt_text: 'Foo',
-      },
+      { type: 'divider' },
     ]
   end
 

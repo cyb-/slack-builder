@@ -62,7 +62,7 @@ RSpec.describe SlackBuilder::Base::Slot do
         Class.new(described_class) do
           const_set('LABEL', 'Test slot')
 
-          include SlackBuilder::Blocks::Divider
+          include SlackBuilder::Blocks::DSL::Divider
         end
       end
 

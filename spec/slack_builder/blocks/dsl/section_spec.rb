@@ -2,20 +2,27 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Blocks::Divider do
+RSpec.describe SlackBuilder::Blocks::DSL::Section do
   subject { appendable.to_a }
 
   include_context 'with an appendable'
 
   let(:blocks) do
     proc do
-      divider
+      section 'Hello'
     end
   end
 
   let(:expected_blocks) do
     [
-      { type: 'divider' },
+      {
+        type: 'section',
+        text: {
+          type: 'mrkdwn',
+          text: 'Hello',
+          verbatim: false,
+        },
+      },
     ]
   end
 

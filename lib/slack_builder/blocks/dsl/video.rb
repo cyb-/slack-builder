@@ -4,9 +4,11 @@ require_relative '../../elements/video'
 
 module SlackBuilder
   module Blocks
-    module Video
-      def video(...)
-        add Elements::Video.new(...)
+    module DSL
+      module Video
+        def video(...)
+          add Elements::Video.new(...)
+        end
       end
     end
   end
