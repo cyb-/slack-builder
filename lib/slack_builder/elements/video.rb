@@ -12,7 +12,7 @@ module SlackBuilder
         @video_url = video_url
         @thumbnail_url = thumbnail_url
         @alt_text = alt_text
-        @title = TextElements::PlainText.new(title, emoji: emoji)
+        @title = CompositionObjects::PlainText.new(title, emoji: emoji)
         super(**kwargs)
       end
 

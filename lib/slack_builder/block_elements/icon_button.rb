@@ -16,14 +16,14 @@ module SlackBuilder
 
         def initialize(text, icon:, emoji: true, action_id: nil, value: nil, accessibility_label: nil,
                        visible_to_user_ids: nil, disabled: nil, disabled_reason: nil, **kwargs, &blk)
-          @text = TextElements::PlainText.new(text, emoji: emoji)
+          @text = CompositionObjects::PlainText.new(text, emoji: emoji)
           @icon = icon.to_s
           @action_id = action_id unless action_id.nil?
           @value = value unless value.nil?
           @accessibility_label = accessibility_label unless accessibility_label.nil?
           @visible_to_user_ids = visible_to_user_ids unless visible_to_user_ids.nil?
           @disabled = disabled unless disabled.nil?
-          @disabled_reason = TextElements::PlainText.new(disabled_reason) unless disabled_reason.nil?
+          @disabled_reason = CompositionObjects::PlainText.new(disabled_reason) unless disabled_reason.nil?
           super(**kwargs)
           SlackBuilder::Evaluator.call(self, &blk) if blk
         end

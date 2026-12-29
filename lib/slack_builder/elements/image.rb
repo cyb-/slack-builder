@@ -11,7 +11,7 @@ module SlackBuilder
       def initialize(image_url, alt_text:, title: nil, emoji: true, **kwargs)
         @image_url = image_url
         @alt_text = alt_text
-        @title = TextElements::PlainText.new(title, emoji: emoji) unless title.nil?
+        @title = CompositionObjects::PlainText.new(title, emoji: emoji) unless title.nil?
         super(**kwargs)
       end
 

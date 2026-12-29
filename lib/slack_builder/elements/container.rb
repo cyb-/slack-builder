@@ -36,18 +36,18 @@ module SlackBuilder
         LABEL = 'Container subtitle'
 
         def mrkdwn(...)
-          add TextElements::Markdown.new(...)
+          add CompositionObjects::Mrkdwn.new(...)
         end
 
         def plain_text(...)
-          add TextElements::PlainText.new(...)
+          add CompositionObjects::PlainText.new(...)
         end
       end
 
       def initialize(title = nil, subtitle: nil, width: nil, is_collapsible: nil, default_collapsed: nil,
                      has_header_divider: nil, **kwargs, &blk)
-        @title = TextElements::PlainText.new(title) unless title.nil?
-        @subtitle = TextElements::Markdown.new(subtitle) unless subtitle.nil?
+        @title = CompositionObjects::PlainText.new(title) unless title.nil?
+        @subtitle = CompositionObjects::Mrkdwn.new(subtitle) unless subtitle.nil?
         @width = width.to_s unless width.nil?
         @is_collapsible = is_collapsible unless is_collapsible.nil?
         @default_collapsed = default_collapsed unless default_collapsed.nil?
@@ -80,7 +80,7 @@ module SlackBuilder
         raise ArgumentError, 'Container subtitle is already set' if defined?(@subtitle)
         raise ArgumentError, 'Container subtitle accepts a string or a block, not both' if blk && (args.any? || kwargs.any?)
 
-        @subtitle = blk ? Subtitle.build(&blk) : TextElements::Markdown.new(*args, **kwargs)
+        @subtitle = blk ? Subtitle.build(&blk) : CompositionObjects::Mrkdwn.new(*args, **kwargs)
       end
 
       def icon(...)

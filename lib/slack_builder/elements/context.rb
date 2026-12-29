@@ -18,11 +18,11 @@ module SlackBuilder
       end
 
       def mrkdwn(...)
-        add TextElements::Markdown.new(...)
+        add CompositionObjects::Mrkdwn.new(...)
       end
 
       def plain_text(...)
-        add TextElements::PlainText.new(...)
+        add CompositionObjects::PlainText.new(...)
       end
     end
   end
