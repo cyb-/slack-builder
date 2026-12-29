@@ -33,11 +33,11 @@ module SlackBuilder
         LABEL = 'Section text'
 
         def mrkdwn(...)
-          add TextElements::Markdown.new(...)
+          add CompositionObjects::Mrkdwn.new(...)
         end
 
         def plain_text(...)
-          add TextElements::PlainText.new(...)
+          add CompositionObjects::PlainText.new(...)
         end
       end
 
@@ -49,16 +49,16 @@ module SlackBuilder
         end
 
         def mrkdwn(...)
-          add TextElements::Markdown.new(...)
+          add CompositionObjects::Mrkdwn.new(...)
         end
 
         def plain_text(...)
-          add TextElements::PlainText.new(...)
+          add CompositionObjects::PlainText.new(...)
         end
       end
 
       def initialize(text = nil, verbatim: false, expand: nil, **kwargs, &blk)
-        @text = TextElements::Markdown.new(text, verbatim: verbatim) unless text.nil?
+        @text = CompositionObjects::Mrkdwn.new(text, verbatim: verbatim) unless text.nil?
         @expand = expand unless expand.nil?
         super(**kwargs)
         SlackBuilder::Evaluator.call(self, &blk) if blk
@@ -85,7 +85,7 @@ module SlackBuilder
         raise ArgumentError, 'Section text is already set' if defined?(@text)
         raise ArgumentError, 'Section text accepts a string or a block, not both' if blk && (args.any? || kwargs.any?)
 
-        @text = blk ? Text.build(&blk) : TextElements::Markdown.new(*args, **kwargs)
+        @text = blk ? Text.build(&blk) : CompositionObjects::Mrkdwn.new(*args, **kwargs)
       end
 
       def fields(...)

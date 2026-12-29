@@ -9,7 +9,7 @@ module SlackBuilder
       TYPE = 'header'
 
       def initialize(text, emoji: true, level: nil, **kwargs)
-        @text = TextElements::PlainText.new(text, emoji: emoji)
+        @text = CompositionObjects::PlainText.new(text, emoji: emoji)
         @level = level unless level.nil?
         super(**kwargs)
       end

@@ -15,7 +15,7 @@ module SlackBuilder
 
         class Button
           def initialize(text, value:, emoji: true, accessibility_label: nil)
-            @text = TextElements::PlainText.new(text, emoji: emoji)
+            @text = CompositionObjects::PlainText.new(text, emoji: emoji)
             @value = value
             @accessibility_label = accessibility_label unless accessibility_label.nil?
           end
@@ -30,7 +30,7 @@ module SlackBuilder
         def initialize(action_id: nil, disabled: nil, disabled_reason: nil, **kwargs, &blk)
           @action_id = action_id unless action_id.nil?
           @disabled = disabled unless disabled.nil?
-          @disabled_reason = TextElements::PlainText.new(disabled_reason) unless disabled_reason.nil?
+          @disabled_reason = CompositionObjects::PlainText.new(disabled_reason) unless disabled_reason.nil?
           super(**kwargs)
           SlackBuilder::Evaluator.call(self, &blk) if blk
         end

@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::TextElements::PlainText do
+RSpec.describe SlackBuilder::CompositionObjects::Mrkdwn do
   subject(:element) { described_class.new('Foo bar baz') }
 
   describe '#to_h' do
@@ -10,22 +10,22 @@ RSpec.describe SlackBuilder::Elements::TextElements::PlainText do
 
     let(:expected_attributes) do
       {
-        type: 'plain_text',
+        type: 'mrkdwn',
         text: 'Foo bar baz',
-        emoji: true,
+        verbatim: false,
       }
     end
 
     it { is_expected.to eq(expected_attributes) }
 
-    context 'with emoji option' do
-      let(:element) { described_class.new('Foo bar baz', emoji: false) }
+    context 'with verbatim option' do
+      let(:element) { described_class.new('Foo bar baz', verbatim: true) }
 
       let(:expected_attributes) do
         {
-          type: 'plain_text',
+          type: 'mrkdwn',
           text: 'Foo bar baz',
-          emoji: false,
+          verbatim: true,
         }
       end
 

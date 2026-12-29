@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::CompositionObjects::SlackIcon do
+RSpec.describe SlackBuilder::CompositionObjects::SlackIcon do
   subject(:element) { described_class.new(:bug) }
 
   describe '#to_h' do

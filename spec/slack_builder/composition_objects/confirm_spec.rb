@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::CompositionObjects::Confirm do
+RSpec.describe SlackBuilder::CompositionObjects::Confirm do
   subject(:element) do
     described_class.new('Roll back the deploy?', text: 'This *cannot* be undone.', confirm: 'Roll back', deny: 'Cancel')
   end

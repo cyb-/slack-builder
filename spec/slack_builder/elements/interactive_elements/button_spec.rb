@@ -251,8 +251,8 @@ RSpec.describe SlackBuilder::Elements::InteractiveElements::Button do
       let(:expected_evaluated) do
         [
           described_class,
-          SlackBuilder::Elements::CompositionObjects::Confirm,
-          SlackBuilder::Elements::CompositionObjects::Confirm::Text,
+          SlackBuilder::CompositionObjects::Confirm,
+          SlackBuilder::CompositionObjects::Confirm::Text,
         ]
       end
 
