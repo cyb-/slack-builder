@@ -41,6 +41,16 @@ RSpec.describe SlackBuilder::Evaluator::Delegating do
         end
       end
 
+      def builder_section_message
+        SlackBuilder.message do |message|
+          message.section do
+            text { mrkdwn "*#{title}*" }
+            fields { plain_text environment }
+            accessory { button 'Open', url: url }
+          end
+        end
+      end
+
       def divider_message
         SlackBuilder.message { divider }
       end
@@ -121,6 +131,10 @@ RSpec.describe SlackBuilder::Evaluator::Delegating do
 
   it 'forwards the methods unknown to the section slots to the block receiver' do
     expect(notifier.section_message.to_h[:blocks]).to eq([expected_section])
+  end
+
+  it 'forwards the methods unknown to the builders nested in a block taking the builder' do
+    expect(notifier.builder_section_message.to_h[:blocks]).to eq([expected_section])
   end
 
   it 'answers to the methods of the block receiver' do

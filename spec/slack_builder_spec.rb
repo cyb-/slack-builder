@@ -70,6 +70,11 @@ RSpec.describe SlackBuilder do
       it 'evaluates every DSL block through it' do
         expect { message }.to change { evaluated }.from([]).to(expected_evaluated)
       end
+
+      it 'skips the blocks taking a parameter' do
+        expect { described_class.message { |message| message.section { text { mrkdwn 'Hello' } } } }
+          .to change { evaluated }.from([]).to([SlackBuilder::Elements::Section, SlackBuilder::Elements::Section::Text])
+      end
     end
 
     context 'with an evaluator calling the public methods only' do
