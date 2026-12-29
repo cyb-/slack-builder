@@ -113,8 +113,8 @@ RSpec.describe SlackBuilder::Elements::ContextActions do
       let(:expected_evaluated) do
         [
           described_class,
-          SlackBuilder::Elements::InteractiveElements::FeedbackButtons,
-          SlackBuilder::Elements::InteractiveElements::IconButton,
+          SlackBuilder::BlockElements::FeedbackButtons,
+          SlackBuilder::BlockElements::IconButton,
         ]
       end
 

@@ -21,7 +21,7 @@ module SlackBuilder
         LABEL = 'Section accessory'
 
         def button(...)
-          add InteractiveElements::Button.new(...)
+          add BlockElements::Button.new(...)
         end
 
         def image(...)

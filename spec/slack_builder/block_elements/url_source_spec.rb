@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::UrlSource do
+RSpec.describe SlackBuilder::BlockElements::UrlSource do
   subject(:element) { described_class.new('https://example.com/logs', text: 'Deploy logs') }
 
   describe '#to_h' do

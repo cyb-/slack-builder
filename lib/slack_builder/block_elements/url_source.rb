@@ -3,7 +3,7 @@
 require_relative '../base/element'
 
 module SlackBuilder
-  module Elements
+  module BlockElements
     class UrlSource < Base::Element
       TYPE = 'url'
 
