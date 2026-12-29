@@ -11,6 +11,8 @@
   - Read the blocks with `payload.to_h[:blocks]`
 - [#23](https://github.com/cyb-/slack-builder/pull/23): Pass the builder to the DSL blocks that take a parameter
   - Run the DSL blocks that take a parameter with their own `self`, even when they ignore it
+- [#24](https://github.com/cyb-/slack-builder/pull/24): Restrict `preformatted` to the `text` and `link` elements, as Block Kit does
+  - Stop calling `attachment_mention`, `broadcast`, `channel`, `color`, `date`, `emoji`, `message_mention`, `tag`, `team`, `user` and `usergroup` in a `preformatted`
 
 ### Features
 
