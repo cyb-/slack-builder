@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-require_relative 'base/element'
-require_relative 'text_elements/plain_text'
+require_relative '../base/element'
+require_relative '../composition_objects/plain_text'
 
 module SlackBuilder
   module Elements

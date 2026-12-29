@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-require_relative 'base/element'
-require_relative 'base/concerns/has_elements'
+require_relative '../base/element'
+require_relative '../base/mixins/has_elements'
 require_relative 'task_card'
 
 module SlackBuilder

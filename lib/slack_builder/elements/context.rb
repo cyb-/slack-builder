@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-require_relative 'base/element'
-require_relative 'base/concerns/has_elements'
-require_relative 'text_elements/markdown'
-require_relative 'text_elements/plain_text'
+require_relative '../base/element'
+require_relative '../base/mixins/has_elements'
+require_relative '../composition_objects/mrkdwn'
+require_relative '../composition_objects/plain_text'
 require_relative 'image'
 
 module SlackBuilder

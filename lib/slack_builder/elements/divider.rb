@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative 'base/element'
+require_relative '../base/element'
 
 module SlackBuilder
   module Elements
