@@ -2,11 +2,11 @@
 
 require_relative '../dsl'
 require_relative '../evaluator'
-require_relative 'base/element'
-require_relative 'base/concerns/collection'
-require_relative 'composition_objects/slack_icon'
+require_relative '../base/element'
+require_relative '../base/mixins/appendable'
+require_relative '../composition_objects/slack_icon'
 require_relative 'rich_text'
-require_relative 'url_source'
+require_relative '../block_elements/url_source'
 
 module SlackBuilder
   module Elements

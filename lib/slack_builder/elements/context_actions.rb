@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-require_relative 'base/element'
-require_relative 'base/concerns/has_elements'
-require_relative 'interactive_elements/feedback_buttons'
-require_relative 'interactive_elements/icon_button'
+require_relative '../base/element'
+require_relative '../base/mixins/has_elements'
+require_relative '../block_elements/feedback_buttons'
+require_relative '../block_elements/icon_button'
 
 module SlackBuilder
   module Elements

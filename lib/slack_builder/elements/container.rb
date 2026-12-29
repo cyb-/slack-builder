@@ -1,20 +1,20 @@
 # frozen_string_literal: true
 
-require_relative '../blocks/actions'
-require_relative '../blocks/context'
-require_relative '../blocks/divider'
-require_relative '../blocks/header'
-require_relative '../blocks/image'
-require_relative '../blocks/rich_text'
-require_relative '../blocks/section'
-require_relative '../blocks/video'
-require_relative 'base/element'
-require_relative 'base/slot'
-require_relative 'base/concerns/has_elements'
+require_relative '../blocks/dsl/actions'
+require_relative '../blocks/dsl/context'
+require_relative '../blocks/dsl/divider'
+require_relative '../blocks/dsl/header'
+require_relative '../blocks/dsl/image'
+require_relative '../blocks/dsl/rich_text'
+require_relative '../blocks/dsl/section'
+require_relative '../blocks/dsl/video'
+require_relative '../base/element'
+require_relative '../base/slot'
+require_relative '../base/mixins/has_elements'
 require_relative 'image'
 require_relative 'rich_text'
-require_relative 'text_elements/markdown'
-require_relative 'text_elements/plain_text'
+require_relative '../composition_objects/mrkdwn'
+require_relative '../composition_objects/plain_text'
 
 module SlackBuilder
   module Elements
