@@ -137,25 +137,34 @@ module SlackBuilder
           end
         end
 
-        def section(...)
-          add Section.new(...) if block_given?
+        def section(*args, **kwargs, &blk)
+          return if [*args, *kwargs.values, blk].compact.empty?
+
+          add Section.new(*args, **kwargs, &blk)
         end
       end
 
-      def section(...)
-        add Section.new(...) if block_given?
+      def section(*args, **kwargs, &blk)
+        return if [*args, *kwargs.values, blk].compact.empty?
+
+        add Section.new(*args, **kwargs, &blk)
       end
 
-      def preformatted(...)
-        add Preformatted.new(...) if block_given?
+      def preformatted(*args, **kwargs, &blk)
+        return if [*args, *kwargs.values, blk].compact.empty?
+
+        add Preformatted.new(*args, **kwargs, &blk)
       end
 
-      def quote(...)
-        add Quote.new(...) if block_given?
+      def quote(*args, **kwargs, &blk)
+        return if [*args, *kwargs.values, blk].compact.empty?
+
+        add Quote.new(*args, **kwargs, &blk)
       end
 
-      def list(...)
-        add List.new(...) if block_given?
+      def list(*args, **kwargs, &blk)
+        element = List.new(*args, **kwargs, &blk)
+        add element unless [*args, *kwargs.values, blk].compact.empty?
       end
     end
   end

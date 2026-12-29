@@ -97,6 +97,29 @@ RSpec.describe SlackBuilder::Message do
 
       it { is_expected.to eq(expected_payload) }
     end
+
+    context 'when attachment is called without arguments or a block' do
+      before do
+        message.attachment
+      end
+
+      it { is_expected.to eq(expected_payload) }
+    end
+
+    context 'when attachment is called with a color and without a block' do
+      let(:expected_payload) do
+        {
+          blocks: expected_blocks,
+          attachments: [{ blocks: [], color: 'good' }],
+        }
+      end
+
+      before do
+        message.attachment color: :good
+      end
+
+      it { is_expected.to eq(expected_payload) }
+    end
   end
 
   describe '#to_hash' do

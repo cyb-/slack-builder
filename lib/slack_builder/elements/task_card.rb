@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative '../dsl'
+require_relative '../error'
 require_relative '../evaluator'
 require_relative 'base/element'
 require_relative 'base/concerns/collection'
@@ -48,25 +49,25 @@ module SlackBuilder
         end
       end
 
-      def details(...)
-        return unless block_given?
-        raise ArgumentError, "#{self.class::LABEL} details are already set" if defined?(@details)
+      def details(*args, **kwargs, &blk)
+        return if [*args, *kwargs.values, blk].compact.empty?
+        raise SlackBuilder::Error, "#{self.class::LABEL} details are already set" if defined?(@details)
 
-        @details = RichText.new(...)
+        @details = RichText.new(*args, **kwargs, &blk)
       end
 
-      def output(...)
-        return unless block_given?
-        raise ArgumentError, "#{self.class::LABEL} output is already set" if defined?(@output)
+      def output(*args, **kwargs, &blk)
+        return if [*args, *kwargs.values, blk].compact.empty?
+        raise SlackBuilder::Error, "#{self.class::LABEL} output is already set" if defined?(@output)
 
-        @output = RichText.new(...)
+        @output = RichText.new(*args, **kwargs, &blk)
       end
 
-      def sources(...)
-        return unless block_given?
-        raise ArgumentError, "#{self.class::LABEL} sources are already set" if defined?(@sources)
+      def sources(*args, **kwargs, &blk)
+        return if [*args, *kwargs.values, blk].compact.empty?
+        raise SlackBuilder::Error, "#{self.class::LABEL} sources are already set" if defined?(@sources)
 
-        @sources = Sources.new(...)
+        @sources = Sources.new(*args, **kwargs, &blk)
       end
     end
   end

@@ -294,6 +294,65 @@ RSpec.describe SlackBuilder::Elements::Container do
 
       it { is_expected.to eq(expected_attributes) }
     end
+
+    context 'when rich_text_title is called without arguments or a block' do
+      let(:blocks) do
+        proc do
+          rich_text_title
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'container',
+          title: expected_title,
+          child_blocks: [],
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
+    context 'when rich_text_title is called with a nil block_id and without a block' do
+      let(:blocks) do
+        proc do
+          rich_text_title block_id: nil
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'container',
+          title: expected_title,
+          child_blocks: [],
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
+    context 'when rich_text_title is called with a block_id and without a block' do
+      let(:blocks) do
+        proc do
+          rich_text_title block_id: 'deploy_title'
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'container',
+          title: expected_title,
+          rich_text_title: {
+            type: 'rich_text',
+            block_id: 'deploy_title',
+            elements: [],
+          },
+          child_blocks: [],
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
   end
 
   describe '.new' do
@@ -304,7 +363,7 @@ RSpec.describe SlackBuilder::Elements::Container do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Container subtitle is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Container subtitle is already set') }
     end
 
     context 'with a subtitle provided as argument and as string in the block' do
@@ -314,7 +373,7 @@ RSpec.describe SlackBuilder::Elements::Container do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Container subtitle is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Container subtitle is already set') }
     end
 
     context 'with a subtitle provided as string and as block' do
@@ -324,7 +383,7 @@ RSpec.describe SlackBuilder::Elements::Container do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Container subtitle accepts a string or a block, not both') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Container subtitle accepts a string or a block, not both') }
     end
 
     context 'with a subtitle option and a subtitle block' do
@@ -334,7 +393,7 @@ RSpec.describe SlackBuilder::Elements::Container do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Container subtitle accepts a string or a block, not both') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Container subtitle accepts a string or a block, not both') }
     end
 
     context 'with two subtitle blocks' do
@@ -345,7 +404,7 @@ RSpec.describe SlackBuilder::Elements::Container do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Container subtitle is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Container subtitle is already set') }
     end
 
     context 'with two elements in the subtitle block' do
@@ -358,7 +417,7 @@ RSpec.describe SlackBuilder::Elements::Container do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Container subtitle accepts a single element') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Container subtitle accepts a single element') }
     end
 
     context 'with two rich text titles' do
@@ -373,7 +432,7 @@ RSpec.describe SlackBuilder::Elements::Container do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Container rich_text_title is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Container rich_text_title is already set') }
     end
 
     context 'with two icons' do
@@ -384,7 +443,7 @@ RSpec.describe SlackBuilder::Elements::Container do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Container icon is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Container icon is already set') }
     end
   end
 

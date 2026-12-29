@@ -342,6 +342,10 @@ end
 
 Every DSL method is public, so a block that takes a parameter, or your own evaluator, can call them from outside the builder.
 
+### Errors
+
+The builders raise a `SlackBuilder::Error`, a subclass of `ArgumentError`, when the DSL would drop part of what you wrote, e.g., when a field is set twice or gets both a string and a block. They do not validate the payload itself: an empty message or an empty `accessory` block goes out as is, and it is up to Slack to accept or reject it. A call that passes nothing adds nothing, so `actions(&block)` skips the block when `block` is `nil`.
+
 ### Sending messages
 
 > [!NOTE]

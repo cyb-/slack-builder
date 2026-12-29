@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative '../../dsl'
+require_relative '../../error'
 require_relative '../../evaluator'
 
 module SlackBuilder
@@ -9,10 +10,8 @@ module SlackBuilder
       class Slot
         include SlackBuilder::DSL
 
-        private_class_method :new
-
-        def self.build(&blk)
-          new.tap { |slot| SlackBuilder::Evaluator.call(slot, &blk) }
+        def initialize(&blk)
+          SlackBuilder::Evaluator.call(self, &blk) if blk
         end
 
         def to_h
@@ -26,7 +25,7 @@ module SlackBuilder
         private
 
         def add(element)
-          raise ArgumentError, "#{self.class::LABEL} accepts a single element" if defined?(@element)
+          raise SlackBuilder::Error, "#{self.class::LABEL} accepts a single element" if defined?(@element)
 
           @element = element
         end

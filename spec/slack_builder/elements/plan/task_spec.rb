@@ -77,7 +77,7 @@ RSpec.describe SlackBuilder::Elements::Plan::Task do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Plan task details are already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Plan task details are already set') }
     end
 
     context 'with two output blocks' do
@@ -88,7 +88,7 @@ RSpec.describe SlackBuilder::Elements::Plan::Task do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Plan task output is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Plan task output is already set') }
     end
 
     context 'with two sources blocks' do
@@ -99,7 +99,7 @@ RSpec.describe SlackBuilder::Elements::Plan::Task do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Plan task sources are already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Plan task sources are already set') }
     end
   end
 

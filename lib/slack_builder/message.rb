@@ -43,16 +43,16 @@ module SlackBuilder
 
     def to_h
       {}.tap do |h|
-        h[:text] = @text if @text
+        h[:text] = @text if defined?(@text)
         h[:blocks] = serialized_elements if any?
         h[:attachments] = @attachments.map(&:to_h) if @attachments.any?
       end
     end
 
-    def attachment(...)
-      return unless block_given?
+    def attachment(*args, **kwargs, &blk)
+      return if [*args, *kwargs.values, blk].compact.empty?
 
-      Attachment.new(...).tap do |a|
+      Attachment.new(*args, **kwargs, &blk).tap do |a|
         @attachments << a
       end
     end

@@ -8,6 +8,7 @@ require_relative '../blocks/image'
 require_relative '../blocks/rich_text'
 require_relative '../blocks/section'
 require_relative '../blocks/video'
+require_relative '../error'
 require_relative 'base/element'
 require_relative 'base/slot'
 require_relative 'base/concerns/has_elements'
@@ -68,23 +69,23 @@ module SlackBuilder
         end
       end
 
-      def rich_text_title(...)
-        return unless block_given?
-        raise ArgumentError, 'Container rich_text_title is already set' if defined?(@rich_text_title)
+      def rich_text_title(*args, **kwargs, &blk)
+        return if [*args, *kwargs.values, blk].compact.empty?
+        raise SlackBuilder::Error, 'Container rich_text_title is already set' if defined?(@rich_text_title)
 
-        @rich_text_title = RichText.new(...)
+        @rich_text_title = RichText.new(*args, **kwargs, &blk)
       end
 
       def subtitle(*args, **kwargs, &blk)
-        return if [*args, *kwargs, blk].none?
-        raise ArgumentError, 'Container subtitle is already set' if defined?(@subtitle)
-        raise ArgumentError, 'Container subtitle accepts a string or a block, not both' if blk && (args.any? || kwargs.any?)
+        return if [*args, *kwargs.values, blk].compact.empty?
+        raise SlackBuilder::Error, 'Container subtitle is already set' if defined?(@subtitle)
+        raise SlackBuilder::Error, 'Container subtitle accepts a string or a block, not both' if blk && ![*args, *kwargs.values].compact.empty?
 
-        @subtitle = blk ? Subtitle.build(&blk) : TextElements::Markdown.new(*args, **kwargs)
+        @subtitle = blk ? Subtitle.new(&blk) : TextElements::Markdown.new(*args, **kwargs)
       end
 
       def icon(...)
-        raise ArgumentError, 'Container icon is already set' if defined?(@icon)
+        raise SlackBuilder::Error, 'Container icon is already set' if defined?(@icon)
 
         @icon = Image.new(...)
       end

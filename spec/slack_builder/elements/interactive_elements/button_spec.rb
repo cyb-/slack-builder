@@ -227,7 +227,7 @@ RSpec.describe SlackBuilder::Elements::InteractiveElements::Button do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Button confirm is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Button confirm is already set') }
     end
 
     context 'with a custom evaluator' do

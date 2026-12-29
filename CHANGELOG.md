@@ -4,11 +4,16 @@
 
 - [#1](https://github.com/cyb-/slack-builder/pull/1): Make the `section` DSL follow its Block Kit structure
   - Declare the fields in a `fields` block
-  - Set the accessory once: a second one raises an `ArgumentError`
+  - Set the accessory once: a second one raises a `SlackBuilder::Error`
   - Stop calling `to_a`, `to_ary`, `empty?`, `any?` and `append` on a `section`
 - [#21](https://github.com/cyb-/slack-builder/pull/21): Stop converting messages, attachments and blocks to arrays
   - Remove their `to_a` and `to_ary`: `[payload].flatten`, `Array(payload)` and `puts payload` no longer drop the text and the attachments
   - Read the blocks with `payload.to_h[:blocks]`
+- [#22](https://github.com/cyb-/slack-builder/pull/22): Stop ignoring the arguments passed without a block
+  - `container 'Deploy #42'` adds the container, and `fields 'Hello'` raises Ruby's `ArgumentError`
+  - Skip a `section` called with nothing, as `actions` already did: `section(&block)` adds nothing when `block` is `nil`
+  - Raise Ruby's `ArgumentError` when `plan` or `list` is called with nothing, instead of skipping it
+  - Emit a `false` argument as is: `text(false)` gives `text: false`, and `SlackBuilder.message(false)` gives `{text: false}`, instead of skipping it
 - [#23](https://github.com/cyb-/slack-builder/pull/23): Pass the builder to the DSL blocks that take a parameter
   - Run the DSL blocks that take a parameter with their own `self`, even when they ignore it
 
@@ -40,6 +45,7 @@
 - [#20](https://github.com/cyb-/slack-builder/pull/20): Set a text with a string in its block, as a shortcut for a `mrkdwn` element
   - `text` in the `section` and `confirm` blocks
   - `subtitle` in the `container` block
+- [#22](https://github.com/cyb-/slack-builder/pull/22): Raise a `SlackBuilder::Error`, a subclass of `ArgumentError`, for the errors of the gem
 - [#23](https://github.com/cyb-/slack-builder/pull/23): Pass the builder to the DSL blocks that take a parameter
   - Run these blocks with their own `self`, to reach the instance variables and the methods shadowed by the DSL
   - Keep evaluating the blocks without parameter with the configured evaluator

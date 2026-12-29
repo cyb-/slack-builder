@@ -5,8 +5,10 @@ require_relative '../elements/context'
 module SlackBuilder
   module Blocks
     module Context
-      def context(...)
-        add Elements::Context.new(...) if block_given?
+      def context(*args, **kwargs, &blk)
+        return if [*args, *kwargs.values, blk].compact.empty?
+
+        add Elements::Context.new(*args, **kwargs, &blk)
       end
     end
   end

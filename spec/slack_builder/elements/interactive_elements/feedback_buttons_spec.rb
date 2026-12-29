@@ -76,7 +76,7 @@ RSpec.describe SlackBuilder::Elements::InteractiveElements::FeedbackButtons do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Feedback buttons positive_button is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Feedback buttons positive_button is already set') }
     end
 
     context 'with two negative buttons' do
@@ -87,7 +87,7 @@ RSpec.describe SlackBuilder::Elements::InteractiveElements::FeedbackButtons do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Feedback buttons negative_button is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Feedback buttons negative_button is already set') }
     end
   end
 

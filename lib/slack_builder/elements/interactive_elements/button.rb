@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative '../../dsl'
+require_relative '../../error'
 require_relative '../../evaluator'
 require_relative '../base/element'
 require_relative '../composition_objects/confirm'
@@ -49,7 +50,7 @@ module SlackBuilder
         end
 
         def confirm(...)
-          raise ArgumentError, 'Button confirm is already set' if defined?(@confirm)
+          raise SlackBuilder::Error, 'Button confirm is already set' if defined?(@confirm)
 
           @confirm = CompositionObjects::Confirm.new(...)
         end

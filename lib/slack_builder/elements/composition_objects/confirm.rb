@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative '../../dsl'
+require_relative '../../error'
 require_relative '../../evaluator'
 require_relative '../base/slot'
 require_relative '../text_elements/markdown'
@@ -43,11 +44,11 @@ module SlackBuilder
         end
 
         def text(*args, **kwargs, &blk)
-          return if [*args, *kwargs, blk].none?
-          raise ArgumentError, 'Confirm text is already set' if defined?(@text)
-          raise ArgumentError, 'Confirm text accepts a string or a block, not both' if blk && (args.any? || kwargs.any?)
+          return if [*args, *kwargs.values, blk].compact.empty?
+          raise SlackBuilder::Error, 'Confirm text is already set' if defined?(@text)
+          raise SlackBuilder::Error, 'Confirm text accepts a string or a block, not both' if blk && ![*args, *kwargs.values].compact.empty?
 
-          @text = blk ? Text.build(&blk) : TextElements::Markdown.new(*args, **kwargs)
+          @text = blk ? Text.new(&blk) : TextElements::Markdown.new(*args, **kwargs)
         end
       end
     end

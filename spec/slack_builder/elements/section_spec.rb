@@ -218,6 +218,29 @@ RSpec.describe SlackBuilder::Elements::Section do
 
       it { is_expected.to eq(expected_attributes) }
     end
+
+    context 'when accessory and fields are called without a block' do
+      let(:blocks) do
+        proc do
+          accessory
+          fields
+        end
+      end
+
+      it { is_expected.to eq(type: 'section') }
+    end
+
+    context 'with a nil text option and a text block' do
+      let(:blocks) do
+        proc do
+          text verbatim: nil do
+            mrkdwn 'Bar'
+          end
+        end
+      end
+
+      it { is_expected.to eq(type: 'section', text: { type: 'mrkdwn', text: 'Bar', verbatim: false }) }
+    end
   end
 
   describe '.new' do
@@ -230,7 +253,7 @@ RSpec.describe SlackBuilder::Elements::Section do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Section text is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section text is already set') }
     end
 
     context 'with a text provided as argument and as string in the block' do
@@ -240,7 +263,7 @@ RSpec.describe SlackBuilder::Elements::Section do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Section text is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section text is already set') }
     end
 
     context 'with a text provided as string and as block' do
@@ -252,7 +275,7 @@ RSpec.describe SlackBuilder::Elements::Section do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Section text accepts a string or a block, not both') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section text accepts a string or a block, not both') }
     end
 
     context 'with a text option and a text block' do
@@ -264,7 +287,19 @@ RSpec.describe SlackBuilder::Elements::Section do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Section text accepts a string or a block, not both') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section text accepts a string or a block, not both') }
+    end
+
+    context 'with a false text and a text block' do
+      let(:blocks) do
+        proc do
+          text false do
+            mrkdwn 'Bar'
+          end
+        end
+      end
+
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section text accepts a string or a block, not both') }
     end
 
     context 'with two elements in the text block' do
@@ -277,7 +312,7 @@ RSpec.describe SlackBuilder::Elements::Section do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Section text accepts a single element') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section text accepts a single element') }
     end
 
     context 'with two fields blocks' do
@@ -293,7 +328,7 @@ RSpec.describe SlackBuilder::Elements::Section do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Section fields are already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section fields are already set') }
     end
 
     context 'with two accessory blocks' do
@@ -309,7 +344,7 @@ RSpec.describe SlackBuilder::Elements::Section do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Section accessory is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section accessory is already set') }
     end
 
     context 'with two elements in the accessory block' do
@@ -322,7 +357,27 @@ RSpec.describe SlackBuilder::Elements::Section do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Section accessory accepts a single element') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Section accessory accepts a single element') }
+    end
+
+    context 'when fields is called with a string' do
+      let(:blocks) do
+        proc do
+          fields 'Hello'
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'wrong number of arguments (given 1, expected 0)') }
+    end
+
+    context 'when accessory is called with a string' do
+      let(:blocks) do
+        proc do
+          accessory 'Click me'
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'wrong number of arguments (given 1, expected 0)') }
     end
   end
 

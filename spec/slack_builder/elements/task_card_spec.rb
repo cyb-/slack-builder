@@ -117,7 +117,7 @@ RSpec.describe SlackBuilder::Elements::TaskCard do
       it { is_expected.to eq(expected_attributes.merge(expected_extra_attributes)) }
     end
 
-    context 'when the field methods are called without a block' do
+    context 'when the field methods are called without arguments or a block' do
       let(:blocks) do
         proc do
           details
@@ -127,6 +127,24 @@ RSpec.describe SlackBuilder::Elements::TaskCard do
       end
 
       it { is_expected.to eq(expected_attributes) }
+    end
+
+    context 'when details and output are called with a block_id and without a block' do
+      let(:blocks) do
+        proc do
+          details block_id: 'details-1'
+          output block_id: 'output-1'
+        end
+      end
+
+      let(:expected_empty_fields) do
+        {
+          details: { type: 'rich_text', block_id: 'details-1', elements: [] },
+          output: { type: 'rich_text', block_id: 'output-1', elements: [] },
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes.merge(expected_empty_fields)) }
     end
   end
 
@@ -139,7 +157,7 @@ RSpec.describe SlackBuilder::Elements::TaskCard do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Task card details are already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Task card details are already set') }
     end
 
     context 'with two output blocks' do
@@ -150,7 +168,7 @@ RSpec.describe SlackBuilder::Elements::TaskCard do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Task card output is already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Task card output is already set') }
     end
 
     context 'with two sources blocks' do
@@ -161,7 +179,17 @@ RSpec.describe SlackBuilder::Elements::TaskCard do
         end
       end
 
-      it { expect { element }.to raise_error(ArgumentError, 'Task card sources are already set') }
+      it { expect { element }.to raise_error(SlackBuilder::Error, 'Task card sources are already set') }
+    end
+
+    context 'when sources is called with a string' do
+      let(:blocks) do
+        proc do
+          sources 'https://example.com/logs'
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'wrong number of arguments (given 1, expected 0)') }
     end
   end
 

@@ -5,8 +5,10 @@ require_relative '../elements/actions'
 module SlackBuilder
   module Blocks
     module Actions
-      def actions(...)
-        add Elements::Actions.new(...) if block_given?
+      def actions(*args, **kwargs, &blk)
+        return if [*args, *kwargs.values, blk].compact.empty?
+
+        add Elements::Actions.new(*args, **kwargs, &blk)
       end
     end
   end

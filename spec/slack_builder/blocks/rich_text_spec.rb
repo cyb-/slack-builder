@@ -34,7 +34,7 @@ RSpec.describe SlackBuilder::Blocks::RichText do
 
   it { is_expected.to eq(expected_blocks) }
 
-  context 'without a block' do
+  context 'without arguments or a block' do
     let(:blocks) do
       proc do
         rich_text
@@ -42,5 +42,35 @@ RSpec.describe SlackBuilder::Blocks::RichText do
     end
 
     it { is_expected.to be_empty }
+  end
+
+  context 'with a nil block_id and without a block' do
+    let(:blocks) do
+      proc do
+        rich_text block_id: nil
+      end
+    end
+
+    it { is_expected.to be_empty }
+  end
+
+  context 'with a block_id and without a block' do
+    let(:blocks) do
+      proc do
+        rich_text block_id: 'release_notes'
+      end
+    end
+
+    let(:expected_blocks) do
+      [
+        {
+          type: 'rich_text',
+          block_id: 'release_notes',
+          elements: [],
+        },
+      ]
+    end
+
+    it { is_expected.to eq(expected_blocks) }
   end
 end

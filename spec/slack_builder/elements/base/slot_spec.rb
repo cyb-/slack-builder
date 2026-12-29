@@ -3,7 +3,7 @@
 require 'spec_helper'
 
 RSpec.describe SlackBuilder::Elements::Base::Slot do
-  subject(:slot) { klass.build(&blocks) }
+  subject(:slot) { klass.new(&blocks) }
 
   let(:klass) do
     Class.new(described_class) do
@@ -26,10 +26,6 @@ RSpec.describe SlackBuilder::Elements::Base::Slot do
   end
 
   describe '.new' do
-    it { expect { klass.new }.to raise_error(NoMethodError, /private method/) }
-  end
-
-  describe '.build' do
     context 'with two elements' do
       let(:blocks) do
         proc do
@@ -38,7 +34,7 @@ RSpec.describe SlackBuilder::Elements::Base::Slot do
         end
       end
 
-      it { expect { slot }.to raise_error(ArgumentError, 'Test slot accepts a single element') }
+      it { expect { slot }.to raise_error(SlackBuilder::Error, 'Test slot accepts a single element') }
     end
   end
 
@@ -47,6 +43,12 @@ RSpec.describe SlackBuilder::Elements::Base::Slot do
 
     context 'without an element' do
       let(:blocks) { proc {} }
+
+      it { is_expected.to be_empty }
+    end
+
+    context 'without a block' do
+      subject(:slot) { klass.new }
 
       it { is_expected.to be_empty }
     end

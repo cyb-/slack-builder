@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative '../../../dsl'
+require_relative '../../../error'
 require_relative '../../../evaluator'
 require_relative '../element'
 
@@ -32,7 +33,7 @@ module SlackBuilder
           private
 
           def add(element)
-            raise ArgumentError, 'Invalid element' unless element.is_a?(Element)
+            raise SlackBuilder::Error, 'Invalid element' unless element.is_a?(Element)
 
             @elements << element
             element

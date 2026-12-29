@@ -81,7 +81,24 @@ RSpec.describe SlackBuilder::Elements::ContextActions do
 
     it { is_expected.to eq(expected_attributes) }
 
-    context 'when feedback_buttons has no block' do
+    context 'when feedback_buttons is called without arguments or a block' do
+      let(:blocks) do
+        proc do
+          feedback_buttons
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'context_actions',
+          elements: [],
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
+    context 'when feedback_buttons is called with an action_id and without a block' do
       let(:blocks) do
         proc do
           feedback_buttons action_id: 'answer_feedback'
@@ -91,7 +108,12 @@ RSpec.describe SlackBuilder::Elements::ContextActions do
       let(:expected_attributes) do
         {
           type: 'context_actions',
-          elements: [],
+          elements: [
+            {
+              type: 'feedback_buttons',
+              action_id: 'answer_feedback',
+            },
+          ],
         }
       end
 
