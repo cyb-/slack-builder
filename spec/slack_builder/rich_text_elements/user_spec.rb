@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::RichTextElements::Channel do
+RSpec.describe SlackBuilder::RichTextElements::User do
   subject(:element) { described_class.new('ABC42') }
 
   describe '#to_h' do
@@ -10,34 +10,20 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::Channel do
 
     let(:expected_attributes) do
       {
-        type: 'channel',
-        channel_id: 'ABC42',
+        type: 'user',
+        user_id: 'ABC42',
       }
     end
 
     it { is_expected.to eq(expected_attributes) }
-
-    context 'with tab_id option' do
-      let(:element) { described_class.new('ABC42', tab_id: 'XYZ42') }
-
-      let(:expected_attributes) do
-        {
-          type: 'channel',
-          channel_id: 'ABC42',
-          tab_id: 'XYZ42',
-        }
-      end
-
-      it { is_expected.to eq(expected_attributes) }
-    end
 
     context 'with from_llm option' do
       let(:element) { described_class.new('ABC42', from_llm: true) }
 
       let(:expected_attributes) do
         {
-          type: 'channel',
-          channel_id: 'ABC42',
+          type: 'user',
+          user_id: 'ABC42',
           from_llm: true,
         }
       end
@@ -50,8 +36,8 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::Channel do
 
       let(:expected_attributes) do
         {
-          type: 'channel',
-          channel_id: 'ABC42',
+          type: 'user',
+          user_id: 'ABC42',
           style: {
             bold: true,
             highlight: true,
@@ -67,8 +53,8 @@ RSpec.describe SlackBuilder::Elements::RichTextElements::Channel do
 
       let(:expected_attributes) do
         {
-          type: 'channel',
-          channel_id: 'ABC42',
+          type: 'user',
+          user_id: 'ABC42',
           style: {
             bold: true,
             italic: true,

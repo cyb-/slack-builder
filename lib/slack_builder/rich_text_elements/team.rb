@@ -5,22 +5,20 @@ require_relative 'mixins/has_highlight_style'
 require_relative 'mixins/has_text_style'
 
 module SlackBuilder
-  module Elements
-    module RichTextElements
-      class Team < Base::Element
-        include Concerns::HasTextStyle
-        include Concerns::HasHighlightStyle
+  module RichTextElements
+    class Team < Base::Element
+      include Mixins::HasTextStyle
+      include Mixins::HasHighlightStyle
 
-        TYPE = 'team'
+      TYPE = 'team'
 
-        def initialize(team_id, **kwargs)
-          @team_id = team_id
-          super(**kwargs)
-        end
+      def initialize(team_id, **kwargs)
+        @team_id = team_id
+        super(**kwargs)
+      end
 
-        def to_h
-          super.merge(team_id: @team_id)
-        end
+      def to_h
+        super.merge(team_id: @team_id)
       end
     end
   end

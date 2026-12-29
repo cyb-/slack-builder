@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::RichTextElements::AttachmentMention do
+RSpec.describe SlackBuilder::RichTextElements::AttachmentMention do
   subject(:element) { described_class.new('https://example.com/tasks/42') }
 
   describe '#to_h' do
