@@ -2,12 +2,12 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::Base::Concerns::Serializable do
+RSpec.describe SlackBuilder::Base::Mixins::Serializable do
   subject(:serializable) { klass.new }
 
   let(:klass) do
     Class.new do
-      include SlackBuilder::Elements::Base::Concerns::Serializable
+      include SlackBuilder::Base::Mixins::Serializable
 
       def to_h
         { type: 'hello', elements: [{ type: 'world', text: 'Foo' }] }

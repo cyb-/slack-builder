@@ -7,7 +7,7 @@ require_relative '../block_elements/button'
 module SlackBuilder
   module Elements
     class Actions < Base::Element
-      include Base::Concerns::HasElements
+      include Base::Mixins::HasElements
 
       TYPE = 'actions'
 

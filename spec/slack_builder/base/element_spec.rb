@@ -2,8 +2,8 @@
 
 require 'spec_helper'
 
-RSpec.describe SlackBuilder::Elements::Base::TextElement do
-  subject(:element) { klass.new('Foo bar baz') }
+RSpec.describe SlackBuilder::Base::Element do
+  subject(:element) { klass.new }
 
   let(:klass) do
     Class.new(described_class) do
@@ -17,11 +17,23 @@ RSpec.describe SlackBuilder::Elements::Base::TextElement do
     let(:expected_attributes) do
       {
         type: 'hello',
-        text: 'Foo bar baz',
       }
     end
 
     it { is_expected.to eq(expected_attributes) }
+
+    context 'with a block_id' do
+      let(:element) { klass.new(block_id: 'world') }
+
+      let(:expected_attributes) do
+        {
+          type: 'hello',
+          block_id: 'world',
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
   end
 
   include_examples 'serializable element'

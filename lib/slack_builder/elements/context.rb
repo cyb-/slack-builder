@@ -9,7 +9,7 @@ require_relative 'image'
 module SlackBuilder
   module Elements
     class Context < Base::Element
-      include Base::Concerns::HasElements
+      include Base::Mixins::HasElements
 
       TYPE = 'context'
 

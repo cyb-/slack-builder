@@ -60,6 +60,6 @@ RSpec.describe SlackBuilder::Elements::Plan do
     end
   end
 
-  include_examples 'collection element'
+  include_examples 'appendable element'
   include_examples 'serializable element'
 end

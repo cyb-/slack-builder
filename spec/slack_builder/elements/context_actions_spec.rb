@@ -133,6 +133,6 @@ RSpec.describe SlackBuilder::Elements::ContextActions do
     end
   end
 
-  include_examples 'collection element'
+  include_examples 'appendable element'
   include_examples 'serializable element'
 end

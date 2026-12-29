@@ -19,7 +19,7 @@ require_relative '../composition_objects/plain_text'
 module SlackBuilder
   module Elements
     class Container < Base::Element
-      include Base::Concerns::HasElements
+      include Base::Mixins::HasElements
       include Blocks::Actions
       include Blocks::Context
       include Blocks::Divider

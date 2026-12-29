@@ -7,7 +7,7 @@ require_relative 'task_card'
 module SlackBuilder
   module Elements
     class Plan < Base::Element
-      include Base::Concerns::HasElements
+      include Base::Mixins::HasElements
 
       TYPE = 'plan'
       ELEMENTS_KEY_NAME = :tasks
