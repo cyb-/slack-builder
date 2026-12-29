@@ -288,11 +288,46 @@ DeployNotifier.new(deploy).payload.to_h
 ```
 
 > [!NOTE]
-> A method the builder knows, `Kernel`'s included, wins over yours: in a `rich_text` section, `link` adds a link element and `type` returns `'rich_text_section'`. The instance variables of your object are not visible in the blocks: read them through a method or a local variable.
+> A method the builder knows, `Kernel`'s included, wins over yours: in a `rich_text` section, `link` adds a link element and `type` returns `'rich_text_section'`. The instance variables of your object are not visible in the blocks either. To reach both, take the builder as a block parameter.
+
+A block that takes a parameter receives the builder, and keeps the `self` of the place where it is written: your instance variables and all your methods stay reachable, and the DSL methods are called on the builder:
+
+```ruby
+require 'slack_builder'
+
+class DeployNotifier
+  def initialize(deploy)
+    @deploy = deploy
+  end
+
+  def payload
+    SlackBuilder.message do |message|
+      message.header "#{@deploy.version} is live"
+      message.rich_text do |rich_text|
+        rich_text.section do |section|
+          section.text "#{@deploy.environment} is up to date: "
+          section.link 'open the deploy', url: link
+        end
+      end
+    end
+  end
+
+  private
+
+  def link
+    "https://deploys.example.com/#{@deploy.id}"
+  end
+end
+
+DeployNotifier.new(deploy).payload.to_h
+# => { blocks: [...] }
+```
+
+The parameter only changes its own block: a nested block without parameter is evaluated as usual, with the builder as `self`. To read an instance variable in a nested block, take the builder in every block down to it.
 
 ### Configuration
 
-The evaluator set with `SlackBuilder.configure` evaluates every DSL block. It's any object responding to `call(dsl, &blk)`, where `dsl` is the builder the block is written for. The builders do not use its return value.
+The evaluator set with `SlackBuilder.configure` evaluates every DSL block that takes no parameter. It's any object responding to `call(dsl, &blk)`, where `dsl` is the builder the block is written for. The builders do not use its return value. A block that takes a parameter never reaches it: it receives the builder directly (see [Calling your own methods](#calling-your-own-methods)).
 
 | Evaluator                                       | Behavior                                                                                                        |
 |-------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
@@ -305,7 +340,7 @@ SlackBuilder.configure do |config|
 end
 ```
 
-Every DSL method is public, so your own evaluator can call them from outside the builder.
+Every DSL method is public, so a block that takes a parameter, or your own evaluator, can call them from outside the builder.
 
 ### Sending messages
 
