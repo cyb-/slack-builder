@@ -24,4 +24,28 @@ RSpec.describe SlackBuilder::Blocks::DSL::Image do
   end
 
   it { is_expected.to eq(expected_blocks) }
+
+  context 'with a slack_file_id' do
+    let(:blocks) do
+      proc do
+        image alt_text: 'Foo' do
+          slack_file_id 'F0123456789'
+        end
+      end
+    end
+
+    let(:expected_blocks) do
+      [
+        {
+          type: 'image',
+          slack_file: {
+            id: 'F0123456789',
+          },
+          alt_text: 'Foo',
+        },
+      ]
+    end
+
+    it { is_expected.to eq(expected_blocks) }
+  end
 end

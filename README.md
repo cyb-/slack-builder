@@ -20,7 +20,7 @@ This gem aims to help generate [Slack](https://slack.com/) message payloads usin
 | ✅ | [`divider`](https://docs.slack.dev/reference/block-kit/blocks/divider-block/)                       | *N/A*                                                                                                                                |
 | ❌ | [`file`](https://docs.slack.dev/reference/block-kit/blocks/file-block/)                             |                                                                                                                                      |
 | ✅ | [`header`](https://docs.slack.dev/reference/block-kit/blocks/header-block/)                         | `text`, `level`                                                                                                                      |
-| 🏗️ | [`image`](https://docs.slack.dev/reference/block-kit/blocks/image-block/)                           | `image_url`, `alt_text`, `title`                                                                                                     |
+| ✅ | [`image`](https://docs.slack.dev/reference/block-kit/blocks/image-block/)                           | `image_url`, `slack_file`, `alt_text`, `title`                                                                                       |
 | ❌ | [`input`](https://docs.slack.dev/reference/block-kit/blocks/input-block/)                           |                                                                                                                                      |
 | ❌ | [`layout`](https://docs.slack.dev/reference/block-kit/blocks/layout-block/)                         |                                                                                                                                      |
 | ✅ | [`markdown`](https://docs.slack.dev/reference/block-kit/blocks/markdown-block/)                     | `text`                                                                                                                               |
@@ -81,7 +81,7 @@ This gem aims to help generate [Slack](https://slack.com/) message payloads usin
 | ❌ | [`external_select`](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/)                  |                                                                                                                                                                              |
 | ✅ | [`feedback_buttons`](https://docs.slack.dev/reference/block-kit/block-elements/feedback-buttons-element/)            | `positive_button`, `negative_button`, `action_id`, `disabled`, `disabled_reason`                                                                                             |
 | ✅ | [`icon_button`](https://docs.slack.dev/reference/block-kit/block-elements/icon-button-element/)                      | `icon`, `text`, `action_id`, `value`, `confirm`, `accessibility_label`, `visible_to_user_ids`, `disabled`, `disabled_reason`                                                 |
-| 🏗️ | [`image`](https://docs.slack.dev/reference/block-kit/block-elements/image-element/)                                  | `image_url`, `alt_text`                                                                                                                                                      |
+| ✅ | [`image`](https://docs.slack.dev/reference/block-kit/block-elements/image-element/)                                  | `image_url`, `slack_file`, `alt_text`                                                                                                                                        |
 | ❌ | [`multi_channels_select`](https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/)      |                                                                                                                                                                              |
 | ❌ | [`multi_conversations_select`](https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/) |                                                                                                                                                                              |
 | ❌ | [`multi_external_select`](https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/)      |                                                                                                                                                                              |
@@ -117,7 +117,9 @@ payload = SlackBuilder.message do
   context do
     mrkdwn '*`Hello`* <https://example.com|world> :wave:'
   end
-  image 'https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo', title: 'Blob :ok_hand:', emoji: false
+  image 'https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo' do
+    title 'Blob :ok_hand:', emoji: false
+  end
   divider
   section '*`Hello`* <https://example.com|world> :wave:' do
     fields do

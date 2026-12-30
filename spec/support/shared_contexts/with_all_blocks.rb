@@ -12,7 +12,9 @@ RSpec.shared_context 'with all blocks' do
         mrkdwn '*`Hello`* <https://example.com|world> :wave:', verbatim: true
       end
       # rubocop:enable RSpec/EmptyExampleGroup, RSpec/MissingExampleGroupArgument, RSpec/EmptyLineAfterExampleGroup
-      image 'https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo', title: 'Blob :ok_hand:', emoji: false
+      image 'https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo' do
+        title 'Blob :ok_hand:', emoji: false
+      end
       divider
       section '*`Hello`* <https://example.com|world> :wave:' do
         fields do
@@ -157,6 +159,36 @@ RSpec.shared_context 'with all blocks' do
         end
         icon_button 'Delete', icon: :trash, action_id: 'delete', value: '42', visible_to_user_ids: ['U0123ABC'] do
           confirm 'Delete this answer?', text: 'It will disappear for everyone.', confirm: 'Delete', deny: 'Cancel'
+        end
+      end
+      image alt_text: 'Deploy pipeline diagram', title: 'Deploy pipeline' do
+        slack_file_url 'https://files.slack.com/files-pri/T0123456-F0123456/deploy-pipeline.png'
+      end
+      image alt_text: 'Office floor plan' do
+        slack_file_id 'F9876543210'
+      end
+      section '*Brand kit*' do
+        accessory do
+          image alt_text: 'Borant logo' do
+            slack_file_id 'F0123456789'
+          end
+        end
+      end
+      section '*Style guide*' do
+        accessory do
+          image alt_text: 'Borant wordmark' do
+            slack_file_url 'https://files.slack.com/files-pri/T0123456-F0123456/wordmark.png'
+          end
+        end
+      end
+      image alt_text: 'Release banner' do
+        image_url 'https://example.com/release-banner.png'
+      end
+      section '*Release notes*' do
+        accessory do
+          image alt_text: 'Release icon' do
+            image_url 'https://example.com/release-icon.png'
+          end
         end
       end
     end
@@ -611,6 +643,49 @@ RSpec.shared_context 'with all blocks' do
             },
           },
         ],
+      },
+      {
+        type: 'image',
+        slack_file: { url: 'https://files.slack.com/files-pri/T0123456-F0123456/deploy-pipeline.png' },
+        alt_text: 'Deploy pipeline diagram',
+        title: { type: 'plain_text', text: 'Deploy pipeline', emoji: true },
+      },
+      {
+        type: 'image',
+        slack_file: { id: 'F9876543210' },
+        alt_text: 'Office floor plan',
+      },
+      {
+        type: 'section',
+        text: { type: 'mrkdwn', text: '*Brand kit*', verbatim: false },
+        accessory: {
+          type: 'image',
+          slack_file: { id: 'F0123456789' },
+          alt_text: 'Borant logo',
+        },
+      },
+      {
+        type: 'section',
+        text: { type: 'mrkdwn', text: '*Style guide*', verbatim: false },
+        accessory: {
+          type: 'image',
+          slack_file: { url: 'https://files.slack.com/files-pri/T0123456-F0123456/wordmark.png' },
+          alt_text: 'Borant wordmark',
+        },
+      },
+      {
+        type: 'image',
+        image_url: 'https://example.com/release-banner.png',
+        alt_text: 'Release banner',
+      },
+      {
+        type: 'section',
+        text: { type: 'mrkdwn', text: '*Release notes*', verbatim: false },
+        accessory: {
+          type: 'image',
+          image_url: 'https://example.com/release-icon.png',
+          alt_text: 'Release icon',
+        },
       },
     ]
   end

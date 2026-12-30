@@ -16,6 +16,8 @@
 - [#26](https://github.com/cyb-/slack-builder/pull/26): Accept `block_id` on blocks only, and `title` on the `image` block only
   - Raise an `ArgumentError` on `block_id` for block elements, text objects, rich text elements, and the `rich_text_section`, `rich_text_list`, `rich_text_preformatted` and `rich_text_quote` elements
   - Raise an `ArgumentError` on `title` and `emoji` for the image element of `context`, of the `section` accessory and of the `container` icon
+- [#27](https://github.com/cyb-/slack-builder/pull/27): Move the `emoji` option of the `image` block to `title`, in the block passed to `image`
+  - Raise an `ArgumentError` on `emoji` for the `image` block: write `title 'Logo', emoji: false` in its block instead
 
 ### Features
 
@@ -48,6 +50,11 @@
 - [#23](https://github.com/cyb-/slack-builder/pull/23): Pass the builder to the DSL blocks that take a parameter
   - Run these blocks with their own `self`, to reach the instance variables and the methods shadowed by the DSL
   - Keep evaluating the blocks without parameter with the configured evaluator
+- [#27](https://github.com/cyb-/slack-builder/pull/27): Complete the `image` block and element
+  - Make `image_url` optional
+  - Set an image uploaded to Slack with `slack_file_url` or `slack_file_id`, in the block passed to `image` or to the container's `icon`
+  - Set `image_url` in the block passed to `image` or to the container's `icon`, to choose between it and a Slack file in one place
+  - Set the title of the `image` block with `title` in its block, with its `emoji` option
 
 ### Fixes
 

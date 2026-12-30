@@ -108,6 +108,36 @@ RSpec.describe SlackBuilder::Blocks::Container do
       it { is_expected.to eq(expected_attributes) }
     end
 
+    context 'with a slack_file_id on the icon' do
+      let(:blocks) do
+        proc do
+          icon alt_text: 'App logo' do
+            slack_file_id 'F0123456789'
+          end
+          divider
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'container',
+          title: expected_title,
+          icon: {
+            type: 'image',
+            slack_file: {
+              id: 'F0123456789',
+            },
+            alt_text: 'App logo',
+          },
+          child_blocks: [
+            { type: 'divider' },
+          ],
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
     context 'with a subtitle defined as block' do
       let(:element) do
         described_class.new('Deploy #42') do
