@@ -27,6 +27,13 @@ module SlackBuilder
         end
       end
 
+      def image_url(url)
+        return if url.nil?
+        raise ArgumentError, 'Image image_url is already set' if defined?(@image_url)
+
+        @image_url = url
+      end
+
       def slack_file_url(url)
         return if url.nil?
         raise ArgumentError, 'Image slack_file is already set' if defined?(@slack_file)

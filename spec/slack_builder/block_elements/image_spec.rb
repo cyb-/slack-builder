@@ -18,6 +18,26 @@ RSpec.describe SlackBuilder::BlockElements::Image do
 
     it { is_expected.to eq(expected_attributes) }
 
+    context 'with an image_url provided in the block' do
+      let(:element) do
+        described_class.new(alt_text: 'Foo bar baz') do
+          image_url 'https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif'
+        end
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
+    context 'with an image_url provided as argument and a nil image_url in the block' do
+      let(:element) do
+        described_class.new('https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo bar baz') do
+          image_url nil
+        end
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
     context 'with a slack_file_id' do
       let(:element) do
         described_class.new(alt_text: 'Slack file object.') do
@@ -81,6 +101,16 @@ RSpec.describe SlackBuilder::BlockElements::Image do
       let(:element) { described_class.new('https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo bar baz', block_id: 'world') }
 
       it { expect { element }.to raise_error(ArgumentError, 'unknown keyword: :block_id') }
+    end
+
+    context 'with an image_url provided as argument and in the block' do
+      let(:element) do
+        described_class.new('https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo bar baz') do
+          image_url 'https://example.com/other.png'
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'Image image_url is already set') }
     end
 
     context 'with two slack_file_ids' do

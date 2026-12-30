@@ -181,6 +181,16 @@ RSpec.shared_context 'with all blocks' do
           end
         end
       end
+      image alt_text: 'Release banner' do
+        image_url 'https://example.com/release-banner.png'
+      end
+      section '*Release notes*' do
+        accessory do
+          image alt_text: 'Release icon' do
+            image_url 'https://example.com/release-icon.png'
+          end
+        end
+      end
     end
   end
 
@@ -661,6 +671,20 @@ RSpec.shared_context 'with all blocks' do
           type: 'image',
           slack_file: { url: 'https://files.slack.com/files-pri/T0123456-F0123456/wordmark.png' },
           alt_text: 'Borant wordmark',
+        },
+      },
+      {
+        type: 'image',
+        image_url: 'https://example.com/release-banner.png',
+        alt_text: 'Release banner',
+      },
+      {
+        type: 'section',
+        text: { type: 'mrkdwn', text: '*Release notes*', verbatim: false },
+        accessory: {
+          type: 'image',
+          image_url: 'https://example.com/release-icon.png',
+          alt_text: 'Release icon',
         },
       },
     ]
