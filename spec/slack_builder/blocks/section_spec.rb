@@ -218,6 +218,33 @@ RSpec.describe SlackBuilder::Blocks::Section do
 
       it { is_expected.to eq(expected_attributes) }
     end
+
+    context 'with a slack_file_id on the accessory image' do
+      let(:blocks) do
+        proc do
+          accessory do
+            image alt_text: 'Borant logo' do
+              slack_file_id 'F0123456789'
+            end
+          end
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'section',
+          accessory: {
+            type: 'image',
+            slack_file: {
+              id: 'F0123456789',
+            },
+            alt_text: 'Borant logo',
+          },
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
   end
 
   describe '.new' do

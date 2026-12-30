@@ -167,6 +167,20 @@ RSpec.shared_context 'with all blocks' do
       image alt_text: 'Office floor plan' do
         slack_file_id 'F9876543210'
       end
+      section '*Brand kit*' do
+        accessory do
+          image alt_text: 'Borant logo' do
+            slack_file_id 'F0123456789'
+          end
+        end
+      end
+      section '*Style guide*' do
+        accessory do
+          image alt_text: 'Borant wordmark' do
+            slack_file_url 'https://files.slack.com/files-pri/T0123456-F0123456/wordmark.png'
+          end
+        end
+      end
     end
   end
 
@@ -630,6 +644,24 @@ RSpec.shared_context 'with all blocks' do
         type: 'image',
         slack_file: { id: 'F9876543210' },
         alt_text: 'Office floor plan',
+      },
+      {
+        type: 'section',
+        text: { type: 'mrkdwn', text: '*Brand kit*', verbatim: false },
+        accessory: {
+          type: 'image',
+          slack_file: { id: 'F0123456789' },
+          alt_text: 'Borant logo',
+        },
+      },
+      {
+        type: 'section',
+        text: { type: 'mrkdwn', text: '*Style guide*', verbatim: false },
+        accessory: {
+          type: 'image',
+          slack_file: { url: 'https://files.slack.com/files-pri/T0123456-F0123456/wordmark.png' },
+          alt_text: 'Borant wordmark',
+        },
       },
     ]
   end

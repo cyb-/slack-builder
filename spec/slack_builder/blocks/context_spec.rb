@@ -44,6 +44,30 @@ RSpec.describe SlackBuilder::Blocks::Context do
     end
 
     it { is_expected.to eq(expected_attributes) }
+
+    context 'with a slack_file_id on the image' do
+      let(:blocks) do
+        proc do
+          image alt_text: 'Oslo, the office dog' do
+            slack_file_id 'F0123456789'
+          end
+        end
+      end
+
+      let(:expected_blocks) do
+        [
+          {
+            type: 'image',
+            slack_file: {
+              id: 'F0123456789',
+            },
+            alt_text: 'Oslo, the office dog',
+          },
+        ]
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
   end
 
   describe '.new' do
