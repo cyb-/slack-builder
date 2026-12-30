@@ -8,7 +8,7 @@ require_relative 'dsl/image'
 require_relative 'dsl/rich_text'
 require_relative 'dsl/section'
 require_relative 'dsl/video'
-require_relative '../base/element'
+require_relative '../base/block'
 require_relative '../base/slot'
 require_relative '../base/mixins/has_elements'
 require_relative 'image'
@@ -18,7 +18,7 @@ require_relative '../composition_objects/plain_text'
 
 module SlackBuilder
   module Blocks
-    class Container < Base::Element
+    class Container < Base::Block
       include Base::Mixins::HasElements
       include Blocks::DSL::Actions
       include Blocks::DSL::Context

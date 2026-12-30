@@ -2,7 +2,7 @@
 
 require_relative '../dsl'
 require_relative '../evaluator'
-require_relative '../base/element'
+require_relative '../base/block'
 require_relative '../base/slot'
 require_relative '../base/mixins/appendable'
 require_relative '../block_elements/button'
@@ -12,7 +12,7 @@ require_relative 'image'
 
 module SlackBuilder
   module Blocks
-    class Section < Base::Element
+    class Section < Base::Block
       include SlackBuilder::DSL
 
       TYPE = 'section'

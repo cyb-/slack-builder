@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
-require_relative '../base/element'
+require_relative '../base/block'
 require_relative '../base/mixins/has_elements'
 require_relative '../block_elements/feedback_buttons'
 require_relative '../block_elements/icon_button'
 
 module SlackBuilder
   module Blocks
-    class ContextActions < Base::Element
+    class ContextActions < Base::Block
       include Base::Mixins::HasElements
 
       TYPE = 'context_actions'

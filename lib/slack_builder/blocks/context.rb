@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative '../base/element'
+require_relative '../base/block'
 require_relative '../base/mixins/has_elements'
 require_relative '../composition_objects/mrkdwn'
 require_relative '../composition_objects/plain_text'
@@ -8,7 +8,7 @@ require_relative 'image'
 
 module SlackBuilder
   module Blocks
-    class Context < Base::Element
+    class Context < Base::Block
       include Base::Mixins::HasElements
 
       TYPE = 'context'

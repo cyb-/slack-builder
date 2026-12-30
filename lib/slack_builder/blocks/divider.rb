@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
-require_relative '../base/element'
+require_relative '../base/block'
 
 module SlackBuilder
   module Blocks
-    class Divider < Base::Element
+    class Divider < Base::Block
       TYPE = 'divider'
     end
   end

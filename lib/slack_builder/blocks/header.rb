@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-require_relative '../base/element'
+require_relative '../base/block'
 require_relative '../composition_objects/plain_text'
 
 module SlackBuilder
   module Blocks
-    class Header < Base::Element
+    class Header < Base::Block
       TYPE = 'header'
 
       def initialize(text, emoji: true, level: nil, **kwargs)

@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-require_relative '../base/element'
+require_relative '../base/block'
 require_relative '../composition_objects/plain_text'
 
 module SlackBuilder
   module Blocks
-    class Image < Base::Element
+    class Image < Base::Block
       TYPE = 'image'
 
       def initialize(image_url, alt_text:, title: nil, emoji: true, **kwargs)

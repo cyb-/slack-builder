@@ -14,7 +14,7 @@ module SlackBuilder
       TYPE = 'icon_button'
 
       def initialize(text, icon:, emoji: true, action_id: nil, value: nil, accessibility_label: nil,
-                     visible_to_user_ids: nil, disabled: nil, disabled_reason: nil, **kwargs, &blk)
+                     visible_to_user_ids: nil, disabled: nil, disabled_reason: nil, &blk)
         @text = CompositionObjects::PlainText.new(text, emoji: emoji)
         @icon = icon.to_s
         @action_id = action_id unless action_id.nil?
@@ -23,7 +23,7 @@ module SlackBuilder
         @visible_to_user_ids = visible_to_user_ids unless visible_to_user_ids.nil?
         @disabled = disabled unless disabled.nil?
         @disabled_reason = CompositionObjects::PlainText.new(disabled_reason) unless disabled_reason.nil?
-        super(**kwargs)
+        super()
         SlackBuilder::Evaluator.call(self, &blk) if blk
       end
 
