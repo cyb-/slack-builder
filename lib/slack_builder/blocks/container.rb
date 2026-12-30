@@ -11,7 +11,7 @@ require_relative 'dsl/video'
 require_relative '../base/block'
 require_relative '../base/slot'
 require_relative '../base/mixins/has_elements'
-require_relative 'image'
+require_relative '../block_elements/image'
 require_relative 'rich_text'
 require_relative '../composition_objects/mrkdwn'
 require_relative '../composition_objects/plain_text'
@@ -86,7 +86,7 @@ module SlackBuilder
       def icon(...)
         raise ArgumentError, 'Container icon is already set' if defined?(@icon)
 
-        @icon = Image.new(...)
+        @icon = BlockElements::Image.new(...)
       end
     end
   end

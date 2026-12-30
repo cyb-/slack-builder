@@ -46,6 +46,18 @@ RSpec.describe SlackBuilder::Blocks::Context do
     it { is_expected.to eq(expected_attributes) }
   end
 
+  describe '.new' do
+    context 'with a title on the image' do
+      let(:blocks) do
+        proc do
+          image 'https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo bar baz', title: 'Hello'
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'unknown keyword: :title') }
+    end
+  end
+
   include_examples 'appendable element'
   include_examples 'serializable element'
 end

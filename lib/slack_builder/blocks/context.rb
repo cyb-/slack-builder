@@ -4,7 +4,7 @@ require_relative '../base/block'
 require_relative '../base/mixins/has_elements'
 require_relative '../composition_objects/mrkdwn'
 require_relative '../composition_objects/plain_text'
-require_relative 'image'
+require_relative '../block_elements/image'
 
 module SlackBuilder
   module Blocks
@@ -14,7 +14,7 @@ module SlackBuilder
       TYPE = 'context'
 
       def image(...)
-        add Image.new(...)
+        add BlockElements::Image.new(...)
       end
 
       def mrkdwn(...)

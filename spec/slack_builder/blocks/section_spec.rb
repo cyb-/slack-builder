@@ -324,6 +324,18 @@ RSpec.describe SlackBuilder::Blocks::Section do
 
       it { expect { element }.to raise_error(ArgumentError, 'Section accessory accepts a single element') }
     end
+
+    context 'with a title on the accessory image' do
+      let(:blocks) do
+        proc do
+          accessory do
+            image 'https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo bar baz', title: 'Hello'
+          end
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'unknown keyword: :title') }
+    end
   end
 
   include_examples 'serializable element'
