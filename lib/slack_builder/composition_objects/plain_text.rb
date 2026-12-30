@@ -1,19 +1,20 @@
 # frozen_string_literal: true
 
-require_relative '../base/text_element'
+require_relative '../base/element'
 
 module SlackBuilder
   module CompositionObjects
-    class PlainText < Base::TextElement
+    class PlainText < Base::Element
       TYPE = 'plain_text'
 
-      def initialize(*args, emoji: true, **kwargs)
+      def initialize(text, emoji: true, **kwargs)
+        @text = text
         @emoji = emoji
-        super(*args, **kwargs)
+        super(**kwargs)
       end
 
       def to_h
-        super.merge(emoji: @emoji)
+        super.merge(text: @text, emoji: @emoji)
       end
     end
   end

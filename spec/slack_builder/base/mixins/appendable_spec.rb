@@ -13,8 +13,17 @@ RSpec.describe SlackBuilder::Base::Mixins::Appendable do
     Class.new do
       include SlackBuilder::Base::Mixins::Appendable
 
-      const_set('TestElement', Class.new(SlackBuilder::Base::TextElement) do
+      const_set('TestElement', Class.new(SlackBuilder::Base::Element) do
         const_set('TYPE', 'world')
+
+        def initialize(text)
+          @text = text
+          super()
+        end
+
+        def to_h
+          super.merge(text: @text)
+        end
       end)
 
       def to_a

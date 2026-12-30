@@ -9,8 +9,17 @@ RSpec.describe SlackBuilder::Base::Slot do
     Class.new(described_class) do
       const_set('LABEL', 'Test slot')
 
-      const_set('TestElement', Class.new(SlackBuilder::Base::TextElement) do
+      const_set('TestElement', Class.new(SlackBuilder::Base::Element) do
         const_set('TYPE', 'world')
+
+        def initialize(text)
+          @text = text
+          super()
+        end
+
+        def to_h
+          super.merge(text: @text)
+        end
       end)
 
       def test(...)

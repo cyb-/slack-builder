@@ -1,19 +1,20 @@
 # frozen_string_literal: true
 
-require_relative '../base/text_element'
+require_relative '../base/element'
 
 module SlackBuilder
   module CompositionObjects
-    class Mrkdwn < Base::TextElement
+    class Mrkdwn < Base::Element
       TYPE = 'mrkdwn'
 
-      def initialize(*args, verbatim: false, **kwargs)
+      def initialize(text, verbatim: false, **kwargs)
+        @text = text
         @verbatim = verbatim
-        super(*args, **kwargs)
+        super(**kwargs)
       end
 
       def to_h
-        super.merge(verbatim: @verbatim)
+        super.merge(text: @text, verbatim: @verbatim)
       end
     end
   end

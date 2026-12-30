@@ -14,8 +14,17 @@ RSpec.describe SlackBuilder::Base::Mixins::HasElements do
       include SlackBuilder::Base::Mixins::HasElements
       const_set('TYPE', 'hello')
 
-      const_set('TestElement', Class.new(SlackBuilder::Base::TextElement) do
+      const_set('TestElement', Class.new(SlackBuilder::Base::Element) do
         const_set('TYPE', 'world')
+
+        def initialize(text)
+          @text = text
+          super()
+        end
+
+        def to_h
+          super.merge(text: @text)
+        end
       end)
 
       def test(...)
