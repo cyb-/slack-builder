@@ -159,6 +159,12 @@ RSpec.shared_context 'with all blocks' do
           confirm 'Delete this answer?', text: 'It will disappear for everyone.', confirm: 'Delete', deny: 'Cancel'
         end
       end
+      image alt_text: 'Deploy pipeline diagram', title: 'Deploy pipeline' do
+        slack_file_url 'https://files.slack.com/files-pri/T0123456-F0123456/deploy-pipeline.png'
+      end
+      image alt_text: 'Office floor plan' do
+        slack_file_id 'F9876543210'
+      end
     end
   end
 
@@ -611,6 +617,17 @@ RSpec.shared_context 'with all blocks' do
             },
           },
         ],
+      },
+      {
+        type: 'image',
+        slack_file: { url: 'https://files.slack.com/files-pri/T0123456-F0123456/deploy-pipeline.png' },
+        alt_text: 'Deploy pipeline diagram',
+        title: { type: 'plain_text', text: 'Deploy pipeline', emoji: true },
+      },
+      {
+        type: 'image',
+        slack_file: { id: 'F9876543210' },
+        alt_text: 'Office floor plan',
       },
     ]
   end
