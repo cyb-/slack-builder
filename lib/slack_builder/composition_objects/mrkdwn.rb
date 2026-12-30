@@ -7,10 +7,10 @@ module SlackBuilder
     class Mrkdwn < Base::Element
       TYPE = 'mrkdwn'
 
-      def initialize(text, verbatim: false, **kwargs)
+      def initialize(text, verbatim: false)
         @text = text
         @verbatim = verbatim
-        super(**kwargs)
+        super()
       end
 
       def to_h

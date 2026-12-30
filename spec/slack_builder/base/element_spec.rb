@@ -21,18 +21,13 @@ RSpec.describe SlackBuilder::Base::Element do
     end
 
     it { is_expected.to eq(expected_attributes) }
+  end
 
+  describe '.new' do
     context 'with a block_id' do
       let(:element) { klass.new(block_id: 'world') }
 
-      let(:expected_attributes) do
-        {
-          type: 'hello',
-          block_id: 'world',
-        }
-      end
-
-      it { is_expected.to eq(expected_attributes) }
+      it { expect { element }.to raise_error(ArgumentError, /wrong number of arguments/) }
     end
   end
 

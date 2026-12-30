@@ -135,6 +135,12 @@ RSpec.describe SlackBuilder::BlockElements::IconButton do
   end
 
   describe '.new' do
+    context 'with a block_id' do
+      let(:element) { described_class.new('Delete', icon: :trash, block_id: 'world') }
+
+      it { expect { element }.to raise_error(ArgumentError, 'unknown keyword: :block_id') }
+    end
+
     context 'with two confirms' do
       let(:element) do
         described_class.new('Delete', icon: :trash) do

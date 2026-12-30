@@ -68,6 +68,12 @@ RSpec.describe SlackBuilder::BlockElements::FeedbackButtons do
   end
 
   describe '.new' do
+    context 'with a block_id' do
+      let(:element) { described_class.new(block_id: 'world', &blocks) }
+
+      it { expect { element }.to raise_error(ArgumentError, 'unknown keyword: :block_id') }
+    end
+
     context 'with two positive buttons' do
       let(:blocks) do
         proc do

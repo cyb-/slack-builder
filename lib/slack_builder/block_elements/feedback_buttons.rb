@@ -26,11 +26,11 @@ module SlackBuilder
         end
       end
 
-      def initialize(action_id: nil, disabled: nil, disabled_reason: nil, **kwargs, &blk)
+      def initialize(action_id: nil, disabled: nil, disabled_reason: nil, &blk)
         @action_id = action_id unless action_id.nil?
         @disabled = disabled unless disabled.nil?
         @disabled_reason = CompositionObjects::PlainText.new(disabled_reason) unless disabled_reason.nil?
-        super(**kwargs)
+        super()
         SlackBuilder::Evaluator.call(self, &blk) if blk
       end
 

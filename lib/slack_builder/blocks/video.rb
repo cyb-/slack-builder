@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-require_relative '../base/element'
+require_relative '../base/block'
 require_relative '../composition_objects/plain_text'
 
 module SlackBuilder
   module Blocks
-    class Video < Base::Element
+    class Video < Base::Block
       TYPE = 'video'
 
       def initialize(video_url, thumbnail_url:, alt_text:, title:, emoji: true, **kwargs)

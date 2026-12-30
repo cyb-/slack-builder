@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require_relative '../base/block'
 require_relative '../base/element'
 require_relative '../base/mixins/has_elements'
 require_relative '../rich_text_elements/attachment_mention'
@@ -18,7 +19,7 @@ require_relative '../rich_text_elements/usergroup'
 
 module SlackBuilder
   module Blocks
-    class RichText < Base::Element
+    class RichText < Base::Block
       include Base::Mixins::HasElements
 
       TYPE = 'rich_text'

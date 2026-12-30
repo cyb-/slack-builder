@@ -15,7 +15,7 @@ module SlackBuilder
 
       def initialize(text, url: nil, style: nil, emoji: true, action_id: nil, value: nil, accessibility_label: nil,
                      agent_prompt: nil, agent_prompt_display: nil, visible_to_user_ids: nil, disabled: nil,
-                     disabled_reason: nil, **kwargs, &blk)
+                     disabled_reason: nil, &blk)
         @text = CompositionObjects::PlainText.new(text, emoji: emoji)
         @url = url unless url.nil?
         @style = style.to_s unless style.nil?
@@ -27,7 +27,7 @@ module SlackBuilder
         @visible_to_user_ids = visible_to_user_ids unless visible_to_user_ids.nil?
         @disabled = disabled unless disabled.nil?
         @disabled_reason = CompositionObjects::PlainText.new(disabled_reason) unless disabled_reason.nil?
-        super(**kwargs)
+        super()
         SlackBuilder::Evaluator.call(self, &blk) if blk
       end
 

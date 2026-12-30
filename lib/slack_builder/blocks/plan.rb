@@ -1,12 +1,12 @@
 # frozen_string_literal: true
 
-require_relative '../base/element'
+require_relative '../base/block'
 require_relative '../base/mixins/has_elements'
 require_relative 'task_card'
 
 module SlackBuilder
   module Blocks
-    class Plan < Base::Element
+    class Plan < Base::Block
       include Base::Mixins::HasElements
 
       TYPE = 'plan'

@@ -386,6 +386,16 @@ RSpec.describe SlackBuilder::Blocks::Container do
 
       it { expect { element }.to raise_error(ArgumentError, 'Container icon is already set') }
     end
+
+    context 'with a title on the icon' do
+      let(:blocks) do
+        proc do
+          icon 'https://example.com/logo.png', alt_text: 'App logo', title: 'Logo'
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'unknown keyword: :title') }
+    end
   end
 
   describe '.ancestors' do

@@ -7,10 +7,10 @@ module SlackBuilder
     class PlainText < Base::Element
       TYPE = 'plain_text'
 
-      def initialize(text, emoji: true, **kwargs)
+      def initialize(text, emoji: true)
         @text = text
         @emoji = emoji
-        super(**kwargs)
+        super()
       end
 
       def to_h

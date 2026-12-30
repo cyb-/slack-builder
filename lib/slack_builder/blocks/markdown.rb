@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
-require_relative '../base/element'
+require_relative '../base/block'
 
 module SlackBuilder
   module Blocks
-    class Markdown < Base::Element
+    class Markdown < Base::Block
       TYPE = 'markdown'
 
       def initialize(text, **kwargs)
