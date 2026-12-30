@@ -13,10 +13,10 @@ module SlackBuilder
 
       TYPE = 'image'
 
-      def initialize(image_url = nil, alt_text:, title: nil, emoji: true, **kwargs, &blk)
+      def initialize(image_url = nil, alt_text:, title: nil, **kwargs, &blk)
         @image_url = image_url unless image_url.nil?
         @alt_text = alt_text
-        @title = CompositionObjects::PlainText.new(title, emoji: emoji) unless title.nil?
+        @title = CompositionObjects::PlainText.new(title) unless title.nil?
         super(**kwargs)
         SlackBuilder::Evaluator.call(self, &blk) if blk
       end
@@ -42,6 +42,13 @@ module SlackBuilder
         raise ArgumentError, 'Image slack_file is already set' if defined?(@slack_file)
 
         @slack_file = CompositionObjects::SlackFile.new(id: id)
+      end
+
+      def title(*args, **kwargs)
+        return if [*args, *kwargs].none?
+        raise ArgumentError, 'Image title is already set' if defined?(@title)
+
+        @title = CompositionObjects::PlainText.new(*args, **kwargs)
       end
     end
   end

@@ -19,7 +19,30 @@ RSpec.describe SlackBuilder::Blocks::Image do
     it { is_expected.to eq(expected_attributes) }
 
     context 'with a title' do
-      let(:element) { described_class.new('https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo bar baz', title: 'Hello', emoji: false) }
+      let(:element) { described_class.new('https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo bar baz', title: 'Hello') }
+
+      let(:expected_attributes) do
+        {
+          type: 'image',
+          image_url: 'https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif',
+          alt_text: 'Foo bar baz',
+          title: {
+            type: 'plain_text',
+            text: 'Hello',
+            emoji: true,
+          },
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
+    context 'with a title without emoji provided as string in the block' do
+      let(:element) do
+        described_class.new('https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo bar baz') do
+          title 'Hello', emoji: false
+        end
+      end
 
       let(:expected_attributes) do
         {
@@ -30,6 +53,29 @@ RSpec.describe SlackBuilder::Blocks::Image do
             type: 'plain_text',
             text: 'Hello',
             emoji: false,
+          },
+        }
+      end
+
+      it { is_expected.to eq(expected_attributes) }
+    end
+
+    context 'with a title provided as argument and a title call without a string' do
+      let(:element) do
+        described_class.new('https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo bar baz', title: 'Hello') do
+          title
+        end
+      end
+
+      let(:expected_attributes) do
+        {
+          type: 'image',
+          image_url: 'https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif',
+          alt_text: 'Foo bar baz',
+          title: {
+            type: 'plain_text',
+            text: 'Hello',
+            emoji: true,
           },
         }
       end
@@ -76,6 +122,22 @@ RSpec.describe SlackBuilder::Blocks::Image do
   end
 
   describe '.new' do
+    context 'with an emoji option' do
+      let(:element) { described_class.new('https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo bar baz', title: 'Hello', emoji: false) }
+
+      it { expect { element }.to raise_error(ArgumentError, 'unknown keyword: :emoji') }
+    end
+
+    context 'with a title provided as argument and as string in the block' do
+      let(:element) do
+        described_class.new('https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo bar baz', title: 'Hello') do
+          title 'Hello'
+        end
+      end
+
+      it { expect { element }.to raise_error(ArgumentError, 'Image title is already set') }
+    end
+
     context 'with two slack_file_ids' do
       let(:element) do
         described_class.new(alt_text: 'Foo bar baz') do

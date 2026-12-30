@@ -12,7 +12,9 @@ RSpec.shared_context 'with all blocks' do
         mrkdwn '*`Hello`* <https://example.com|world> :wave:', verbatim: true
       end
       # rubocop:enable RSpec/EmptyExampleGroup, RSpec/MissingExampleGroupArgument, RSpec/EmptyLineAfterExampleGroup
-      image 'https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo', title: 'Blob :ok_hand:', emoji: false
+      image 'https://media.giphy.com/media/AcfTF7tyikWyroP0x7/giphy.gif', alt_text: 'Foo' do
+        title 'Blob :ok_hand:', emoji: false
+      end
       divider
       section '*`Hello`* <https://example.com|world> :wave:' do
         fields do
