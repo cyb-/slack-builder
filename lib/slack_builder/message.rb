@@ -57,4 +57,8 @@ module SlackBuilder
       end
     end
   end
+
+  def self.message(...)
+    Message.new(...)
+  end
 end

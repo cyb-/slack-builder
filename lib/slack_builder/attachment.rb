@@ -45,4 +45,8 @@ module SlackBuilder
       end
     end
   end
+
+  def self.attachment(...)
+    Attachment.new(...)
+  end
 end
